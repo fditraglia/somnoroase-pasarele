@@ -8,7 +8,7 @@ The name comes from Mihai Eminescu's lullaby **"Somnoroase păsărele"** ("Sleep
 
 ## How it plays
 
-Pick one of 21 topics (animals, fruit, the house, getting around, and so on; 237 words in all). A topic opens into its word list, where tapping a word plays it, and into three levels of increasing language depth. Every topic and level is open from the start.
+Pick one of 24 topics (animals, fruit, the house, getting around, and so on; 302 words in all). A topic opens into its word list, where tapping a word plays it, and into three levels of increasing language depth. Every topic and level is open from the start.
 
 A level is eight rounds. In each round a prompt appears at the top, the targets show the possible answers, and you sling a sleepy bird at the right one. Drag anywhere to draw the bird back, release to launch, and use the dotted arc to aim. The sky darkens from dusk to night as the level goes on, and each bird that finds its answer flies to a free branch and sleeps there until the end of the level.
 
@@ -64,8 +64,8 @@ The following development shortcuts work on the dev server only:
 
 The vocabulary is built from two small tables joined onto the A1–A2 word list in the companion repository `~/limba-românǎ` (`deck-data/limba-romana-a1a2.jsonl`), which supplies gender, plural, and definite forms from dexonline.
 
-- `content/topics.tsv` — the topics
-- `content/words.tsv` — one row per word: topic, Romanian, English, emoji (not needed if the word has a painted picture), and whether it is countable. A word missing from the companion list has its forms in the last column as `gender|plural|definite sg|definite pl`.
+- `content/topics.tsv` — the topics; `icon` is the word whose picture stands for the topic. Saved stars are stored under the topic id, so an id stays the same when a topic is renamed (`acasa` is now Camera, `masa` is Băuturi, `lucruri` is Baia).
+- `content/words.tsv` — one row per word: topic, Romanian, English, and whether it is countable (`1` yes, `0` no, `p` plural only). A word missing from the companion list has its forms in the last column as `gender|plural|definite sg|definite pl`.
 - `content/extras.json` — the bird's phrases and the poem with its translation
 
 ```bash
@@ -80,7 +80,7 @@ Clips are named by a hash of their text and voice settings, so a clip is generat
 
 The background, tree, bird, nest, and props were generated with an image model on a flat magenta background (the model cannot output transparency); the originals are in `art-src/`. `uv run scripts/process_art.py` keys out the magenta and writes the game sprites to `src/assets/`. The tree is a repaint of an earlier drawing with the same branch layout (`art-src/tree-original.png`), so the hand-placed points still fit.
 
-Words are shown by painted pictures in the topics that have them, and by emoji in the rest. The painted sheets are in `art-src/pictures/`, and `content/picture-sheets.tsv` says which word each cell shows. `uv run scripts/cut_pictures.py` cuts them into `src/assets/pictures/`; run `build_content.py` afterwards. The smallest cards show a picture about 45 pixels wide on a phone, so each picture should be one bold object. A topic must be all painted or all emoji. `content/next/` holds the planned lists for the topics that are still to be painted.
+Every word has a painted picture. The painted sheets are in `art-src/pictures/`, and `content/picture-sheets.tsv` says which word each cell shows. `uv run scripts/cut_pictures.py` cuts them into `src/assets/pictures/`; run `build_content.py` afterwards. The smallest cards show a picture about 45 pixels wide on a phone, so each picture should be one bold object. Words whose pictures could be confused are listed as pairs in `src/game/rounds.js` and never appear in the same round.
 
 ## Deployment
 

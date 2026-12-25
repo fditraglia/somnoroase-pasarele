@@ -1,7 +1,7 @@
 // The labels on targets. Each label is baked into one texture — the wooden
 // card or plank from the art, plus a picture and/or text — so a target is a
 // single sprite that tumbles and swings as one piece.
-import { FONT_UI, FONT_DISPLAY, FONT_EMOJI } from '../constants.js';
+import { FONT_UI, FONT_DISPLAY } from '../constants.js';
 import { pictureKey } from './pictures.js';
 
 const SCALE = 2; // texture pixels per design unit
@@ -32,23 +32,26 @@ export function makeLabel(scene, option, size = {}) {
   ctx.textBaseline = 'middle';
 
   if (pic) {
-    const key = option.word.pic ? pictureKey(scene, option.word) : null;
-    // A painted picture that failed to load leaves the English word instead.
-    const caption = option.sub || (option.word.pic && !key ? option.word.en : null);
+    const key = pictureKey(scene, option.word);
+    const caption = option.sub || (key ? null : option.word.en); // no picture: say it in English
+    // A caption too long for one readable line takes two.
+    const size = Math.max(14, h * 0.17);
+    const room = w - 24;
+    const space = caption ? caption.lastIndexOf(' ') : -1;
+    const two = space > 0 && fitFont(ctx, caption, 800, FONT_UI, size, room, 8) < 12;
+    const lines = two ? [caption.slice(0, space), caption.slice(space + 1)] : [caption];
     if (key) {
-      const s = caption ? h * 0.58 : h * 0.74;
-      const cy = caption ? h * 0.4 : h * 0.5;
+      const s = h * (two ? 0.48 : caption ? 0.58 : 0.74);
+      const cy = h * (two ? 0.33 : caption ? 0.4 : 0.5);
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(scene.textures.get(key).getSourceImage(), (w / 2 - s / 2) * SCALE, (cy - s / 2) * SCALE, s * SCALE, s * SCALE);
-    } else if (option.word.emoji) {
-      const es = caption ? h * 0.46 : h * 0.56;
-      ctx.font = `${es * SCALE}px ${FONT_EMOJI}`;
-      ctx.fillText(option.word.emoji, (w / 2) * SCALE, (caption ? h * 0.42 : h * 0.52) * SCALE);
     }
     if (caption) {
       ctx.fillStyle = '#4a2b1a';
-      fitFont(ctx, caption, 800, FONT_UI, Math.max(14, h * 0.17), w - 24, 10);
-      ctx.fillText(caption, (w / 2) * SCALE, h * (key ? 0.79 : 0.78) * SCALE);
+      const longest = lines.reduce((x, y) => (y.length > x.length ? y : x));
+      const line = fitFont(ctx, longest, 800, FONT_UI, two ? 13 : size, room, 10);
+      const y = key ? h * (two ? 0.69 : 0.79) : h * 0.5 - (two ? line / 2 : 0);
+      lines.forEach((text, i) => ctx.fillText(text, (w / 2) * SCALE, (y + i * line) * SCALE));
     }
   } else {
     ctx.fillStyle = '#3d2314';

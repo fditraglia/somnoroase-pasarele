@@ -10,7 +10,9 @@ A picture is named after its word without diacritics (casă -> casa.webp). Only 
 
 Run:  uv run scripts/cut_pictures.py      (then scripts/build_content.py)
 """
+import io
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -32,8 +34,9 @@ def cut(sheet: Image.Image, cols: int, rows: int) -> dict[int, Image.Image]:
     solid = px[..., 3] > 24
     labels, n = ndimage.label(ndimage.binary_dilation(solid, iterations=2))
     height, width = solid.shape
+    boxes = ndimage.find_objects(labels)
     cells: dict[int, list[int]] = {}
-    for k, box in enumerate(ndimage.find_objects(labels), start=1):
+    for k, box in enumerate(boxes, start=1):
         if solid[box][labels[box] == k].sum() < 150:
             continue  # a stray speck of the background
         cy = (box[0].start + box[0].stop) / 2
@@ -41,8 +44,10 @@ def cut(sheet: Image.Image, cols: int, rows: int) -> dict[int, Image.Image]:
         cells.setdefault(int(cy * rows / height) * cols + int(cx * cols / width), []).append(k)
     out = {}
     for cell, parts in cells.items():
-        own = px.copy()
-        own[..., 3] = np.where(np.isin(labels, parts), own[..., 3], 0)
+        area = tuple(slice(min(boxes[k - 1][d].start for k in parts), max(boxes[k - 1][d].stop for k in parts))
+                     for d in (0, 1))
+        own = px[area].copy()
+        own[..., 3] = np.where(np.isin(labels[area], parts), own[..., 3], 0)
         img = Image.fromarray(own, "RGBA")
         img = img.crop(img.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox())
         scale = (SIZE - 2 * MARGIN) / max(img.size)
@@ -53,18 +58,31 @@ def cut(sheet: Image.Image, cols: int, rows: int) -> dict[int, Image.Image]:
     return out
 
 
+def cut_sheet(row: dict) -> dict[int, bytes]:
+    """Cell number -> the finished file. Runs in a worker process."""
+    source = next((ROOT / "art-src" / "pictures").glob(f"{row['sheet']}.*"))  # .png or lossless .webp
+    out = {}
+    for cell, img in cut(key_magenta(Image.open(source)), int(row["cols"]), int(row["rows"])).items():
+        buffer = io.BytesIO()
+        img.save(buffer, "WEBP", quality=86)
+        out[cell] = buffer.getvalue()
+    return out
+
+
 def main() -> None:
     known = {r["ro"].strip() for r in read_tsv(ROOT / "content" / "words.tsv")}
     PICTURES.mkdir(parents=True, exist_ok=True)
     written: dict[str, str] = {}
     problems = []
-    for row in read_tsv(ROOT / "content" / "picture-sheets.tsv"):
+    sheets = read_tsv(ROOT / "content" / "picture-sheets.tsv")
+    with ProcessPoolExecutor(4) as pool:
+        cuts = list(pool.map(cut_sheet, sheets))
+    for row, found in zip(sheets, cuts):
         cols, rows = int(row["cols"]), int(row["rows"])
         words = [w.strip() for w in row["words"].split(",")]
         if len(words) != cols * rows:
             problems.append(f"{row['sheet']}: {len(words)} words for {cols * rows} cells")
             continue
-        found = cut(key_magenta(Image.open(ROOT / "art-src" / "pictures" / f"{row['sheet']}.png")), cols, rows)
         for cell, word in enumerate(words):
             if word == "-" or word not in known:
                 continue
@@ -75,7 +93,10 @@ def main() -> None:
                 problems.append(f"{word} and {written[name]} would share the file {name}.webp")
             else:
                 written[name] = word
-                found[cell].save(PICTURES / f"{name}.webp", quality=86, method=6)
+                (PICTURES / f"{name}.webp").write_bytes(found[cell])
+    for old in PICTURES.glob("*.webp"):  # pictures of words that have left the game
+        if old.stem not in written:
+            old.unlink()
     size = sum((PICTURES / f"{n}.webp").stat().st_size for n in written)
     print(f"{len(written)} pictures, {size / 1024:.0f} KB")
     for p in problems:

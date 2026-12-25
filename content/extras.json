@@ -1,4 +1,9 @@
 {
+  "say": {
+    "ie": "íe",
+    "o ie, două ii": "o íe, două íi",
+    "Unde este ia?": "Unde este ía?"
+  },
   "phrases": {
     "notMine": { "ro": "Ăsta nu-i cuibul meu!", "en": "This isn't my nest!" },
     "goodNight": { "ro": "Noapte bună!", "en": "Good night!" },

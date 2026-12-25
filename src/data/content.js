@@ -7,6 +7,7 @@ export const PHRASES = content.phrases;
 export const POEM = content.poem;
 
 export const topicById = (id) => TOPICS.find((t) => t.id === id);
+export const iconOf = (topic) => WORDS[topic.icon]; // the word whose picture stands for the topic
 export const wordsOf = (topic) => topic.words.map((id) => WORDS[id]);
 export const audioUrl = (hash) => `${import.meta.env.BASE_URL}audio/${hash}.mp3`;
 

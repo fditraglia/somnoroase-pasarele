@@ -4,8 +4,8 @@
 // sets how deep the language goes, the mechanic sets what the aiming is like.
 //
 // A round is plain data:
-//   prompt   what the top bar shows and says; pics are painted pictures
-//            drawn beside the text
+//   prompt   what the top bar shows and says; pics are the words
+//            whose pictures are drawn beside the text
 //   options  the labels on the targets; exactly one has key === answer
 //   reveal   what is shown and said once the right target is hit
 import Phaser from 'phaser';
@@ -44,9 +44,12 @@ const EN_PLURAL = {
   sheep: 'sheep', fish: 'fish', wolf: 'wolves', leaf: 'leaves', knife: 'knives',
   tooth: 'teeth', man: 'men', woman: 'women', child: 'children', bus: 'buses',
   'police officer': 'police officers', 'post office': 'post offices',
-  'fir tree': 'fir trees', 'train station': 'train stations',
+  'fir tree': 'fir trees', 'train station': 'train stations', mouse: 'mice', goose: 'geese',
+  deer: 'deer', scarf: 'scarves', salesman: 'salesmen', saleswoman: 'saleswomen',
+  'teacher (woman)': 'teachers (women)',
 };
-const NO_EN_PLURAL = new Set(['pants', 'luggage', 'bunch of grapes', 'scissors', 'money', 'paper', 'corn', 'polenta']);
+const NO_EN_PLURAL = new Set(['pants', 'luggage', 'bunch of grapes', 'scissors', 'money', 'paper', 'corn', 'polenta',
+  'lightning', 'bread', 'sweet bread', 'rain', 'wind', 'soap', 'shampoo']);
 function enPlural(en) {
   if (NO_EN_PLURAL.has(en)) return null;
   if (EN_PLURAL[en]) return EN_PLURAL[en];
@@ -56,11 +59,17 @@ function enPlural(en) {
   return `${en}s`;
 }
 
-// Pictures too alike to be offered in the same round.
-const LOOKALIKES = [
-  ['tort', 'prăjitură'], ['insulă', 'plajă'], ['pix', 'stilou'],
-  ['supă', 'ciorbă'], ['cârnat', 'mic'],
-];
+// Pairs that must not be offered in the same round: the pictures are too alike,
+// or one picture would also be a fair answer for the other word.
+const LOOKALIKES = `
+  tort prăjitură, supă ciorbă, cârnat mic, săpun șampon, apă pahar, pahar vin, cană cafea, cană ceai,
+  cană bere, sticlă lapte, limonadă suc, floare trandafir, floare lalea, gâscă lebădă, găină cocoș,
+  mașină taxi, tren metrou, tren tramvai, nor ploaie, nor furtună, nor ceață, ploaie furtună,
+  furtună fulger, insulă plajă, mare plajă, pădure brad, oraș bloc, piață magazin, muzeu bancă,
+  cămașă ie, cap păr, cap gură, gură limbă, braț mână, mână deget, mamă femeie, tată bărbat,
+  frate băiat, frate soră, soră fată, copil băiat, copil fată, familie mamă, familie tată,
+  muzică concert, fotbal minge, plimbare excursie, drum hartă, șofer polițist, brutar bucătar
+`.split(',').map((pair) => pair.trim().split(' '));
 const alike = (a, b) => LOOKALIKES.some((p) => p.includes(a) && p.includes(b));
 
 // Drop any word that could be mistaken for the answer or for a word already kept.
@@ -73,8 +82,7 @@ function distinct(w, candidates) {
 }
 
 const picOption = (w, caption) => ({ key: w.ro, kind: 'pic', sub: caption ? w.en : null, word: w });
-// A prompt that shows a word's picture: painted beside the text, or an emoji in it.
-const pictured = (w, text) => (w.pic ? { main: text, pics: [w] } : { main: `${w.emoji}  ${text}` });
+const pictured = (w, text) => ({ main: text, pics: [w] });
 const textOption = (text, extra = {}) => ({ key: text, kind: 'text', text, ...extra });
 const entryText = (w) => (w.entry ? w.entry.replace(', ', '  ·  ') : w.ro);
 
@@ -133,7 +141,8 @@ const BUILD = {
     }
     return {
       prompt: {
-        ...(w.pic ? { main: '?', pics: Array(many ? 3 : 1).fill(w) } : { main: Array(many ? 3 : 1).fill(w.emoji).join(' ') }),
+        main: '?',
+        pics: Array(many ? 3 : 1).fill(w),
         sub: many ? 'More than one — find the plural' : 'Just one — find the singular',
         audio: null,
       },

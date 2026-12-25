@@ -60,23 +60,6 @@ export function panel(scene, x, y, w, h, opts = {}) {
   return g;
 }
 
-// An emoji drawn to its own texture (once), for use as an ordinary sprite.
-export function emojiKey(scene, emoji) {
-  const key = `emoji:${emoji}`;
-  if (scene.textures.exists(key)) return key;
-  const S = 144;
-  const canvas = document.createElement('canvas');
-  canvas.width = S;
-  canvas.height = S;
-  const ctx = canvas.getContext('2d');
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = `${Math.floor(S * 0.8)}px ${FONT_EMOJI}`;
-  ctx.fillText(emoji, S / 2, S / 2 + S * 0.04);
-  scene.textures.addCanvas(key, canvas);
-  return key;
-}
-
 // Small round icon button used for the sound toggles and the menu.
 export function iconButton(scene, x, y, icon, onClick, opts = {}) {
   return button(scene, x, y, icon, {

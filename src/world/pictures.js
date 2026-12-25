@@ -1,14 +1,12 @@
-// The pictures that stand for words: a painted one where a topic has them
-// (src/assets/pictures/, cut by scripts/cut_pictures.py), otherwise an emoji.
-// Painted pictures load a topic at a time, so the game still starts quickly.
-import { emojiKey } from '../ui.js';
-
+// The painted pictures that stand for words (src/assets/pictures/, cut by
+// scripts/cut_pictures.py). They load a topic at a time, so the game still
+// starts quickly.
 const URLS = import.meta.glob('../assets/pictures/*.webp', { eager: true, query: '?url', import: 'default' });
 const keyOf = (w) => `pic:${w.pic}`;
 
-// Queue the painted pictures these words still need; returns how many.
+// Queue the pictures these words still need; returns how many.
 export function queuePictures(scene, words) {
-  const need = words.filter((w) => w.pic && !scene.textures.exists(keyOf(w)));
+  const need = words.filter((w) => !scene.textures.exists(keyOf(w)));
   need.forEach((w) => scene.load.image(keyOf(w), URLS[`../assets/pictures/${w.pic}.webp`]));
   return need.length;
 }
@@ -22,8 +20,5 @@ export function loadPictures(scene, words) {
   });
 }
 
-// Texture of a word's picture, or null if it has none that can be shown.
-export function pictureKey(scene, w) {
-  if (w.pic && scene.textures.exists(keyOf(w))) return keyOf(w);
-  return w.emoji ? emojiKey(scene, w.emoji) : null;
-}
+// Texture of a word's picture, or null if it could not be loaded.
+export const pictureKey = (scene, w) => (scene.textures.exists(keyOf(w)) ? keyOf(w) : null);

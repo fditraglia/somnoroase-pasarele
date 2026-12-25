@@ -1,11 +1,11 @@
 import Phaser from 'phaser';
 import { W, H, FONT_DISPLAY, COLOR } from '../constants.js';
 import { view, bindView } from '../view.js';
-import { txt, button, panel, iconButton, emojiKey, withEmoji } from '../ui.js';
-import { loadPictures, pictureKey } from '../world/pictures.js';
+import { txt, panel, iconButton, withEmoji } from '../ui.js';
+import { queuePictures, loadPictures, pictureKey } from '../world/pictures.js';
 import { music } from '../audio/synth.js';
 import { voice } from '../audio/voice.js';
-import { TOPICS, wordsOf } from '../data/content.js';
+import { TOPICS, iconOf, wordsOf } from '../data/content.js';
 import { progress } from '../state/progress.js';
 import { TIERS } from '../game/rounds.js';
 import { Backdrop } from '../world/backdrop.js';
@@ -17,6 +17,10 @@ const STAR_COLOR = ['#5a5390', '#d99a6c', '#dfe3ee', '#ffd166']; // none, 1, 2, 
 export default class MapScene extends Phaser.Scene {
   constructor() {
     super('Map');
+  }
+
+  preload() {
+    queuePictures(this, TOPICS.map(iconOf));
   }
 
   create() {
@@ -61,11 +65,12 @@ export default class MapScene extends Phaser.Scene {
       g.lineStyle(2.5, 0xfff0c8, hover ? 1 : 0.75).strokeRoundedRect(-w / 2, -h / 2, w, h, 14);
     };
     draw(false);
-    const icon = this.add.image(-w / 2 + 32, -h / 2 + 30, emojiKey(this, topic.icon)).setDisplaySize(40, 40);
+    const key = pictureKey(this, iconOf(topic));
+    const icon = key ? [this.add.image(-w / 2 + 32, -h / 2 + 30, key).setDisplaySize(46, 46)] : [];
     const title = txt(this, -w / 2 + 60, -h / 2 + 6, topic.ro, { fontFamily: FONT_DISPLAY, fontSize: '19px', color: '#ffffff', fontStyle: '600' });
     title.setScale(Math.min(1, (w - 68) / title.width));
     const sub = txt(this, -w / 2 + 60, -h / 2 + 31, topic.en, { fontSize: '14px', color: COLOR.pale, fontStyle: '700' });
-    c.add([g, icon, title, sub]);
+    c.add([g, ...icon, title, sub]);
 
     // one star per level: gray until played, then bronze / silver / gold
     TIERS.forEach((tier, i) => {
@@ -96,8 +101,10 @@ export default class MapScene extends Phaser.Scene {
 
     add(this.add.rectangle(W / 2, H / 2, 4000, H * 2, 0x0d0830, 0.6).setDepth(39).setInteractive());
     add(panel(this, W / 2, 292, 972, 536));
-    add(txt(this, 76, 44, `${topic.icon}  ${topic.ro}`, { fontFamily: withEmoji(FONT_DISPLAY), fontSize: '34px', color: COLOR.gold, fontStyle: '600' }).setDepth(41));
-    add(txt(this, 80, 92, `${topic.en}  ·  tap a word to hear it`, { fontSize: '16px', color: COLOR.pale, fontStyle: '700' }).setDepth(41));
+    const icon = pictureKey(this, iconOf(topic));
+    if (icon) add(this.add.image(104, 66, icon).setDisplaySize(60, 60).setDepth(41));
+    add(txt(this, icon ? 144 : 76, 44, topic.ro, { fontFamily: FONT_DISPLAY, fontSize: '34px', color: COLOR.gold, fontStyle: '600' }).setDepth(41));
+    add(txt(this, icon ? 146 : 80, 88, `${topic.en}  ·  tap a word to hear it`, { fontSize: '16px', color: COLOR.pale, fontStyle: '700' }).setDepth(41));
     add(iconButton(this, 964, 62, '✕', close, { depth: 50 }));
 
     // word list
@@ -115,16 +122,16 @@ export default class MapScene extends Phaser.Scene {
       const pic = add(this.add.image(cx - cw / 2 + 32, cy - 10, '__DEFAULT').setVisible(false).setDepth(42));
       loaded.then(() => {
         const key = pic.active && pictureKey(this, w);
-        if (key) pic.setTexture(key).setDisplaySize(w.pic ? 54 : 44, w.pic ? 54 : 44).setVisible(true);
+        if (key) pic.setTexture(key).setDisplaySize(54, 54).setVisible(true);
       });
       const ro = add(txt(this, cx - cw / 2 + 62, cy - 36, w.ro, { fontFamily: FONT_DISPLAY, fontSize: '20px', color: '#ffffff', fontStyle: '600' }).setDepth(42));
       ro.setScale(Math.min(1, (cw - 68) / ro.width));
-      const en = add(txt(this, cx - cw / 2 + 62, cy - 10, w.en, { fontSize: '14px', color: COLOR.pale, fontStyle: '700' }).setDepth(42));
+      const en = add(txt(this, cx - cw / 2 + 62, cy - 10, w.en, { fontSize: '14px', color: COLOR.pale, fontStyle: '700', lineSpacing: -4, wordWrap: { width: cw - 66 } }).setDepth(42));
       en.setScale(Math.min(1, (cw - 68) / en.width));
       // how well the word is known, out of five
       const s = progress.strength(w.ro);
       for (let k = 0; k < 5; k += 1) {
-        add(this.add.circle(cx - cw / 2 + 68 + k * 13, cy + 28, 4, k < s ? 0xb6f5a8 : 0xffffff, k < s ? 1 : 0.2).setDepth(42));
+        add(this.add.circle(cx - cw / 2 + 68 + k * 13, cy + 34, 4, k < s ? 0xb6f5a8 : 0xffffff, k < s ? 1 : 0.2).setDepth(42));
       }
       const zone = add(this.add.zone(cx, cy, cw, ch).setInteractive({ useHandCursor: true }).setDepth(43));
       zone.on('pointerup', () => {

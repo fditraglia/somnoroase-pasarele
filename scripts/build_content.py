@@ -3,9 +3,9 @@
 # ///
 """Build the game's vocabulary from content/*.tsv joined onto the A1-A2 spine.
 
-content/words.tsv holds only what the spine lacks: a topic, an emoji, a short
-English gloss, and a countability flag. A word with a painted picture in
-src/assets/pictures/ (see cut_pictures.py) uses that and needs no emoji. Gender, plural, and the definite forms
+content/words.tsv holds only what the spine lacks: a topic, a short English
+gloss, and a countability flag. Every word needs a painted picture in
+src/assets/pictures/ (see cut_pictures.py). Gender, plural, and the definite forms
 come from the spine (the dexonline paradigm in the companion repo's
 limba-romana-a1a2.jsonl). A word that is not in the spine carries its forms in
 the `manual` column as gender|plural|definite sg|definite pl.
@@ -98,7 +98,12 @@ def main() -> None:
     manifest: dict[str, str] = {}
     problems: list[str] = []
 
+    extras = json.loads((ROOT / "content" / "extras.json").read_text(encoding="utf-8"))
+
     def clip(text: str) -> str:
+        # "say" holds spellings with a stress mark, for the few texts that the
+        # voice mispronounces as they are normally written.
+        text = extras["say"].get(text, text)
         h = clip_hash(text)
         manifest[h] = text
         return h
@@ -123,12 +128,10 @@ def main() -> None:
                 problems.append(f"spine singular differs from headword: {ro}")
             src = "spine"
         kind = row["count"].strip()  # 1 = countable, 0 = mass, p = plural only
-        w = {"ro": ro, "en": row["en"].strip(), "emoji": row["emoji"].strip(),
+        w = {"ro": ro, "en": row["en"].strip(), "pic": picture_name(ro),
              "topic": row["topic"].strip(), **forms, "count": kind == "1"}
-        if (PICTURES / f"{picture_name(ro)}.webp").exists():
-            w["pic"] = picture_name(ro)
-        elif not w["emoji"]:
-            problems.append(f"no painted picture and no emoji: {ro}")
+        if not (PICTURES / f"{w['pic']}.webp").exists():
+            problems.append(f"no painted picture: {ro}")
         g = w["g"]
         audio = {"w": clip(ro)}
         if kind == "1":
@@ -148,10 +151,8 @@ def main() -> None:
         ids = [w["ro"] for w in words.values() if w["topic"] == t["id"]]
         if not ids:
             problems.append(f"topic has no words: {t['id']}")
-        # Painted pictures and emoji side by side would give the answer away.
-        plain = [i for i in ids if "pic" not in words[i]]
-        if 0 < len(plain) < len(ids):
-            problems.append(f"topic {t['id']} mixes painted pictures with emoji: {', '.join(plain)}")
+        if t["icon"] not in ids:  # the word whose picture stands for the topic
+            problems.append(f"icon of topic {t['id']} is not one of its words: {t['icon']}")
         out_topics.append({"id": t["id"], "ro": t["ro"], "en": t["en"],
                            "icon": t["icon"], "words": ids})
     known = {t["id"] for t in topics}
@@ -161,14 +162,13 @@ def main() -> None:
 
     if "--table" in sys.argv:
         for w in words.values():
-            print(f"{w['topic']:10s} {w['emoji']} {w['ro']:11s} {w['g']} "
+            print(f"{w['topic']:10s} {w['ro']:16s} {w['g']} "
                   f"{w['pl']:12s} {w['def']:13s} {w['defPl']:14s} "
                   f"{'' if w['count'] else '(no count)':10s} {w['_src']}")
 
     for w in words.values():
         del w["_src"], w["topic"]
     # Fixed phrases the bird says, and the Eminescu poem (one clip per stanza).
-    extras = json.loads((ROOT / "content" / "extras.json").read_text(encoding="utf-8"))
     phrases = {k: {**v, "a": clip(v["ro"])} for k, v in extras["phrases"].items()}
     poem = extras["poem"]
     for st in poem["stanzas"]:

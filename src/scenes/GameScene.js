@@ -81,7 +81,7 @@ export default class GameScene extends Phaser.Scene {
     // Announce the level while its audio loads, then begin.
     this.updateHud();
     const tier = this.session.tier;
-    this.showBanner(`${this.topic.icon}  ${this.topic.ro}`, `${tier.ro} · ${tier.en}`, null, 1500);
+    this.showBanner(this.topic.ro, `${tier.ro} · ${tier.en}`, null, 1500);
     // The first round's clips are fetched before play begins; the rest of the
     // level's clips follow in the background while that round is played.
     let ready = false;
@@ -212,7 +212,7 @@ export default class GameScene extends Phaser.Scene {
 
   updateHud() {
     const tier = this.session.tier;
-    this.topicText.setText(`${this.topic.icon} ${this.topic.ro}  ·  ${tier.ro}`);
+    this.topicText.setText(`${this.topic.ro}  ·  ${tier.ro}`);
     this.birdsText.setText(`× ${Math.max(0, this.birdsLeft)}`);
     this.scoreText.setText(`★ ${this.score}`);
     this.pips.forEach((p, i) => {
@@ -867,7 +867,7 @@ export default class GameScene extends Phaser.Scene {
     }
     const i = TOPICS.findIndex((t) => t.id === this.topicId);
     const topic = TOPICS[(i + 1) % TOPICS.length];
-    return { topicId: topic.id, tier: 1, label: `${topic.icon} ${topic.ro}` };
+    return { topicId: topic.id, tier: 1, label: topic.ro };
   }
 
   fail() {

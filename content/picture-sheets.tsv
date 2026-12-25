@@ -2,4 +2,28 @@ sheet	cols	rows	words
 casa	4	3	casă, ușă, fereastră, -, -, -, acoperiș, scară, poartă, gard, grădină, cheie
 perete-balcon	3	1	perete, -, balcon
 podea	3	1	podea, -, -
-mancare	4	4	pâine, brânză, ou, carne, salată, unt, orez, iaurt, supă, ciorbă, mămăligă, sarma, cârnat, mic, cozonac, papanaș
+mancare	4	4	pâine, brânză, ou, carne, salată, unt, orez, iaurt, supă, ciorbă, mămăligă, sarma, cârnat, mic, -, papanaș
+camera	4	3	pat, scaun, masă, canapea, dulap, covor, pernă, pătură, lampă, televizor, telefon, ceas
+baie	4	3	duș, cadă, toaletă, chiuvetă, oglindă, săpun, șampon, prosop, burete, pieptăn, periuță de dinți, pastă de dinți
+bucatarie	4	3	frigider, aragaz, oală, tigaie, ceainic, farfurie, castron, lingură, furculiță, cuțit, șervețel, sare
+corp	4	4	cap, păr, -, -, -, gură, dinte, limbă, -, braț, mână, deget, picior, inimă, -, -
+ochi-ureche-nas	4	1	ochi, ureche, nas, -
+oameni	4	3	mamă, tată, frate, soră, bunic, bunică, familie, bărbat, femeie, băiat, fată, copil
+natura	4	3	munte, deal, câmp, pădure, râu, lac, mare, insulă, plajă, piatră, brad, frunză
+meserii	4	4	medic, dentist, polițist, pompier, șofer, bucătar, brutar, ospătar, vânzător, profesor, pictor, cântăreț, profesoară, vânzătoare, țăran, -
+oras	4	4	oraș, stradă, parc, piață, magazin, farmacie, restaurant, școală, -, biserică, muzeu, -, poștă, bloc, teatru, -
+ceata-spital-banca	3	1	ceață, spital, bancă
+timpliber	4	3	film, muzică, concert, chitară, dans, fotbal, minge, șah, piscină, plimbare, excursie, fotografie
+cer	4	3	soare, lună, stea, nor, ploaie, zăpadă, vânt, furtună, fulger, curcubeu, -, umbrelă
+haine	4	4	cămașă, tricou, pulover, rochie, fustă, pantaloni, palton, căciulă, pălărie, fular, mănușă, șosetă, pantof, cizmă, ie, curea
+animale	4	3	câine, pisică, cal, vacă, porc, oaie, capră, iepure, măgar, șoarece, pește, pasăre
+salbatice	4	3	urs, lup, vulpe, cerb, arici, veveriță, mistreț, leu, elefant, girafă, maimuță, șarpe
+pasari	4	3	vrabie, rândunică, barză, bufniță, porumbel, cioară, cocoș, găină, pui, rață, gâscă, lebădă
+gradina	4	3	floare, trandafir, lalea, iarbă, copac, fluture, albină, buburuză, furnică, melc, broască, păianjen
+fructe	4	3	măr, pară, prună, cireașă, căpșună, zmeură, piersică, strugure, lămâie, portocală, pepene, banană
+legume	4	3	roșie, cartof, morcov, ceapă, usturoi, castravete, porumb, ciupercă, ardei, vânătă, dovleac, varză
+dulciuri	4	3	tort, prăjitură, înghețată, ciocolată, gogoașă, clătită, plăcintă, bomboană, covrig, miere, cozonac, savarină
+bauturi	4	3	apă, lapte, cafea, ceai, suc, limonadă, vin, bere, sticlă, pahar, cană, gheață
+transport	4	3	mașină, tren, avion, autobuz, tramvai, metrou, taxi, bicicletă, camion, căruță, barcă, vapor
+calatorie	4	3	pașaport, bilet, bani, hartă, valiză, aeroport, gară, hotel, drum, pod, cort, castel
+scoala	4	3	carte, caiet, creion, pix, riglă, radieră, foarfecă, ghiozdan, hârtie, pensulă, tablă, elev
