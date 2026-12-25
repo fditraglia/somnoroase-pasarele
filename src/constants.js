@@ -25,6 +25,8 @@ export const COLOR = {
 // the nightcap and wings overhang the body.
 export const BIRD_R = 25;
 export const BIRD_SIZE = BIRD_R * 4.4;
+// A bird asleep on its branch is drawn smaller, so it reads as scenery.
+export const ROOST_SIZE = 70;
 
 // Slingshot: how far the bird can be drawn back, and pull distance -> launch
 // speed (px per physics step). Full power at 45 degrees carries about one

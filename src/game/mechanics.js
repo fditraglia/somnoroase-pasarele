@@ -23,6 +23,13 @@ export const HANG_ANCHORS = [
   { x: 590, y: 126 }, { x: 716, y: 112 }, { x: 640, y: 296 }, { x: 768, y: 340 },
   { x: 892, y: 334 }, { x: 452, y: 262 }, { x: 150, y: 138 }, { x: 122, y: 362 },
 ];
+// Where birds sleep once their round is won, in round order. They sit on bare
+// branches, clear of the perches; the spots a nest or a sign can cover for a
+// round come last.
+export const ROOSTS = [
+  { x: 652, y: 111 }, { x: 848, y: 237 }, { x: 648, y: 295 }, { x: 420, y: 317 },
+  { x: 224, y: 177 }, { x: 148, y: 360 }, { x: 768, y: 341 }, { x: 508, y: 217 },
+];
 
 const shuffle = (a) => Phaser.Utils.Array.Shuffle(a.slice());
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);

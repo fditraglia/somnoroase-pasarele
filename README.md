@@ -10,12 +10,12 @@ The name comes from Mihai Eminescu's lullaby **"Somnoroase păsărele"** ("Sleep
 
 Pick one of 20 topics (animals, fruit, the body, getting around, and so on; 224 words in all). A topic opens into its word list, where tapping a word plays it, and into three levels of increasing language depth. Every topic and level is open from the start.
 
-A level is eight rounds. In each round a prompt appears at the top, the targets show the possible answers, and you sling a sleepy bird at the right one. Drag anywhere to draw the bird back, release to launch, and use the dotted arc to aim. The sky darkens from dusk to night as the level goes on.
+A level is eight rounds. In each round a prompt appears at the top, the targets show the possible answers, and you sling a sleepy bird at the right one. Drag anywhere to draw the bird back, release to launch, and use the dotted arc to aim. The sky darkens from dusk to night as the level goes on, and each bird that finds its answer flies to a free branch and sleeps there until the end of the level.
 
 A topic has three levels:
 
 1. **Cuvinte (Words).** A Romanian word is shown and spoken; find its picture. English captions appear under the pictures until a word is familiar.
-2. **Ascultă (Listen).** A round gives either a spoken question with no text (*Unde este pisica?*) and pictures to choose from, or a picture and Romanian words to choose from.
+2. **Ascultă (Listen).** A round gives either a spoken question with no text (*Unde este pisica?*) and pictures to choose from, or a picture and Romanian words to choose from. If the sound is off, the question is written out.
 3. **Gramatică (Grammar).** There are three kinds of round. *Gender*: Romanian nouns are counted *un … doi* (masculine), *o … două* (feminine), or *un … două* (neuter); pick the pattern. *Number*: pick the singular or the plural. *Definite article*: Romanian attaches "the" to the end of the noun (*casă* → *casa*); pick that form. All the choices shown are real forms.
 
 Three mechanics rotate through a level, independently of the question type:
@@ -24,7 +24,7 @@ Three mechanics rotate through a level, independently of the question type:
 - **Hanging signs.** Answers hang from branches and swing when struck.
 - **Nests.** Answers label nests in the tree; the bird has to drop in from above. A bird in the wrong nest protests (*Ăsta nu-i cuibul meu!*) and flies back.
 
-After a correct answer the game shows and speaks the word's dictionary entry, for example *o pisică · două pisici*, so gender and plural are heard from the first level on. A wrong hit shows and speaks the word that was actually hit.
+After a correct answer the game shows and speaks the word's dictionary entry, for example *o pisică · două pisici*, so gender and plural are heard from the first level on. A tap moves on to the next round. A wrong hit shows and speaks the word that was actually hit.
 
 Stars measure language only: three for no wrong answers, two for one or two, one for finishing. Shots that miss everything use up a bird but do not reduce the stars. Each word has a strength from 0 to 5 that rises with an answer that is right on the first try and falls with a wrong one; replaying a topic drills the weakest words first. Progress is kept in the browser's local storage.
 
@@ -46,7 +46,7 @@ npm run build    # production build into dist/
 The following development shortcuts work on the dev server only:
 
 - `?topic=fructe&tier=3&round=2` opens a level directly at a given round.
-- `?layout=1` opens an on-screen tool for adjusting the hand-placed points on the tree (nests, perches, and the knots signs hang from) and copying the coordinates.
+- `?layout=1` opens an on-screen tool for adjusting the hand-placed points on the tree (nests, perches, the knots signs hang from, and the branches where finished birds sleep) and copying the coordinates.
 
 ### Source layout
 

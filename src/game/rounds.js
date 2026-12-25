@@ -55,6 +55,19 @@ function enPlural(en) {
   return `${en}s`;
 }
 
+// Pictures too alike to be offered in the same round.
+const LOOKALIKES = [['tort', 'prăjitură'], ['insulă', 'plajă'], ['pix', 'stilou']];
+const alike = (a, b) => LOOKALIKES.some((p) => p.includes(a) && p.includes(b));
+
+// Drop any word that could be mistaken for the answer or for a word already kept.
+function distinct(w, candidates) {
+  const kept = [];
+  for (const x of candidates) {
+    if (x.ro !== w.ro && ![w, ...kept].some((k) => alike(k.ro, x.ro))) kept.push(x);
+  }
+  return kept;
+}
+
 const picOption = (w, caption) => ({ key: w.ro, kind: 'pic', emoji: w.emoji, sub: caption ? w.en : null, word: w });
 const textOption = (text, extra = {}) => ({ key: text, kind: 'text', text, ...extra });
 const entryText = (w) => (w.entry ? w.entry.replace(', ', '  ·  ') : w.ro);
@@ -183,7 +196,7 @@ export function buildSession(topic, tierId) {
     let n = tier.counts[i];
     if (type !== 'read' && type !== 'listen') n = Math.min(n, 4); // word planks are wide
     if (mechanic === 'nest') n = Math.min(n, 4);
-    const others = shuffle(pool.filter((x) => x.ro !== w.ro)).slice(0, n - 1);
+    const others = distinct(w, shuffle(pool)).slice(0, n - 1);
     const round = BUILD[type](w, others, n);
     round.options = shuffle(round.options);
     return { ...round, type, mechanic, word: w, index: i };

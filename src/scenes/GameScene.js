@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import {
-  W, H, GROUND_Y, BIRD_R, BIRD_SIZE, FONT_DISPLAY, FONT_POEM, COLOR, MAX_PULL, LAUNCH_POWER,
+  W, H, GROUND_Y, BIRD_R, BIRD_SIZE, ROOST_SIZE, FONT_DISPLAY, FONT_POEM, COLOR, MAX_PULL, LAUNCH_POWER,
 } from '../constants.js';
 import { view, bindView, worldPoint } from '../view.js';
 import { txt, button, panel, iconButton, withEmoji, emojiKey } from '../ui.js';
@@ -10,12 +10,15 @@ import { topicById, TOPICS, PHRASES, POEM } from '../data/content.js';
 import { progress } from '../state/progress.js';
 import { buildSession, roundAudio, TIERS } from '../game/rounds.js';
 import {
-  buildTowers, buildSigns, buildNests, drawRopes, destroyTargets, targetPos,
+  buildTowers, buildSigns, buildNests, drawRopes, destroyTargets, targetPos, ROOSTS,
 } from '../game/mechanics.js';
 import { Backdrop } from '../world/backdrop.js';
 
 const AIM_STEPS = 44;      // how much of the flight the dotted preview shows
 const SPARE_BIRDS = [10, 9, 8]; // misses allowed per level, by tier
+const MIN_REVEAL = 2400;   // ms an answer stays up, spoken or not, unless tapped away
+const BANNER_TOP = 154;    // where the answer panel goes: high, or low over the grass
+const BANNER_LOW = H - 74;
 
 const PRAISE = [
   ['Bravo!', 'Well done!'], ['Foarte bine!', 'Very good!'], ['Corect!', 'Correct!'],
@@ -48,6 +51,10 @@ export default class GameScene extends Phaser.Scene {
 
     this.targets = [];
     this.results = [];
+    this.sleepers = [];  // birds asleep on their branches, by round
+    this.skip = null;    // what a tap does while an answer is being shown
+    this.paused = false;
+    this.menu = null;
     this.score = 0;
     this.streak = 0;
     this.wrongAnswers = 0;
@@ -75,18 +82,21 @@ export default class GameScene extends Phaser.Scene {
     let waited = false;
     const go = () => { if (ready && waited && this.state === 'intro') this.startRound(this.startAt); };
     const rounds = this.session.rounds;
+    const { session } = this;
     const first = [...roundAudio(rounds[this.startAt]), ...Object.values(PHRASES).map((p) => p.a)];
     voice.load(this, first).then(() => {
-      ready = true;
-      go();
+      if (this.session !== session || !this.sys.isActive()) return; // the player has left
       voice.load(this, rounds.flatMap(roundAudio));
+      this.time.delayedCall(0, () => { ready = true; go(); }); // through the clock, which pausing stops
     });
     this.time.delayedCall(1500, () => { waited = true; go(); });
     this.time.delayedCall(8000, () => { ready = true; go(); }); // do not wait forever on a slow network
   }
 
   teardown() {
+    this.setPaused(false);
     voice.stop();
+    this.sleepers = [];
     destroyTargets(this, this.targets);
     this.targets = [];
   }
@@ -158,7 +168,8 @@ export default class GameScene extends Phaser.Scene {
     this.bannerTop = txt(this, 0, -52, '', { ...display, fontSize: '20px', color: COLOR.gold, fontStyle: '500' }).setOrigin(0.5);
     this.bannerMain = txt(this, 0, -10, '', { ...display, fontSize: '40px', color: '#ffffff', fontStyle: '600', align: 'center' }).setOrigin(0.5);
     this.bannerSub = txt(this, 0, 36, '', { fontSize: '20px', color: COLOR.pale, fontStyle: '700', align: 'center' }).setOrigin(0.5);
-    this.banner.add([this.bannerBg, this.bannerTop, this.bannerMain, this.bannerSub]);
+    this.bannerTap = txt(this, 0, 0, '›', { ...display, fontSize: '34px', color: COLOR.gold, fontStyle: '600' }).setOrigin(0.5);
+    this.banner.add([this.bannerBg, this.bannerTop, this.bannerMain, this.bannerSub, this.bannerTap]);
 
     this.toast = txt(this, W / 2, 96, '', {
       ...display, fontSize: '24px', color: '#fff1ec', fontStyle: '600', backgroundColor: '#7a2d3cdd', padding: { x: 16, y: 8 },
@@ -217,22 +228,34 @@ export default class GameScene extends Phaser.Scene {
     this.tweens.add({ targets: this.promptMain, y: { from: -10, to: -2 }, alpha: { from: 0, to: 1 }, duration: 260 });
   }
 
+  // Put the round's question in the top bar. A listening round shows only a
+  // loudspeaker, unless nothing can be heard: then the question is written out.
+  showPrompt(silent = !progress.settings.sound) {
+    const p = this.round.prompt;
+    if (p.afterMain && silent) this.setPrompt(p.afterMain, 'No sound — read, then find the picture', null);
+    else this.setPrompt(p.main, p.sub, p.audio);
+  }
+
   // Say the prompt. On a slow connection the clip may still be on its way, so
-  // keep trying for a few seconds rather than leave a listening round silent.
+  // keep trying for a few seconds, then write a listening question out.
   speakPrompt(attempt = 0) {
     const round = this.round;
     if (!round || !round.prompt.audio || this.state === 'done') return;
     if (voice.has(round.prompt.audio)) { voice.play(round.prompt.audio); return; }
     if (attempt < 25) this.time.delayedCall(300, () => { if (this.round === round) this.speakPrompt(attempt + 1); });
+    else if (this.state === 'aim') this.showPrompt(true);
   }
 
-  showBanner(main, sub, top, hold = 0) {
+  showBanner(main, sub, top, hold = 0, y = 210) {
+    this.banner.setY(y);
+    this.bannerTap.setVisible(false);
     this.bannerTop.setText(top || '');
     this.bannerMain.setText(main);
     this.bannerSub.setText(sub || '');
     this.bannerMain.setScale(1);
     this.bannerMain.setScale(Math.min(1, 760 / Math.max(1, this.bannerMain.width)));
-    const w = Math.max(this.bannerMain.displayWidth, this.bannerSub.width, this.bannerTop.width) + 70;
+    const w = Math.max(this.bannerMain.displayWidth, this.bannerSub.width, this.bannerTop.width) + 84;
+    this.bannerTap.setX(w / 2 - 21);
     const y0 = top ? -78 : -44;
     const h = (sub ? 62 : 36) - y0;
     this.bannerBg.clear();
@@ -261,6 +284,8 @@ export default class GameScene extends Phaser.Scene {
 
   // --------------------------------------------------------------- rounds ----
   startRound(i) {
+    this.skip = null;
+    this.roostBird();
     this.clearBird();
     destroyTargets(this, this.targets);
     this.targets = [];
@@ -280,8 +305,7 @@ export default class GameScene extends Phaser.Scene {
     this.targets = built.targets;
     this.perch = built.perch;
 
-    const p = this.round.prompt;
-    this.setPrompt(p.main, p.sub, p.audio);
+    this.showPrompt();
     this.updateHud();
     this.spawnBird();
     this.state = 'aim';
@@ -328,6 +352,35 @@ export default class GameScene extends Phaser.Scene {
     this.dragging = false;
   }
 
+  // The bird that found the answer leaves play, flies to a free branch, and
+  // sleeps there for the rest of the level. Safe to call more than once.
+  roostBird() {
+    const i = this.round?.index;
+    if (!this.bird || !this.results[i] || this.sleepers[i]) return;
+    const { x, y } = this.bird;
+    this.clearBird();
+    const to = ROOSTS[i % ROOSTS.length];
+    const s = this.add.image(x, y, 'bird-fly').setScale(BIRD_SIZE / 256).setFlipX(to.x < x).setDepth(7);
+    this.sleepers[i] = s;
+    const size = ROOST_SIZE / 256;
+    this.tweens.add({
+      targets: s, x: to.x, scale: size, duration: 850, ease: 'Sine.easeInOut',
+      onComplete: () => {
+        s.setTexture('bird-asleep').setDepth(-4); // on the tree, behind anything in play
+        this.tweens.add({ targets: s, scaleY: size * 1.05, duration: 1700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      },
+    });
+    // rise above the branch, then settle on it
+    const top = Math.min(y, to.y) - 34;
+    this.tweens.chain({
+      targets: s,
+      tweens: [
+        { y: top, duration: 480, ease: 'Sine.easeOut' },
+        { y: to.y, duration: 370, ease: 'Sine.easeIn' },
+      ],
+    });
+  }
+
   clearTrail() {
     this.trail = [];
     this.trailGfx.clear();
@@ -336,6 +389,8 @@ export default class GameScene extends Phaser.Scene {
   // --------------------------------------------------------------- input -----
   bindInput() {
     this.input.on('pointerdown', (pointer, over) => {
+      if (this.paused) return;
+      if (this.skip && !over.length) { this.skip(); return; } // a tap moves on from an answer
       if (this.state !== 'aim' || !this.bird || this.dragging || over.length) return;
       this.dragStart = worldPoint(this, pointer).clone();
       this.pull = new Phaser.Math.Vector2(0, 0);
@@ -369,16 +424,19 @@ export default class GameScene extends Phaser.Scene {
       // distance the bird was actually drawn back (see holdPoint)
       const dx = -this.pull.x;
       const dy = -this.pull.y;
-      if (Math.hypot(dx, dy) < 14) { // too small to count: settle back to sleep
-        this.bird.setPosition(this.perch.x, this.perch.y);
-        this.bird.setTexture('bird-sleepy');
-        this.showZzz(this.perch.x + (this.bird.flipX ? -30 : 30), this.perch.y - 34);
-        return;
-      }
+      if (Math.hypot(dx, dy) < 14) { this.cancelDrag(); return; } // too small to count
       this.launch(dx * LAUNCH_POWER, dy * LAUNCH_POWER);
     };
     this.input.on('pointerup', release);
     this.input.on('pointerupoutside', release);
+  }
+
+  // Let the bird settle back to sleep on its perch without a launch.
+  cancelDrag() {
+    this.dragging = false;
+    this.bird.setPosition(this.perch.x, this.perch.y);
+    this.bird.setTexture('bird-sleepy');
+    this.showZzz(this.perch.x + (this.bird.flipX ? -30 : 30), this.perch.y - 34);
   }
 
   // Where the bird is held for a pull of (dx, dy) from this perch. It is drawn
@@ -515,19 +573,31 @@ export default class GameScene extends Phaser.Scene {
 
     const nest = target.kind === 'nest';
     const [ro, en] = nest ? [PHRASES.goodNight.ro, PHRASES.goodNight.en] : Phaser.Utils.Array.GetRandom(PRAISE);
-    this.showBanner(round.reveal.main, round.reveal.sub, `${ro}  ·  ${en}`);
-    if (nest) this.landInNest(target);
+    // keep the panel off the bird: high if the answer was low in the tree
+    const low = target.kind === 'tower' || at.y < 330;
+    this.showBanner(round.reveal.main, round.reveal.sub, `${ro}  ·  ${en}`, 0, low ? BANNER_LOW : BANNER_TOP);
+    if (nest) this.landInNest(target); // it flies on to its branch when the next round starts
+    else this.time.delayedCall(380, () => { if (this.round === round) this.roostBird(); });
 
     const clips = nest ? [PHRASES.goodNight.a, ...round.reveal.audio] : round.reveal.audio;
     let advanced = false;
     const advance = () => {
       if (advanced) return;
       advanced = true;
+      this.skip = null;
       if (round.index + 1 < this.total) this.startRound(round.index + 1);
       else this.finish();
     };
-    const spoken = voice.play(clips, { onDone: () => this.time.delayedCall(650, advance) });
-    this.time.delayedCall(Math.max(2400, spoken + 1500), advance); // in case a clip never reports back
+    const shownAt = this.time.now;
+    const spoken = voice.play(clips, {
+      onDone: () => this.time.delayedCall(Math.max(650, MIN_REVEAL - (this.time.now - shownAt)), advance),
+    });
+    this.time.delayedCall(Math.max(MIN_REVEAL, spoken + 1500), advance); // in case a clip never reports back
+    this.time.delayedCall(400, () => {
+      if (advanced) return;
+      this.skip = () => { voice.stop(); advance(); };
+      this.bannerTap.setVisible(true);
+    });
   }
 
   onWrong(target) {
@@ -544,9 +614,10 @@ export default class GameScene extends Phaser.Scene {
 
     // say what was actually hit, so a miss still teaches
     const o = target.option;
+    let spoken = 0;
     if (o.word) {
       this.showToast(`✗  ${o.kind === 'text' ? o.text : o.word.ro} = ${o.gloss || o.word.en}`);
-      voice.play(o.word.a.w);
+      spoken = voice.play(o.word.a.w);
     } else {
       this.showToast(`✗  ${o.text}${o.gloss ? ` = ${o.gloss}` : ''}`);
     }
@@ -557,7 +628,7 @@ export default class GameScene extends Phaser.Scene {
 
     if (target.kind === 'nest') {
       this.state = 'resolve';
-      this.wrongNest(target, () => { this.state = 'flight'; this.recycleBird(true); });
+      this.wrongNest(target, spoken, () => { this.state = 'flight'; this.recycleBird(true); });
     } else {
       this.time.delayedCall(1500, () => { if (this.state === 'flight') this.recycleBird(true); });
     }
@@ -597,11 +668,12 @@ export default class GameScene extends Phaser.Scene {
   // The payoff: the bird drifts up, then settles into the bowl and sleeps.
   landInNest(target) {
     const n = target.nest;
+    const b = this.bird;
     const { pp, apply } = this.poseBird();
     this.tweens.add({
       targets: pp, x: n.restX, y: n.restY - n.h * 0.38, rot: 0, duration: 620, ease: 'Sine.easeOut', onUpdate: apply,
       onComplete: () => {
-        if (!this.bird) return;
+        if (this.bird !== b) return; // the player has already moved on
         this.bird.setTexture('bird-asleep');
         this.bird.setDepth(4); // behind the nest's front rim
         sfx.sleep();
@@ -616,8 +688,9 @@ export default class GameScene extends Phaser.Scene {
   }
 
   // The wrong nest: the bird settles in, then realizes, protests in Romanian,
-  // shakes its head, and glides back to the perch.
-  wrongNest(target, onDone) {
+  // shakes its head, and glides back to the perch. The protest waits until the
+  // word that was hit has been heard; `spoken` is that clip's length in ms.
+  wrongNest(target, spoken, onDone) {
     const n = target.nest;
     const { pp, apply } = this.poseBird();
     this.bird.setDepth(4);
@@ -625,7 +698,7 @@ export default class GameScene extends Phaser.Scene {
       targets: pp, ...props, duration, ease, onUpdate: apply, onComplete: () => { if (this.bird) next(); },
     });
     step({ x: n.restX, y: n.restY, rot: 0 }, 300, 'Sine.easeOut', () => {
-      this.time.delayedCall(450, () => {
+      this.time.delayedCall(Math.max(450, spoken - 200), () => {
         if (!this.bird) return;
         this.bird.setDepth(7);
         this.speak(n.cx, n.top - 30, PHRASES.notMine);
@@ -670,6 +743,7 @@ export default class GameScene extends Phaser.Scene {
   // ----------------------------------------------------------- end states ----
   finish() {
     this.state = 'done';
+    this.roostBird();
     this.hint.setVisible(false);
     this.clearBird();
     destroyTargets(this, this.targets);
@@ -685,7 +759,22 @@ export default class GameScene extends Phaser.Scene {
     progress.recordLevel(this.topicId, this.tierId, stars, this.score);
     this.updateHud();
     sfx.fanfare();
-    this.time.delayedCall(700, () => this.showResults(stars, stanza));
+    // a moment to see everyone asleep in the tree before the results cover it
+    let shown = false;
+    const results = () => {
+      if (shown) return;
+      shown = true;
+      this.skip = null;
+      this.hideBanner();
+      this.showResults(stars, stanza);
+    };
+    this.time.delayedCall(700, () => {
+      this.showBanner(PHRASES.sleepWell.ro, PHRASES.sleepWell.en, null, 0, BANNER_LOW);
+      this.bannerTap.setVisible(true);
+      voice.play(PHRASES.sleepWell.a);
+      this.skip = results;
+    });
+    this.time.delayedCall(3400, results);
   }
 
   showResults(stars, stanza) {
@@ -768,17 +857,26 @@ export default class GameScene extends Phaser.Scene {
   }
 
   // ----------------------------------------------------------------- menu ----
+  // Stop everything the scene has under way: physics, timers, and tweens. The
+  // state is left alone, so play picks up exactly where it was.
+  setPaused(on) {
+    this.paused = on;
+    this.time.paused = on;
+    if (on) { this.tweens.pauseAll(); this.matter.world?.pause(); }
+    else { this.tweens.resumeAll(); this.matter.world?.resume(); }
+  }
+
   openMenu() {
     if (this.menu || this.state === 'done') return;
-    const was = this.state;
-    this.matter.world.pause();
-    this.state = 'menu';
+    if (this.dragging) this.cancelDrag();
+    this.setPaused(true);
     const objs = [];
     const close = () => {
       objs.forEach((o) => o.destroy());
       this.menu = null;
-      this.matter.world.resume();
-      this.state = was;
+      this.setPaused(false);
+      // the sound may have been switched on or off, so ask a listening question again
+      if (this.state === 'aim' && this.round.prompt.afterMain) { this.showPrompt(); this.speakPrompt(); }
     };
     objs.push(this.add.rectangle(W / 2, H / 2, 4000, H * 2, 0x0d0830, 0.5).setDepth(39).setInteractive());
     objs.push(panel(this, W / 2, 292, 380, 372));
@@ -794,13 +892,14 @@ export default class GameScene extends Phaser.Scene {
       onClick: () => { progress.setSetting('sound', !progress.settings.sound); applySettings(); snd.label.setText(label('🔊  Sound', progress.settings.sound)); },
     });
     objs.push(mus, snd);
-    objs.push(button(this, W / 2, 384, 'Topics', { w: 280, h: 50, fontSize: 21, onClick: () => { this.matter.world.resume(); this.scene.start('Map'); } }));
+    objs.push(button(this, W / 2, 384, 'Topics', { w: 280, h: 50, fontSize: 21, onClick: () => this.scene.start('Map') }));
     objs.push(txt(this, W / 2, 440, 'Leaving ends this level.', { fontSize: '14px', color: COLOR.pale, fontStyle: '600' }).setOrigin(0.5).setDepth(41));
     this.menu = objs;
   }
 
   // --------------------------------------------------------------- update ----
   update() {
+    if (this.paused) return;
     if (this.zzz && this.bird && this.state === 'aim' && !this.dragging) {
       this.zzz.setY(this.zzzBase + Math.sin(this.time.now / 320) * 3);
     }
