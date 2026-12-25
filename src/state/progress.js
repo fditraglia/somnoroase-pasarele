@@ -16,6 +16,11 @@ let state = fresh();
 try {
   const raw = window.localStorage.getItem(KEY);
   if (raw) state = { ...fresh(), ...JSON.parse(raw) };
+  // words that were renamed keep what was learned about them
+  for (const [old, now] of [['pepene', 'pepene verde'], ['coif', 'coif de petrecere']]) {
+    if (state.words[old] && !state.words[now]) state.words[now] = state.words[old];
+    delete state.words[old];
+  }
 } catch { /* start fresh */ }
 
 function save() {
@@ -31,6 +36,11 @@ export const progress = {
 
   strength(ro) { return state.words[ro]?.s ?? 0; },
   seen(ro) { return ro in state.words; },
+  // Days since the word was last practiced; early saves did not record the day.
+  daysSince(ro) {
+    const last = state.words[ro]?.last;
+    return last ? Math.max(0, Math.round((Date.now() - Date.parse(last)) / 864e5)) : 14;
+  },
   // A first-try answer strengthens a word; a wrong answer weakens it.
   record(ro, firstTry) {
     const w = state.words[ro] ?? { s: 0, right: 0, wrong: 0 };

@@ -10,7 +10,7 @@ corp	4	4	cap, păr, -, -, -, gură, dinte, limbă, -, braț, mână, deget, pici
 ochi-ureche-nas	4	1	ochi, ureche, nas, -
 oameni	4	3	mamă, tată, frate, soră, bunic, bunică, familie, bărbat, femeie, băiat, fată, copil
 natura	4	3	munte, deal, câmp, pădure, râu, lac, mare, insulă, plajă, piatră, brad, frunză
-meserii	4	4	medic, dentist, polițist, pompier, șofer, bucătar, brutar, ospătar, vânzător, profesor, pictor, cântăreț, profesoară, vânzătoare, țăran, -
+meserii	4	4	medic, dentist, polițist, pompier, șofer, bucătar, brutar, ospătar, vânzător, profesor, pictor, cântăreț, profesoară, vânzătoare, fermier, -
 oras	4	4	oraș, stradă, parc, piață, magazin, farmacie, restaurant, școală, -, biserică, muzeu, -, poștă, bloc, teatru, -
 ceata-spital-banca	3	1	ceață, spital, bancă
 timpliber	4	3	film, muzică, concert, chitară, dans, fotbal, minge, șah, piscină, plimbare, excursie, fotografie
@@ -20,7 +20,7 @@ animale	4	3	câine, pisică, cal, vacă, porc, oaie, capră, iepure, măgar, șo
 salbatice	4	3	urs, lup, vulpe, cerb, arici, veveriță, mistreț, leu, elefant, girafă, maimuță, șarpe
 pasari	4	3	vrabie, rândunică, barză, bufniță, porumbel, cioară, cocoș, găină, pui, rață, gâscă, lebădă
 gradina	4	3	floare, trandafir, lalea, iarbă, copac, fluture, albină, buburuză, furnică, melc, broască, păianjen
-fructe	4	3	măr, pară, prună, cireașă, căpșună, zmeură, piersică, strugure, lămâie, portocală, pepene, banană
+fructe	4	3	măr, pară, prună, cireașă, căpșună, zmeură, piersică, strugure, lămâie, portocală, pepene verde, banană
 legume	4	3	roșie, cartof, morcov, ceapă, usturoi, castravete, porumb, ciupercă, ardei, vânătă, dovleac, varză
 dulciuri	4	3	tort, prăjitură, înghețată, ciocolată, gogoașă, clătită, plăcintă, bomboană, covrig, miere, cozonac, savarină
 bauturi	4	3	apă, lapte, cafea, ceai, suc, limonadă, vin, bere, sticlă, pahar, cană, gheață
@@ -30,5 +30,5 @@ scoala	4	3	carte, caiet, creion, pix, riglă, radieră, foarfecă, ghiozdan, hâ
 craciun	4	3	Moș Crăciun, sanie, ren, cadou, glob, clopoțel, înger, colindător, om de zăpadă, turtă dulce, coroniță, iesle
 martisor	4	3	mărțișor, șnur, fundă, ghiocel, narcisă, zambilă, buchet, felicitare, potcoavă, trifoi, hornar, brățară
 paste	4	3	ou roșu, lumânare, miel, iepuraș, pască, clopot, coș, preot, icoană, cruce, drob, candelă
-nastere	4	3	balon, petrecere, prieten, invitat, coif, păpușă, ursuleț, clovn, artificii, jucărie, fursec, zmeu
+nastere	4	3	balon, petrecere, prieten, invitat, coif de petrecere, păpușă, ursuleț, clovn, artificii, jucărie, fursec, zmeu
 nunta	4	3	mire, mireasă, verighetă, voal, naș, nașă, lăutar, horă, șampanie, invitație, costum, papion

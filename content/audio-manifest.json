@@ -608,16 +608,16 @@
   "text": "Unde este pruna?"
  },
  {
-  "hash": "484cde4588ddad1b",
-  "text": "cireașă"
+  "hash": "12d87e4dbbf2dfd9",
+  "text": "cireșe"
  },
  {
   "hash": "caff4a81e1c28418",
   "text": "o cireașă, două cireșe"
  },
  {
-  "hash": "a75d366f2f07aa41",
-  "text": "Unde este cireașa?"
+  "hash": "1773eaa8ba016c42",
+  "text": "Unde sunt cireșele?"
  },
  {
   "hash": "f489ddfcfa36b58d",
@@ -636,10 +636,6 @@
   "text": "zmeură"
  },
  {
-  "hash": "53f8d7193bf50dea",
-  "text": "o zmeură, două zmeure"
- },
- {
   "hash": "04bbac09f58305e6",
   "text": "Unde este zmeura?"
  },
@@ -656,16 +652,16 @@
   "text": "Unde este piersica?"
  },
  {
-  "hash": "ed30fb42161de3d2",
-  "text": "strugure"
+  "hash": "c404a0d9449cdf08",
+  "text": "struguri"
  },
  {
   "hash": "94a3f55598f8455c",
   "text": "un strugure, doi struguri"
  },
  {
-  "hash": "882d0d953a3be9d4",
-  "text": "Unde este strugurele?"
+  "hash": "323a2b6164bdc4fa",
+  "text": "Unde sunt strugurii?"
  },
  {
   "hash": "6efca5a455c73d3e",
@@ -692,16 +688,16 @@
   "text": "Unde este portocala?"
  },
  {
-  "hash": "ad380f0d1ee82517",
-  "text": "pepene"
+  "hash": "569d66b644626aab",
+  "text": "pepene verde"
  },
  {
-  "hash": "85ff7ca5a1f27301",
-  "text": "un pepene, doi pepeni"
+  "hash": "5665d9c2593d14ae",
+  "text": "un pepene verde, doi pepeni verzi"
  },
  {
-  "hash": "6842a7080708c265",
-  "text": "Unde este pepenele?"
+  "hash": "9cdef1c108ad4171",
+  "text": "Unde este pepenele verde?"
  },
  {
   "hash": "0bcfbb9166d45d52",
@@ -860,12 +856,20 @@
   "text": "o pâine, două pâini"
  },
  {
+  "hash": "2e0eba93289e34e7",
+  "text": "Aș vrea o pâine, vă rog."
+ },
+ {
   "hash": "a5de24b3b58fda43",
   "text": "Unde este pâinea?"
  },
  {
   "hash": "7c4839910a0cf306",
   "text": "brânză"
+ },
+ {
+  "hash": "e66753098b2ee1ac",
+  "text": "Aș vrea niște brânză, vă rog."
  },
  {
   "hash": "368978f4a3d3f4e0",
@@ -880,12 +884,20 @@
   "text": "un ou, două ouă"
  },
  {
+  "hash": "77cc9c67fefcd522",
+  "text": "Aș vrea un ou, vă rog."
+ },
+ {
   "hash": "83e1f8948c8f28c4",
   "text": "Unde este oul?"
  },
  {
   "hash": "92b39f1cf493b2b5",
   "text": "carne"
+ },
+ {
+  "hash": "4cd5c0addf49b569",
+  "text": "Aș vrea niște carne, vă rog."
  },
  {
   "hash": "34a8164bde6ff2e7",
@@ -900,6 +912,10 @@
   "text": "o salată, două salate"
  },
  {
+  "hash": "8e44397540f443d7",
+  "text": "Aș vrea o salată, vă rog."
+ },
+ {
   "hash": "92b617877446d21a",
   "text": "Unde este salata?"
  },
@@ -908,12 +924,20 @@
   "text": "unt"
  },
  {
+  "hash": "a93c43ae82faf063",
+  "text": "Aș vrea niște unt, vă rog."
+ },
+ {
   "hash": "e7157636ebc4231e",
   "text": "Unde este untul?"
  },
  {
   "hash": "0cd6856c0166d598",
   "text": "orez"
+ },
+ {
+  "hash": "d1dec8bf6fdf2b3a",
+  "text": "Aș vrea niște orez, vă rog."
  },
  {
   "hash": "5331416a831fbbd8",
@@ -928,6 +952,10 @@
   "text": "un iaurt, două iaurturi"
  },
  {
+  "hash": "56eac68e95078b4b",
+  "text": "Aș vrea un iaurt, vă rog."
+ },
+ {
   "hash": "941d64d2a7c456d7",
   "text": "Unde este iaurtul?"
  },
@@ -938,6 +966,10 @@
  {
   "hash": "acc50ee13f87174f",
   "text": "o supă, două supe"
+ },
+ {
+  "hash": "4e945139173efab0",
+  "text": "Aș vrea o supă, vă rog."
  },
  {
   "hash": "cf2ff90f27d59843",
@@ -952,6 +984,10 @@
   "text": "o ciorbă, două ciorbe"
  },
  {
+  "hash": "e4849f68e6679f00",
+  "text": "Aș vrea o ciorbă, vă rog."
+ },
+ {
   "hash": "09e6563b0414ac2f",
   "text": "Unde este ciorba?"
  },
@@ -964,20 +1000,28 @@
   "text": "o mămăligă, două mămăligi"
  },
  {
+  "hash": "8db13eaf9be7cda3",
+  "text": "Aș vrea o mămăligă, vă rog."
+ },
+ {
   "hash": "c08313a8520a4fe7",
   "text": "Unde este mămăliga?"
  },
  {
-  "hash": "175f5ba8bce13cb4",
-  "text": "sarma"
+  "hash": "a7627323ae10025c",
+  "text": "sarmale"
  },
  {
   "hash": "c6de2304020a490e",
   "text": "o sarma, două sarmale"
  },
  {
-  "hash": "74a42b94446d211a",
-  "text": "Unde este sarmaua?"
+  "hash": "680114a98ce3e4a4",
+  "text": "Aș vrea niște sarmale, vă rog."
+ },
+ {
+  "hash": "78545fb35a31a2e0",
+  "text": "Unde sunt sarmalele?"
  },
  {
   "hash": "959c9841195aa6ea",
@@ -988,20 +1032,28 @@
   "text": "un cârnat, doi cârnați"
  },
  {
+  "hash": "469a055fa12ed6e9",
+  "text": "Aș vrea un cârnat, vă rog."
+ },
+ {
   "hash": "504e58783ef8080a",
   "text": "Unde este cârnatul?"
  },
  {
-  "hash": "bb7160fa93111aca",
-  "text": "mic"
+  "hash": "a38c74693065b7b2",
+  "text": "mici"
  },
  {
   "hash": "40b7ca7c6dd643fb",
   "text": "un mic, doi mici"
  },
  {
-  "hash": "f200c0c14ff63608",
-  "text": "Unde este micul?"
+  "hash": "9e88d196ec3003c5",
+  "text": "Aș vrea niște mici, vă rog."
+ },
+ {
+  "hash": "3d8e47bb3d4dd3c9",
+  "text": "Unde sunt micii?"
  },
  {
   "hash": "f7dc31f42704fdd2",
@@ -1010,6 +1062,10 @@
  {
   "hash": "fa4536af80759b4d",
   "text": "un tort, două torturi"
+ },
+ {
+  "hash": "c5ac424ffea8ceae",
+  "text": "Aș vrea un tort, vă rog."
  },
  {
   "hash": "d634cd2e011ff2df",
@@ -1024,6 +1080,10 @@
   "text": "o prăjitură, două prăjituri"
  },
  {
+  "hash": "4759f29e6b2aa2f7",
+  "text": "Aș vrea o prăjitură, vă rog."
+ },
+ {
   "hash": "aca308c17bd66d34",
   "text": "Unde este prăjitura?"
  },
@@ -1034,6 +1094,10 @@
  {
   "hash": "a7a6e91d603977ff",
   "text": "o înghețată, două înghețate"
+ },
+ {
+  "hash": "3d925b9806b75d9d",
+  "text": "Aș vrea o înghețată, vă rog."
  },
  {
   "hash": "21b96803eddd16c3",
@@ -1048,6 +1112,10 @@
   "text": "o ciocolată, două ciocolate"
  },
  {
+  "hash": "80ddd00db23de0b1",
+  "text": "Aș vrea o ciocolată, vă rog."
+ },
+ {
   "hash": "ffe5e0e10ac97a1a",
   "text": "Unde este ciocolata?"
  },
@@ -1060,20 +1128,28 @@
   "text": "o gogoașă, două gogoși"
  },
  {
+  "hash": "55642549050fa547",
+  "text": "Aș vrea o gogoașă, vă rog."
+ },
+ {
   "hash": "10d3c2adb09af37a",
   "text": "Unde este gogoașa?"
  },
  {
-  "hash": "240ae4ba2afd4cb3",
-  "text": "clătită"
+  "hash": "9928c2f020b605da",
+  "text": "clătite"
  },
  {
   "hash": "438a26bd72e1487c",
   "text": "o clătită, două clătite"
  },
  {
-  "hash": "6de6940e8d111de2",
-  "text": "Unde este clătita?"
+  "hash": "e0cc89c16bfc04b5",
+  "text": "Aș vrea niște clătite, vă rog."
+ },
+ {
+  "hash": "bbb3aa7750a128b4",
+  "text": "Unde sunt clătitele?"
  },
  {
   "hash": "811ea3a3cadb61ce",
@@ -1082,6 +1158,10 @@
  {
   "hash": "6c9bbc8ee44da53e",
   "text": "o plăcintă, două plăcinte"
+ },
+ {
+  "hash": "6225110205ff7ee1",
+  "text": "Aș vrea o plăcintă, vă rog."
  },
  {
   "hash": "2b6a36a8247e9501",
@@ -1096,6 +1176,10 @@
   "text": "o bomboană, două bomboane"
  },
  {
+  "hash": "a823fc961bf3f23b",
+  "text": "Aș vrea o bomboană, vă rog."
+ },
+ {
   "hash": "9c9d4a4df2456978",
   "text": "Unde este bomboana?"
  },
@@ -1108,12 +1192,20 @@
   "text": "un covrig, doi covrigi"
  },
  {
+  "hash": "78b557e60e814b43",
+  "text": "Aș vrea un covrig, vă rog."
+ },
+ {
   "hash": "51e16a33d58829db",
   "text": "Unde este covrigul?"
  },
  {
   "hash": "5a248524e5211d50",
   "text": "miere"
+ },
+ {
+  "hash": "7d16be2c880d928d",
+  "text": "Aș vrea niște miere, vă rog."
  },
  {
   "hash": "b132b338f24e563d",
@@ -1128,6 +1220,10 @@
   "text": "un cozonac, doi cozonaci"
  },
  {
+  "hash": "686f10f246f731ce",
+  "text": "Aș vrea un cozonac, vă rog."
+ },
+ {
   "hash": "dca423aa9d83da8c",
   "text": "Unde este cozonacul?"
  },
@@ -1138,6 +1234,10 @@
  {
   "hash": "59c383d1e31442ed",
   "text": "un papanaș, doi papanași"
+ },
+ {
+  "hash": "a3ebe8de3922943c",
+  "text": "Aș vrea un papanaș, vă rog."
  },
  {
   "hash": "167e95162b44eae0",
@@ -1152,6 +1252,10 @@
   "text": "o savarină, două savarine"
  },
  {
+  "hash": "e313462362318443",
+  "text": "Aș vrea o savarină, vă rog."
+ },
+ {
   "hash": "b0e2fcefed6eb375",
   "text": "Unde este savarina?"
  },
@@ -1160,12 +1264,20 @@
   "text": "apă"
  },
  {
+  "hash": "65eab833eeb62658",
+  "text": "Aș vrea niște apă, vă rog."
+ },
+ {
   "hash": "c4002672e62bbf49",
   "text": "Unde este apa?"
  },
  {
   "hash": "677ddbf5fc1d6f8e",
   "text": "lapte"
+ },
+ {
+  "hash": "6baeb24fd97595f8",
+  "text": "Aș vrea niște lapte, vă rog."
  },
  {
   "hash": "099b3264d4ef9071",
@@ -1180,6 +1292,10 @@
   "text": "o cafea, două cafele"
  },
  {
+  "hash": "2eb101f905c5e5dc",
+  "text": "Aș vrea o cafea, vă rog."
+ },
+ {
   "hash": "b6eedbf43db5c872",
   "text": "Unde este cafeaua?"
  },
@@ -1190,6 +1306,10 @@
  {
   "hash": "ea5ea33c6328f9f2",
   "text": "un ceai, două ceaiuri"
+ },
+ {
+  "hash": "5bdfc9fe8f095df0",
+  "text": "Aș vrea un ceai, vă rog."
  },
  {
   "hash": "19e3c94d5388bff4",
@@ -1204,6 +1324,10 @@
   "text": "un suc, două sucuri"
  },
  {
+  "hash": "4209acaa85426b5a",
+  "text": "Aș vrea un suc, vă rog."
+ },
+ {
   "hash": "1f2e8ea6517dedee",
   "text": "Unde este sucul?"
  },
@@ -1214,6 +1338,10 @@
  {
   "hash": "0a26efd853af99b2",
   "text": "o limonadă, două limonade"
+ },
+ {
+  "hash": "7ec08583906967be",
+  "text": "Aș vrea o limonadă, vă rog."
  },
  {
   "hash": "7f98e6c362a44f0e",
@@ -1228,6 +1356,10 @@
   "text": "un vin, două vinuri"
  },
  {
+  "hash": "4c6ebaf28ae4c9c6",
+  "text": "Aș vrea un vin, vă rog."
+ },
+ {
   "hash": "56a25d6ce4399aff",
   "text": "Unde este vinul?"
  },
@@ -1238,6 +1370,10 @@
  {
   "hash": "f3d6bc7e115d1d5e",
   "text": "o bere, două beri"
+ },
+ {
+  "hash": "bf2517b6a1ac38d2",
+  "text": "Aș vrea o bere, vă rog."
  },
  {
   "hash": "ac6321685465416a",
@@ -1252,6 +1388,10 @@
   "text": "o sticlă, două sticle"
  },
  {
+  "hash": "b3cb37d2e833c3f9",
+  "text": "Aș vrea o sticlă, vă rog."
+ },
+ {
   "hash": "96187ff01191344f",
   "text": "Unde este sticla?"
  },
@@ -1262,6 +1402,10 @@
  {
   "hash": "a7a620b7d4932902",
   "text": "un pahar, două pahare"
+ },
+ {
+  "hash": "83db64e34e2d5aca",
+  "text": "Aș vrea un pahar, vă rog."
  },
  {
   "hash": "bc5d65934f6715c3",
@@ -1276,12 +1420,20 @@
   "text": "o cană, două căni"
  },
  {
+  "hash": "c94b4b24494425f7",
+  "text": "Aș vrea o cană, vă rog."
+ },
+ {
   "hash": "4ad9cd76216618e1",
   "text": "Unde este cana?"
  },
  {
   "hash": "025c61c1e8b2cf3e",
   "text": "gheață"
+ },
+ {
+  "hash": "963350ca32022cf8",
+  "text": "Aș vrea niște gheață, vă rog."
  },
  {
   "hash": "e15eb1e4ac7951cb",
@@ -1866,10 +2018,6 @@
  {
   "hash": "2bee4db93e076303",
   "text": "lună"
- },
- {
-  "hash": "6a38ed76b6436924",
-  "text": "o lună, două luni"
  },
  {
   "hash": "7eb296238b1309e8",
@@ -2492,8 +2640,8 @@
   "text": "un tată, doi tați"
  },
  {
-  "hash": "52384a30c6d2d092",
-  "text": "Unde este tata?"
+  "hash": "6f0a8e753159bc94",
+  "text": "Unde este tatăl?"
  },
  {
   "hash": "549829ee00e9a198",
@@ -2784,16 +2932,16 @@
   "text": "Unde este vânzătoarea?"
  },
  {
-  "hash": "2b42539dfeb376bc",
-  "text": "țăran"
+  "hash": "747e65ac35eebbdf",
+  "text": "fermier"
  },
  {
-  "hash": "5684b0784787b2e3",
-  "text": "un țăran, doi țărani"
+  "hash": "9b1ca0f5f13aa0f4",
+  "text": "un fermier, doi fermieri"
  },
  {
-  "hash": "47deb56c05883a49",
-  "text": "Unde este țăranul?"
+  "hash": "bb89a3a403fb5d58",
+  "text": "Unde este fermierul?"
  },
  {
   "hash": "0e6c369a521a86ad",
@@ -3412,16 +3560,16 @@
   "text": "un film, două filme"
  },
  {
-  "hash": "c1ebeb7a408a6167",
-  "text": "Unde este filmul?"
+  "hash": "4d915423be817f1b",
+  "text": "Îmi place filmul."
  },
  {
   "hash": "0c95d4025c8ab4b4",
   "text": "muzică"
  },
  {
-  "hash": "3c9f561fceb4c8df",
-  "text": "Unde este muzica?"
+  "hash": "67b90d6abb5ba2bb",
+  "text": "Îmi place muzica."
  },
  {
   "hash": "c91e40a91b103bce",
@@ -3432,8 +3580,8 @@
   "text": "un concert, două concerte"
  },
  {
-  "hash": "f82e51bb66b8cded",
-  "text": "Unde este concertul?"
+  "hash": "ae1af7e0f07e7fd4",
+  "text": "Îmi place concertul."
  },
  {
   "hash": "9ac5de89072969a0",
@@ -3444,8 +3592,8 @@
   "text": "o chitară, două chitare"
  },
  {
-  "hash": "df04847125f0c352",
-  "text": "Unde este chitara?"
+  "hash": "39d4c62eb34b2f21",
+  "text": "Îmi place chitara."
  },
  {
   "hash": "9521ea9fa822b636",
@@ -3456,16 +3604,16 @@
   "text": "un dans, două dansuri"
  },
  {
-  "hash": "86fe294418e3d957",
-  "text": "Unde este dansul?"
+  "hash": "5b1e12501518c1a4",
+  "text": "Îmi place dansul."
  },
  {
   "hash": "bb0559216ffd27f1",
   "text": "fotbal"
  },
  {
-  "hash": "65dd100074b0f8d5",
-  "text": "Unde este fotbalul?"
+  "hash": "f277d0bf414b68a8",
+  "text": "Îmi place fotbalul."
  },
  {
   "hash": "766ed74230d97593",
@@ -3476,16 +3624,16 @@
   "text": "o minge, două mingi"
  },
  {
-  "hash": "a4f4da1dcbc64569",
-  "text": "Unde este mingea?"
+  "hash": "5f7549f6fa7d37b8",
+  "text": "Îmi place mingea."
  },
  {
   "hash": "7903ba2940f47bfd",
   "text": "șah"
  },
  {
-  "hash": "94b288c24d23e110",
-  "text": "Unde este șahul?"
+  "hash": "84a78a4976540caf",
+  "text": "Îmi place șahul."
  },
  {
   "hash": "6779e08b31e1a7ec",
@@ -3496,8 +3644,8 @@
   "text": "o piscină, două piscine"
  },
  {
-  "hash": "1d95b36021e0fa1b",
-  "text": "Unde este piscina?"
+  "hash": "362f3ff73f0fecde",
+  "text": "Îmi place piscina."
  },
  {
   "hash": "f04433738517ffdd",
@@ -3508,8 +3656,8 @@
   "text": "o plimbare, două plimbări"
  },
  {
-  "hash": "9e2f49653b50d961",
-  "text": "Unde este plimbarea?"
+  "hash": "72d8bcb6e32a5d49",
+  "text": "Îmi place plimbarea."
  },
  {
   "hash": "da1555a15642e061",
@@ -3520,8 +3668,8 @@
   "text": "o excursie, două excursii"
  },
  {
-  "hash": "c18b2a8ae0e7514b",
-  "text": "Unde este excursia?"
+  "hash": "6d3ea0bd6d2f7f42",
+  "text": "Îmi place excursia."
  },
  {
   "hash": "66c4ddda540cd22a",
@@ -3532,8 +3680,8 @@
   "text": "o fotografie, două fotografii"
  },
  {
-  "hash": "6435e4e24a28e311",
-  "text": "Unde este fotografia?"
+  "hash": "b3b2a07f1bb9f7e2",
+  "text": "Îmi place fotografia."
  },
  {
   "hash": "6aa3d4a40c36b242",
@@ -4008,16 +4156,16 @@
   "text": "Unde este invitatul?"
  },
  {
-  "hash": "f6fd84fc6a0574b2",
-  "text": "coif"
+  "hash": "4874963ac0c5bc08",
+  "text": "coif de petrecere"
  },
  {
-  "hash": "fb30a8d1f26c6f48",
-  "text": "un coif, două coifuri"
+  "hash": "6bcae1c5c5c6702c",
+  "text": "un coif de petrecere, două coifuri de petrecere"
  },
  {
-  "hash": "ff5eb26cc264d7a6",
-  "text": "Unde este coiful?"
+  "hash": "e2691163766cd2a9",
+  "text": "Unde este coiful de petrecere?"
  },
  {
   "hash": "c7ab74d64552203e",

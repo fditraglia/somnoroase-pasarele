@@ -50,14 +50,14 @@ gradina	păianjen	spider	1	m|păianjeni|păianjenul|păianjenii
 fructe	măr	apple	1	
 fructe	pară	pear	1	
 fructe	prună	plum	1	
-fructe	cireașă	cherry	1	
+fructe	cireașă	cherry|cherries	s	
 fructe	căpșună	strawberry	1	
-fructe	zmeură	raspberry	1	
+fructe	zmeură	raspberries	0	
 fructe	piersică	peach	1	
-fructe	strugure	bunch of grapes	1	
+fructe	strugure	bunch of grapes|grapes	s	
 fructe	lămâie	lemon	1	
 fructe	portocală	orange	1	
-fructe	pepene	watermelon	1	
+fructe	pepene verde	watermelon	1	m|pepeni verzi|pepenele verde|pepenii verzi
 fructe	banană	banana	1	f|banane|banana|bananele
 legume	roșie	tomato	1	
 legume	cartof	potato	1	
@@ -82,15 +82,15 @@ mancare	iaurt	yogurt	1
 mancare	supă	soup	1	
 mancare	ciorbă	sour soup	1	
 mancare	mămăligă	polenta	1	
-mancare,craciun	sarma	cabbage roll	1	f|sarmale|sarmaua|sarmalele
+mancare,craciun	sarma	cabbage roll|cabbage rolls	s	f|sarmale|sarmaua|sarmalele
 mancare	cârnat	sausage	1	
-mancare	mic	skinless sausage	1	m|mici|micul|micii
+mancare	mic	skinless sausage|skinless sausages	s	m|mici|micul|micii
 dulciuri,nastere,nunta	tort	cake	1	
 dulciuri	prăjitură	pastry	1	
 dulciuri	înghețată	ice cream	1	
 dulciuri	ciocolată	chocolate	1	
 dulciuri	gogoașă	doughnut	1	
-dulciuri	clătită	pancake	1	
+dulciuri	clătită	pancake|pancakes	s	
 dulciuri	plăcintă	pie	1	
 dulciuri	bomboană	candy	1	
 dulciuri	covrig	pretzel	1	
@@ -159,7 +159,7 @@ lucruri	pieptăn	comb	1	m|piepteni|pieptănul|pieptenii
 lucruri	periuță de dinți	toothbrush	1	f|periuțe de dinți|periuța de dinți|periuțele de dinți
 lucruri	pastă de dinți	toothpaste	0	f|paste de dinți|pasta de dinți|pastele de dinți
 cer	soare	sun	0	
-cer	lună	moon	1	
+cer	lună	moon	0	
 cer,craciun	stea	star	1	
 cer	nor	cloud	1	
 cer	ploaie	rain	1	
@@ -212,7 +212,7 @@ corp	deget	finger	1
 corp	picior	leg	1	
 corp,martisor	inimă	heart	1	
 oameni	mamă	mother	1	
-oameni	tată	father	1	
+oameni	tată	father	1	m|tați|tatăl|tații
 oameni	frate	brother	1	
 oameni	soră	sister	1	
 oameni	bunic	grandfather	1	
@@ -237,7 +237,7 @@ meserii	pictor	painter	1
 meserii	cântăreț	singer	1	
 meserii	profesoară	teacher (woman)	1	f|profesoare|profesoara|profesoarele
 meserii	vânzătoare	saleswoman	1	f|vânzătoare|vânzătoarea|vânzătoarele
-meserii	țăran	peasant	1	
+meserii	fermier	farmer	1	m|fermieri|fermierul|fermierii
 transport	mașină	car	1	
 transport	tren	train	1	
 transport	avion	airplane	1	
@@ -341,7 +341,7 @@ nastere	balon	balloon	1	n|baloane|balonul|baloanele
 nastere	petrecere	party	1	f|petreceri|petrecerea|petrecerile
 nastere	prieten	friend	1	m|prieteni|prietenul|prietenii
 nastere	invitat	guest	1	m|invitați|invitatul|invitații
-nastere	coif	party hat	1	n|coifuri|coiful|coifurile
+nastere	coif de petrecere	party hat	1	n|coifuri de petrecere|coiful de petrecere|coifurile de petrecere
 nastere	păpușă	doll	1	f|păpuși|păpușa|păpușile
 nastere	ursuleț	teddy bear	1	m|ursuleți|ursulețul|ursuleții
 nastere	clovn	clown	1	m|clovni|clovnul|clovnii

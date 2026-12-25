@@ -55,8 +55,17 @@ export function makeLabel(scene, option, size = {}) {
     }
   } else {
     ctx.fillStyle = '#3d2314';
-    fitFont(ctx, option.text, 600, FONT_DISPLAY, Math.min(30, h * 0.5), w - 26, 13);
-    ctx.fillText(option.text, (w / 2) * SCALE, h * 0.53 * SCALE);
+    const { text } = option;
+    const one = fitFont(ctx, text, 600, FONT_DISPLAY, Math.min(30, h * 0.5), w - 26, 13);
+    // a phrase that would be small on one line takes two, split near the middle
+    const spaces = [...text.matchAll(/ /g)].map((m) => m.index);
+    if (one < 18 && spaces.length) {
+      const at = spaces.reduce((x, y) => (Math.abs(y - text.length / 2) < Math.abs(x - text.length / 2) ? y : x));
+      const lines = [text.slice(0, at), text.slice(at + 1)];
+      const longest = lines.reduce((x, y) => (y.length > x.length ? y : x));
+      const line = fitFont(ctx, longest, 600, FONT_DISPLAY, h * 0.36, w - 26, 13);
+      lines.forEach((l, i) => ctx.fillText(l, (w / 2) * SCALE, (h * 0.53 + (i - 0.5) * line) * SCALE));
+    } else ctx.fillText(text, (w / 2) * SCALE, h * 0.53 * SCALE);
   }
 
   serial += 1;

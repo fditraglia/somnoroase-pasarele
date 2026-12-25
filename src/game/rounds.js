@@ -9,7 +9,7 @@
 //   options  the labels on the targets; exactly one has key === answer
 //   reveal   what is shown and said once the right target is hit
 import Phaser from 'phaser';
-import { wordsOf, GENDER_NAME } from '../data/content.js';
+import { TOPICS, wordsOf, iconOf, nameOf, enOf, GENDER_NAME } from '../data/content.js';
 import { progress } from '../state/progress.js';
 
 const shuffle = (a) => Phaser.Utils.Array.Shuffle(a.slice());
@@ -51,7 +51,7 @@ const EN_PLURAL = {
 };
 const NO_EN_PLURAL = new Set(['pants', 'luggage', 'bunch of grapes', 'scissors', 'money', 'paper', 'corn', 'polenta',
   'lightning', 'bread', 'sweet bread', 'rain', 'wind', 'soap', 'shampoo',
-  'gingerbread', 'Easter bread']);
+  'gingerbread', 'Easter bread', 'raspberries']);
 function enPlural(en) {
   if (NO_EN_PLURAL.has(en)) return null;
   if (EN_PLURAL[en]) return EN_PLURAL[en];
@@ -74,7 +74,7 @@ const LOOKALIKES = `
   brutar/bucătar, colindător/stea, iesle/stea, Moș Crăciun/cadou, coroniță/brad, mărțișor/șnur,
   mărțișor/fundă, mărțișor/brățară, mărțișor/potcoavă, șnur/brățară, fundă/șnur, felicitare/inimă,
   buchet/lalea, ou roșu/coș, ou roșu/iepuraș, coș/iepuraș, preot/cruce, pască/cozonac, drob/cozonac,
-  candelă/lumânare, petrecere/coif, petrecere/prieten, invitat/cadou, invitat/prieten,
+  candelă/lumânare, petrecere/coif de petrecere, petrecere/prieten, invitat/cadou, invitat/prieten,
   jucărie/păpușă, jucărie/ursuleț, jucărie/zmeu, mire/costum, mire/papion, costum/papion,
   mireasă/voal, mireasă/buchet, mire/naș, mireasă/nașă
 `.split(',').map((pair) => pair.trim().split('/'));
@@ -89,11 +89,12 @@ function distinct(w, candidates) {
   return kept;
 }
 
-const picOption = (w, caption) => ({ key: w.ro, kind: 'pic', sub: caption ? w.en : null, word: w });
+const picOption = (w, caption) => ({ key: w.ro, kind: 'pic', sub: caption ? enOf(w) : null, word: w });
 const pictured = (w, text) => ({ main: text, pics: [w] });
 // A name such as Moș Crăciun has no separate form for "the", in either language.
 const isName = (w) => w.def === w.ro;
-const theEn = (w) => (isName(w) ? w.en : `the ${w.en}`);
+// The English plural, or null where there is no natural one.
+const manyEn = (w) => (w.count ? w.nameEn ?? enPlural(w.en) : null);
 const textOption = (text, extra = {}) => ({ key: text, kind: 'text', text, ...extra });
 const entryText = (w) => (w.entry ? w.entry.replace(', ', '  ·  ') : w.ro);
 
@@ -103,28 +104,29 @@ const BUILD = {
   read(w, others) {
     const caption = (x) => progress.strength(x.ro) < 2; // English help until a word is familiar
     return {
-      prompt: { main: w.ro, sub: 'Find the picture', audio: w.a.w },
+      prompt: { main: nameOf(w), sub: 'Find the picture', audio: w.a.w },
       options: [w, ...others].map((x) => picOption(x, caption(x))),
       answer: w.ro,
-      reveal: { main: entryText(w), sub: w.en, audio: [w.a.e ?? w.a.w] },
+      reveal: { main: entryText(w), sub: enOf(w), audio: [w.a.e ?? w.a.w] },
     };
   },
-  // Tier 2: a spoken question only ("Unde este pisica?"); find the picture.
+  // Tier 2: a spoken sentence only ("Unde este pisica?"); find the picture. The
+  // answer repeats the sentence and leaves the player time to say it.
   listen(w, others) {
     return {
       prompt: { main: '🔊  ?', sub: 'Listen, then find the picture', audio: w.a.q, afterMain: w.ask },
       options: [w, ...others].map((x) => picOption(x, false)),
       answer: w.ro,
-      reveal: { main: w.ask, sub: `Where ${w.ask.startsWith('Unde sunt') ? 'are' : 'is'} ${theEn(w)}?`, audio: [w.a.w] },
+      reveal: { main: w.ask, sub: w.askEn, audio: [w.a.q], sayIt: true },
     };
   },
   // Tier 2: a picture; find the Romanian word.
   name(w, others) {
     return {
-      prompt: { ...pictured(w, w.en), sub: 'Find the Romanian word', audio: null },
-      options: [w, ...others].map((x) => textOption(x.ro, { word: x })),
-      answer: w.ro,
-      reveal: { main: entryText(w), sub: w.en, audio: [w.a.e ?? w.a.w] },
+      prompt: { ...pictured(w, enOf(w)), sub: 'Find the Romanian word', audio: null },
+      options: [w, ...others].map((x) => textOption(nameOf(x), { word: x })),
+      answer: nameOf(w),
+      reveal: { main: entryText(w), sub: enOf(w), audio: [w.a.e ?? w.a.w] },
     };
   },
   // Tier 3: Romanian has three genders, and counting shows which one a noun
@@ -143,17 +145,17 @@ const BUILD = {
   },
   // Tier 3: one or many? All the labels are real forms.
   number(w, others, n) {
-    const many = Math.random() < 0.7;
+    const many = !!w.name || Math.random() < 0.7; // the picture of sarmale already shows several
     const forms = [textOption(w.ro, { gloss: 'just one' }), textOption(w.pl, { gloss: 'more than one' })];
     for (const o of others) {
       if (forms.length >= n) break;
       const f = many ? o.pl : o.ro;
-      if (!forms.some((x) => x.key === f)) forms.push(textOption(f, { word: o }));
+      if (!forms.some((x) => x.key === f)) forms.push(textOption(f, { word: o, gloss: many ? manyEn(o) ?? o.en : o.en }));
     }
     return {
       prompt: {
         main: '?',
-        pics: Array(many ? 3 : 1).fill(w),
+        pics: Array(many && !w.name ? 3 : 1).fill(w),
         sub: many ? 'More than one — find the plural' : 'Just one — find the singular',
         audio: null,
       },
@@ -164,8 +166,8 @@ const BUILD = {
   },
   // Tier 3: Romanian attaches "the" to the end of the noun.
   definite(w, others, n) {
-    const enPl = w.count ? enPlural(w.en) : null;
-    const plural = !!enPl && w.defPl !== w.def && Math.random() < 0.35;
+    const enPl = manyEn(w);
+    const plural = !!w.name || (!!enPl && w.defPl !== w.def && Math.random() < 0.35);
     const mine = w.count
       ? [[w.ro, `${w.en}`], [w.def, `the ${w.en}`], [w.pl, 'more than one'], [w.defPl, 'the … (many)']]
       : [[w.ro, w.en], [w.def, `the ${w.en}`]];
@@ -188,8 +190,8 @@ const BUILD = {
       options: forms.slice(0, Math.max(n, 2)),
       answer,
       reveal: plural
-        ? { main: `${w.pl}  →  ${w.defPl}`, sub: `${enPl}  →  the ${enPl}`, audio: [w.a.e] }
-        : { main: `${w.ro}  →  ${w.def}`, sub: `${w.en}  →  the ${w.en}`, audio: [w.a.q] },
+        ? { main: `${w.pl}  →  ${w.defPl}`, sub: `${enPl}  →  the ${enPl}`, audio: [w.name ? w.a.d ?? w.a.q : w.a.e] }
+        : { main: `${w.ro}  →  ${w.def}`, sub: `${w.en}  →  the ${w.en}`, audio: [w.a.d ?? w.a.q] },
     };
   },
 };
@@ -206,12 +208,39 @@ function fitType(type, w) {
 const poolOf = (topic, tier) => wordsOf(topic).filter((w) => tier.id !== 3 || !isName(w));
 
 // Choose the level's words: the least familiar first, so replaying a topic
-// drills what was missed. Ties are broken at random.
+// drills what was missed. A week without practice counts like one step of
+// strength lost (up to four), so known words return too. Ties are broken at random.
 function chooseWords(topic, tier, count) {
   const all = shuffle(poolOf(topic, tier));
-  const score = (w) => progress.strength(w.ro) + (progress.seen(w.ro) ? 0.5 : 0)
+  const known = (w) => (progress.seen(w.ro) ? progress.strength(w.ro) + 0.5 - Math.min(progress.daysSince(w.ro) / 7, 4) : 0);
+  const score = (w) => known(w)
     + (tier.id === 3 && !w.count ? 2 : 0);
   return all.sort((a, b) => score(a) - score(b)).slice(0, count);
+}
+
+// Holidays, listening level: a situation; find what people say. The wrong
+// answers are what people say on the other holidays. "La mulți ani!" is offered
+// only on a birthday, because it is heard on many other occasions too.
+const GREET_AT = 4; // replaces this round, whose labels are wide signs
+function greetRound(topic, tier) {
+  const said = topic.greeting;
+  const k = Phaser.Math.Between(0, said.length - 1);
+  const card = (g, icon) => ({ ro: g.ro, en: g.en, pic: icon.pic, a: { w: g.a, e: g.a } });
+  const mine = card(said[k], iconOf(topic));
+  const others = shuffle(TOPICS.filter((t) => t.holiday && t !== topic && t.id !== 'nastere'))
+    .slice(0, tier.counts[GREET_AT] - 1).map((t) => card(t.greeting[0], iconOf(t)));
+  return {
+    type: 'greet', mechanic: tier.mechanics[GREET_AT], word: mine, greeting: true, index: GREET_AT,
+    prompt: {
+      main: k ? `Someone says: ${said[0].ro}` : topic.situation,
+      pics: [iconOf(topic)],
+      sub: k ? 'What do you answer?' : 'What do you say?',
+      audio: k ? said[0].a : null,
+    },
+    options: shuffle([mine, ...others].map((x) => textOption(x.ro, { word: x }))),
+    answer: mine.ro,
+    reveal: { main: mine.ro, sub: mine.en, audio: [mine.a.w], sayIt: true },
+  };
 }
 
 export function buildSession(topic, tierId) {
@@ -230,6 +259,7 @@ export function buildSession(topic, tierId) {
     round.options = shuffle(round.options);
     return { ...round, type, mechanic, word: w, index: i };
   });
+  if (topic.holiday && tier.id === 2) rounds[GREET_AT] = greetRound(topic, tier);
   return { topic, tier, rounds };
 }
 

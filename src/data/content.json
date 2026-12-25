@@ -1,7 +1,213 @@
 {
+ "sections": [
+  {
+   "id": "sarbatori",
+   "ro": "Sărbători",
+   "en": "Holidays"
+  },
+  {
+   "id": "natura",
+   "ro": "Natură",
+   "en": "Nature"
+  },
+  {
+   "id": "mancare",
+   "ro": "Mâncare și băutură",
+   "en": "Food and drink"
+  },
+  {
+   "id": "acasa",
+   "ro": "Acasă",
+   "en": "At home"
+  },
+  {
+   "id": "oameni",
+   "ro": "Oameni",
+   "en": "People"
+  },
+  {
+   "id": "lume",
+   "ro": "În lume",
+   "en": "Out and about"
+  }
+ ],
  "topics": [
   {
+   "id": "craciun",
+   "section": "sarbatori",
+   "ro": "Crăciun",
+   "en": "Christmas",
+   "icon": "Moș Crăciun",
+   "words": [
+    "Moș Crăciun",
+    "sanie",
+    "ren",
+    "cadou",
+    "glob",
+    "clopoțel",
+    "înger",
+    "colindător",
+    "om de zăpadă",
+    "turtă dulce",
+    "coroniță",
+    "iesle",
+    "sarma",
+    "cozonac",
+    "stea",
+    "brad"
+   ],
+   "holiday": true,
+   "situation": "It is Christmas Day.",
+   "greeting": [
+    {
+     "ro": "Crăciun fericit!",
+     "en": "Merry Christmas!",
+     "a": "96be68f64fc23718"
+    }
+   ]
+  },
+  {
+   "id": "martisor",
+   "section": "sarbatori",
+   "ro": "Mărțișor",
+   "en": "The first of March",
+   "icon": "mărțișor",
+   "words": [
+    "mărțișor",
+    "șnur",
+    "fundă",
+    "ghiocel",
+    "narcisă",
+    "zambilă",
+    "buchet",
+    "felicitare",
+    "potcoavă",
+    "trifoi",
+    "hornar",
+    "brățară",
+    "rândunică",
+    "lalea",
+    "buburuză",
+    "inimă"
+   ],
+   "holiday": true,
+   "situation": "You give a friend a mărțișor.",
+   "greeting": [
+    {
+     "ro": "O primăvară frumoasă!",
+     "en": "Have a lovely spring!",
+     "a": "b6d4425b3997ae96"
+    }
+   ]
+  },
+  {
+   "id": "paste",
+   "section": "sarbatori",
+   "ro": "Paște",
+   "en": "Easter",
+   "icon": "ou roșu",
+   "words": [
+    "ou roșu",
+    "lumânare",
+    "miel",
+    "iepuraș",
+    "pască",
+    "clopot",
+    "coș",
+    "preot",
+    "icoană",
+    "cruce",
+    "drob",
+    "candelă",
+    "cozonac",
+    "biserică"
+   ],
+   "holiday": true,
+   "situation": "You greet someone on Easter Sunday.",
+   "greeting": [
+    {
+     "ro": "Hristos a înviat!",
+     "en": "Christ is risen!",
+     "a": "e1d49f4b0fab61dc"
+    },
+    {
+     "ro": "Adevărat a înviat!",
+     "en": "Truly He is risen!",
+     "a": "21498396d08ea998"
+    }
+   ]
+  },
+  {
+   "id": "nastere",
+   "section": "sarbatori",
+   "ro": "Zi de naștere",
+   "en": "Birthday",
+   "icon": "balon",
+   "words": [
+    "balon",
+    "petrecere",
+    "prieten",
+    "invitat",
+    "coif de petrecere",
+    "păpușă",
+    "ursuleț",
+    "clovn",
+    "artificii",
+    "jucărie",
+    "fursec",
+    "zmeu",
+    "tort",
+    "cadou",
+    "felicitare",
+    "lumânare"
+   ],
+   "holiday": true,
+   "situation": "It is your friend's birthday.",
+   "greeting": [
+    {
+     "ro": "La mulți ani!",
+     "en": "Happy birthday!",
+     "a": "86cc6a699b51db7c"
+    }
+   ]
+  },
+  {
+   "id": "nunta",
+   "section": "sarbatori",
+   "ro": "Nuntă",
+   "en": "Wedding",
+   "icon": "mireasă",
+   "words": [
+    "mire",
+    "mireasă",
+    "verighetă",
+    "voal",
+    "naș",
+    "nașă",
+    "lăutar",
+    "horă",
+    "șampanie",
+    "invitație",
+    "costum",
+    "papion",
+    "tort",
+    "biserică",
+    "buchet",
+    "preot"
+   ],
+   "holiday": true,
+   "situation": "You congratulate the newlyweds.",
+   "greeting": [
+    {
+     "ro": "Casă de piatră!",
+     "en": "A house of stone! (a lasting marriage)",
+     "a": "af668a212bbfa34b"
+    }
+   ]
+  },
+  {
    "id": "animale",
+   "section": "natura",
    "ro": "Animale",
    "en": "Animals",
    "icon": "câine",
@@ -22,6 +228,7 @@
   },
   {
    "id": "salbatice",
+   "section": "natura",
    "ro": "Animale sălbatice",
    "en": "Wild animals",
    "icon": "leu",
@@ -42,6 +249,7 @@
   },
   {
    "id": "pasari",
+   "section": "natura",
    "ro": "Păsări",
    "en": "Birds",
    "icon": "bufniță",
@@ -62,6 +270,7 @@
   },
   {
    "id": "gradina",
+   "section": "natura",
    "ro": "În grădină",
    "en": "In the garden",
    "icon": "floare",
@@ -81,7 +290,50 @@
    ]
   },
   {
+   "id": "natura",
+   "section": "natura",
+   "ro": "Natură",
+   "en": "Nature",
+   "icon": "munte",
+   "words": [
+    "munte",
+    "deal",
+    "câmp",
+    "pădure",
+    "râu",
+    "lac",
+    "mare",
+    "insulă",
+    "plajă",
+    "piatră",
+    "brad",
+    "frunză"
+   ]
+  },
+  {
+   "id": "cer",
+   "section": "natura",
+   "ro": "Cer și vreme",
+   "en": "Sky and weather",
+   "icon": "soare",
+   "words": [
+    "soare",
+    "lună",
+    "stea",
+    "nor",
+    "ploaie",
+    "zăpadă",
+    "vânt",
+    "furtună",
+    "fulger",
+    "curcubeu",
+    "ceață",
+    "umbrelă"
+   ]
+  },
+  {
    "id": "fructe",
+   "section": "mancare",
    "ro": "Fructe",
    "en": "Fruit",
    "icon": "măr",
@@ -96,12 +348,13 @@
     "strugure",
     "lămâie",
     "portocală",
-    "pepene",
+    "pepene verde",
     "banană"
    ]
   },
   {
    "id": "legume",
+   "section": "mancare",
    "ro": "Legume",
    "en": "Vegetables",
    "icon": "morcov",
@@ -122,6 +375,7 @@
   },
   {
    "id": "mancare",
+   "section": "mancare",
    "ro": "Mâncare",
    "en": "Food",
    "icon": "pâine",
@@ -144,6 +398,7 @@
   },
   {
    "id": "dulciuri",
+   "section": "mancare",
    "ro": "Dulciuri",
    "en": "Sweets",
    "icon": "tort",
@@ -165,6 +420,7 @@
   },
   {
    "id": "masa",
+   "section": "mancare",
    "ro": "Băuturi",
    "en": "Drinks",
    "icon": "cafea",
@@ -184,27 +440,8 @@
    ]
   },
   {
-   "id": "bucatarie",
-   "ro": "Bucătăria",
-   "en": "The kitchen",
-   "icon": "oală",
-   "words": [
-    "frigider",
-    "aragaz",
-    "oală",
-    "tigaie",
-    "ceainic",
-    "farfurie",
-    "castron",
-    "lingură",
-    "furculiță",
-    "cuțit",
-    "șervețel",
-    "sare"
-   ]
-  },
-  {
    "id": "casa",
+   "section": "acasa",
    "ro": "Casa",
    "en": "The house",
    "icon": "casă",
@@ -225,6 +462,7 @@
   },
   {
    "id": "acasa",
+   "section": "acasa",
    "ro": "Camera",
    "en": "The room",
    "icon": "canapea",
@@ -245,6 +483,7 @@
   },
   {
    "id": "lucruri",
+   "section": "acasa",
    "ro": "Baia",
    "en": "The bathroom",
    "icon": "duș",
@@ -264,47 +503,72 @@
    ]
   },
   {
-   "id": "cer",
-   "ro": "Cer și vreme",
-   "en": "Sky and weather",
-   "icon": "soare",
+   "id": "bucatarie",
+   "section": "acasa",
+   "ro": "Bucătăria",
+   "en": "The kitchen",
+   "icon": "oală",
    "words": [
-    "soare",
-    "lună",
-    "stea",
-    "nor",
-    "ploaie",
-    "zăpadă",
-    "vânt",
-    "furtună",
-    "fulger",
-    "curcubeu",
-    "ceață",
-    "umbrelă"
+    "frigider",
+    "aragaz",
+    "oală",
+    "tigaie",
+    "ceainic",
+    "farfurie",
+    "castron",
+    "lingură",
+    "furculiță",
+    "cuțit",
+    "șervețel",
+    "sare"
    ]
   },
   {
-   "id": "natura",
-   "ro": "Natură",
-   "en": "Nature",
-   "icon": "munte",
+   "id": "oameni",
+   "section": "oameni",
+   "ro": "Familie și oameni",
+   "en": "Family and people",
+   "icon": "familie",
    "words": [
-    "munte",
-    "deal",
-    "câmp",
-    "pădure",
-    "râu",
-    "lac",
-    "mare",
-    "insulă",
-    "plajă",
-    "piatră",
-    "brad",
-    "frunză"
+    "mamă",
+    "tată",
+    "frate",
+    "soră",
+    "bunic",
+    "bunică",
+    "familie",
+    "bărbat",
+    "femeie",
+    "băiat",
+    "fată",
+    "copil"
+   ]
+  },
+  {
+   "id": "corp",
+   "section": "oameni",
+   "ro": "Corpul",
+   "en": "The body",
+   "icon": "mână",
+   "words": [
+    "cap",
+    "păr",
+    "ochi",
+    "ureche",
+    "nas",
+    "gură",
+    "dinte",
+    "limbă",
+    "braț",
+    "mână",
+    "deget",
+    "picior",
+    "inimă"
    ]
   },
   {
    "id": "haine",
+   "section": "oameni",
    "ro": "Haine",
    "en": "Clothes",
    "icon": "tricou",
@@ -328,48 +592,8 @@
    ]
   },
   {
-   "id": "corp",
-   "ro": "Corpul",
-   "en": "The body",
-   "icon": "mână",
-   "words": [
-    "cap",
-    "păr",
-    "ochi",
-    "ureche",
-    "nas",
-    "gură",
-    "dinte",
-    "limbă",
-    "braț",
-    "mână",
-    "deget",
-    "picior",
-    "inimă"
-   ]
-  },
-  {
-   "id": "oameni",
-   "ro": "Familie și oameni",
-   "en": "Family and people",
-   "icon": "familie",
-   "words": [
-    "mamă",
-    "tată",
-    "frate",
-    "soră",
-    "bunic",
-    "bunică",
-    "familie",
-    "bărbat",
-    "femeie",
-    "băiat",
-    "fată",
-    "copil"
-   ]
-  },
-  {
    "id": "meserii",
+   "section": "oameni",
    "ro": "Meserii",
    "en": "Jobs",
    "icon": "polițist",
@@ -388,11 +612,12 @@
     "cântăreț",
     "profesoară",
     "vânzătoare",
-    "țăran"
+    "fermier"
    ]
   },
   {
    "id": "transport",
+   "section": "lume",
    "ro": "Transport",
    "en": "Getting around",
    "icon": "mașină",
@@ -413,6 +638,7 @@
   },
   {
    "id": "oras",
+   "section": "lume",
    "ro": "În oraș",
    "en": "In town",
    "icon": "biserică",
@@ -436,6 +662,7 @@
   },
   {
    "id": "calatorie",
+   "section": "lume",
    "ro": "Călătorie",
    "en": "Travel",
    "icon": "valiză",
@@ -456,6 +683,7 @@
   },
   {
    "id": "scoala",
+   "section": "lume",
    "ro": "La școală",
    "en": "At school",
    "icon": "creion",
@@ -476,6 +704,7 @@
   },
   {
    "id": "timpliber",
+   "section": "lume",
    "ro": "Timp liber",
    "en": "Free time",
    "icon": "chitară",
@@ -493,169 +722,6 @@
     "excursie",
     "fotografie"
    ]
-  },
-  {
-   "id": "craciun",
-   "ro": "Crăciun",
-   "en": "Christmas",
-   "icon": "Moș Crăciun",
-   "words": [
-    "Moș Crăciun",
-    "sanie",
-    "ren",
-    "cadou",
-    "glob",
-    "clopoțel",
-    "înger",
-    "colindător",
-    "om de zăpadă",
-    "turtă dulce",
-    "coroniță",
-    "iesle",
-    "sarma",
-    "cozonac",
-    "stea",
-    "brad"
-   ],
-   "holiday": true,
-   "greeting": [
-    {
-     "ro": "Crăciun fericit!",
-     "en": "Merry Christmas!",
-     "a": "96be68f64fc23718"
-    }
-   ]
-  },
-  {
-   "id": "martisor",
-   "ro": "Mărțișor",
-   "en": "The first of March",
-   "icon": "mărțișor",
-   "words": [
-    "mărțișor",
-    "șnur",
-    "fundă",
-    "ghiocel",
-    "narcisă",
-    "zambilă",
-    "buchet",
-    "felicitare",
-    "potcoavă",
-    "trifoi",
-    "hornar",
-    "brățară",
-    "rândunică",
-    "lalea",
-    "buburuză",
-    "inimă"
-   ],
-   "holiday": true,
-   "greeting": [
-    {
-     "ro": "O primăvară frumoasă!",
-     "en": "Have a lovely spring!",
-     "a": "b6d4425b3997ae96"
-    }
-   ]
-  },
-  {
-   "id": "paste",
-   "ro": "Paște",
-   "en": "Easter",
-   "icon": "ou roșu",
-   "words": [
-    "ou roșu",
-    "lumânare",
-    "miel",
-    "iepuraș",
-    "pască",
-    "clopot",
-    "coș",
-    "preot",
-    "icoană",
-    "cruce",
-    "drob",
-    "candelă",
-    "cozonac",
-    "biserică"
-   ],
-   "holiday": true,
-   "greeting": [
-    {
-     "ro": "Hristos a înviat!",
-     "en": "Christ is risen!",
-     "a": "e1d49f4b0fab61dc"
-    },
-    {
-     "ro": "Adevărat a înviat!",
-     "en": "Truly He is risen!",
-     "a": "21498396d08ea998"
-    }
-   ]
-  },
-  {
-   "id": "nastere",
-   "ro": "Zi de naștere",
-   "en": "Birthday",
-   "icon": "balon",
-   "words": [
-    "balon",
-    "petrecere",
-    "prieten",
-    "invitat",
-    "coif",
-    "păpușă",
-    "ursuleț",
-    "clovn",
-    "artificii",
-    "jucărie",
-    "fursec",
-    "zmeu",
-    "tort",
-    "cadou",
-    "felicitare",
-    "lumânare"
-   ],
-   "holiday": true,
-   "greeting": [
-    {
-     "ro": "La mulți ani!",
-     "en": "Happy birthday!",
-     "a": "86cc6a699b51db7c"
-    }
-   ]
-  },
-  {
-   "id": "nunta",
-   "ro": "Nuntă",
-   "en": "Wedding",
-   "icon": "mireasă",
-   "words": [
-    "mire",
-    "mireasă",
-    "verighetă",
-    "voal",
-    "naș",
-    "nașă",
-    "lăutar",
-    "horă",
-    "șampanie",
-    "invitație",
-    "costum",
-    "papion",
-    "tort",
-    "biserică",
-    "buchet",
-    "preot"
-   ],
-   "holiday": true,
-   "greeting": [
-    {
-     "ro": "Casă de piatră!",
-     "en": "A house of stone! (a lasting marriage)",
-     "a": "af668a212bbfa34b"
-    }
-   ]
   }
  ],
  "words": {
@@ -670,6 +736,7 @@
    "count": true,
    "entry": "un câine, doi câini",
    "ask": "Unde este câinele?",
+   "askEn": "Where is the dog?",
    "a": {
     "w": "2766364bc3e20d45",
     "e": "9a20a0e52eaffda0",
@@ -687,6 +754,7 @@
    "count": true,
    "entry": "o pisică, două pisici",
    "ask": "Unde este pisica?",
+   "askEn": "Where is the cat?",
    "a": {
     "w": "d0bf31a93547df48",
     "e": "0d0ddcfae8eb31c9",
@@ -704,6 +772,7 @@
    "count": true,
    "entry": "un cal, doi cai",
    "ask": "Unde este calul?",
+   "askEn": "Where is the horse?",
    "a": {
     "w": "11b04fd085cd2295",
     "e": "2511c5596de80a26",
@@ -721,6 +790,7 @@
    "count": true,
    "entry": "o vacă, două vaci",
    "ask": "Unde este vaca?",
+   "askEn": "Where is the cow?",
    "a": {
     "w": "92e8176c6ba92ba2",
     "e": "e3cb42d54789ed6d",
@@ -738,6 +808,7 @@
    "count": true,
    "entry": "un porc, doi porci",
    "ask": "Unde este porcul?",
+   "askEn": "Where is the pig?",
    "a": {
     "w": "23340a012c84c7db",
     "e": "32d496c9246dc03c",
@@ -755,6 +826,7 @@
    "count": true,
    "entry": "o oaie, două oi",
    "ask": "Unde este oaia?",
+   "askEn": "Where is the sheep?",
    "a": {
     "w": "a30028a5254fa9f0",
     "e": "a44a59a7b62755ab",
@@ -772,6 +844,7 @@
    "count": true,
    "entry": "o capră, două capre",
    "ask": "Unde este capra?",
+   "askEn": "Where is the goat?",
    "a": {
     "w": "ffc6a2ed32c1cabc",
     "e": "22af91424dfc3c1a",
@@ -789,6 +862,7 @@
    "count": true,
    "entry": "un iepure, doi iepuri",
    "ask": "Unde este iepurele?",
+   "askEn": "Where is the rabbit?",
    "a": {
     "w": "614892ff30487b9c",
     "e": "5f9a2a53a8aaac07",
@@ -806,6 +880,7 @@
    "count": true,
    "entry": "un măgar, doi măgari",
    "ask": "Unde este măgarul?",
+   "askEn": "Where is the donkey?",
    "a": {
     "w": "ef2618f6bb362dc3",
     "e": "625be9db9f1963a9",
@@ -823,6 +898,7 @@
    "count": true,
    "entry": "un șoarece, doi șoareci",
    "ask": "Unde este șoarecele?",
+   "askEn": "Where is the mouse?",
    "a": {
     "w": "a624501539624b22",
     "e": "3285936ff810d4ce",
@@ -840,6 +916,7 @@
    "count": true,
    "entry": "un pește, doi pești",
    "ask": "Unde este peștele?",
+   "askEn": "Where is the fish?",
    "a": {
     "w": "52a72a906474635f",
     "e": "6a04f6e7a7461a05",
@@ -857,6 +934,7 @@
    "count": true,
    "entry": "o pasăre, două păsări",
    "ask": "Unde este pasărea?",
+   "askEn": "Where is the bird?",
    "a": {
     "w": "d0b16365b64afed9",
     "e": "2bfeabccbd165b9c",
@@ -874,6 +952,7 @@
    "count": true,
    "entry": "un urs, doi urși",
    "ask": "Unde este ursul?",
+   "askEn": "Where is the bear?",
    "a": {
     "w": "288d7bcd44830b89",
     "e": "bf4a93ea848a6c5e",
@@ -891,6 +970,7 @@
    "count": true,
    "entry": "un lup, doi lupi",
    "ask": "Unde este lupul?",
+   "askEn": "Where is the wolf?",
    "a": {
     "w": "a6d94554224331d7",
     "e": "8a3823727fb7ff9d",
@@ -908,6 +988,7 @@
    "count": true,
    "entry": "o vulpe, două vulpi",
    "ask": "Unde este vulpea?",
+   "askEn": "Where is the fox?",
    "a": {
     "w": "2cf0292c4d82cd79",
     "e": "271778b188e97b52",
@@ -925,6 +1006,7 @@
    "count": true,
    "entry": "un cerb, doi cerbi",
    "ask": "Unde este cerbul?",
+   "askEn": "Where is the deer?",
    "a": {
     "w": "9126d699709c6d76",
     "e": "3c4d4ee9dd5804f0",
@@ -942,6 +1024,7 @@
    "count": true,
    "entry": "un arici, doi arici",
    "ask": "Unde este ariciul?",
+   "askEn": "Where is the hedgehog?",
    "a": {
     "w": "834e5473bb061aad",
     "e": "379272adaa11b15c",
@@ -959,6 +1042,7 @@
    "count": true,
    "entry": "o veveriță, două veverițe",
    "ask": "Unde este veverița?",
+   "askEn": "Where is the squirrel?",
    "a": {
     "w": "91e2b2377813113f",
     "e": "ec56fde8f852f15d",
@@ -976,6 +1060,7 @@
    "count": true,
    "entry": "un mistreț, doi mistreți",
    "ask": "Unde este mistrețul?",
+   "askEn": "Where is the wild boar?",
    "a": {
     "w": "2812f1bf6dbe56f9",
     "e": "cc21f91d90685e54",
@@ -993,6 +1078,7 @@
    "count": true,
    "entry": "un leu, doi lei",
    "ask": "Unde este leul?",
+   "askEn": "Where is the lion?",
    "a": {
     "w": "d98db905cdcb75d9",
     "e": "ba15eebab3390e24",
@@ -1010,6 +1096,7 @@
    "count": true,
    "entry": "un elefant, doi elefanți",
    "ask": "Unde este elefantul?",
+   "askEn": "Where is the elephant?",
    "a": {
     "w": "741e1e672b049b06",
     "e": "696903d13e1340de",
@@ -1027,6 +1114,7 @@
    "count": true,
    "entry": "o girafă, două girafe",
    "ask": "Unde este girafa?",
+   "askEn": "Where is the giraffe?",
    "a": {
     "w": "6bedaaf3ddd4887d",
     "e": "0a4d2f9297fee9d8",
@@ -1044,6 +1132,7 @@
    "count": true,
    "entry": "o maimuță, două maimuțe",
    "ask": "Unde este maimuța?",
+   "askEn": "Where is the monkey?",
    "a": {
     "w": "6dc7e788cbe7dae6",
     "e": "ab86c39affdd7315",
@@ -1061,6 +1150,7 @@
    "count": true,
    "entry": "un șarpe, doi șerpi",
    "ask": "Unde este șarpele?",
+   "askEn": "Where is the snake?",
    "a": {
     "w": "54d32a22d9b46f17",
     "e": "ce75f41c24a111ea",
@@ -1078,6 +1168,7 @@
    "count": true,
    "entry": "o vrabie, două vrăbii",
    "ask": "Unde este vrabia?",
+   "askEn": "Where is the sparrow?",
    "a": {
     "w": "28935222a58a2387",
     "e": "4565d98c95e85aae",
@@ -1095,6 +1186,7 @@
    "count": true,
    "entry": "o rândunică, două rândunici",
    "ask": "Unde este rândunica?",
+   "askEn": "Where is the swallow?",
    "a": {
     "w": "81c04f88d064cf8d",
     "e": "f287ded56a13089b",
@@ -1112,6 +1204,7 @@
    "count": true,
    "entry": "o barză, două berze",
    "ask": "Unde este barza?",
+   "askEn": "Where is the stork?",
    "a": {
     "w": "3177ab9c128e5bfb",
     "e": "1c7a5a8b704bc9a3",
@@ -1129,6 +1222,7 @@
    "count": true,
    "entry": "o bufniță, două bufnițe",
    "ask": "Unde este bufnița?",
+   "askEn": "Where is the owl?",
    "a": {
     "w": "107dfda8eec62f57",
     "e": "4e79b1ad411032f3",
@@ -1146,6 +1240,7 @@
    "count": true,
    "entry": "un porumbel, doi porumbei",
    "ask": "Unde este porumbelul?",
+   "askEn": "Where is the pigeon?",
    "a": {
     "w": "2fcc22d70c75ca56",
     "e": "543a69c348af78ce",
@@ -1163,6 +1258,7 @@
    "count": true,
    "entry": "o cioară, două ciori",
    "ask": "Unde este cioara?",
+   "askEn": "Where is the crow?",
    "a": {
     "w": "d6170962566b0846",
     "e": "be7f32f1b2ff1ec8",
@@ -1180,6 +1276,7 @@
    "count": true,
    "entry": "un cocoș, doi cocoși",
    "ask": "Unde este cocoșul?",
+   "askEn": "Where is the rooster?",
    "a": {
     "w": "ce86ae0145dc191f",
     "e": "ca8864325d49c228",
@@ -1197,6 +1294,7 @@
    "count": true,
    "entry": "o găină, două găini",
    "ask": "Unde este găina?",
+   "askEn": "Where is the hen?",
    "a": {
     "w": "6c00ab5c9f955aec",
     "e": "6427e486dd4d8e5d",
@@ -1214,6 +1312,7 @@
    "count": true,
    "entry": "un pui, doi pui",
    "ask": "Unde este puiul?",
+   "askEn": "Where is the chick?",
    "a": {
     "w": "9ee9869683ec5015",
     "e": "d825c9cc76eb31fc",
@@ -1231,6 +1330,7 @@
    "count": true,
    "entry": "o rață, două rațe",
    "ask": "Unde este rața?",
+   "askEn": "Where is the duck?",
    "a": {
     "w": "c9ecc8444f66a482",
     "e": "61371d5d8ce4d62a",
@@ -1248,6 +1348,7 @@
    "count": true,
    "entry": "o gâscă, două gâște",
    "ask": "Unde este gâsca?",
+   "askEn": "Where is the goose?",
    "a": {
     "w": "14ce972f69238bb8",
     "e": "df48cbf38f8d7b5d",
@@ -1265,6 +1366,7 @@
    "count": true,
    "entry": "o lebădă, două lebede",
    "ask": "Unde este lebăda?",
+   "askEn": "Where is the swan?",
    "a": {
     "w": "017cbba3b2ca856b",
     "e": "80c9889fae54b70a",
@@ -1282,6 +1384,7 @@
    "count": true,
    "entry": "o floare, două flori",
    "ask": "Unde este floarea?",
+   "askEn": "Where is the flower?",
    "a": {
     "w": "ba0b2d5f21f1e4d5",
     "e": "f984a1370db798b6",
@@ -1299,6 +1402,7 @@
    "count": true,
    "entry": "un trandafir, doi trandafiri",
    "ask": "Unde este trandafirul?",
+   "askEn": "Where is the rose?",
    "a": {
     "w": "8467189c2204336d",
     "e": "6552322d86c2da50",
@@ -1316,6 +1420,7 @@
    "count": true,
    "entry": "o lalea, două lalele",
    "ask": "Unde este laleaua?",
+   "askEn": "Where is the tulip?",
    "a": {
     "w": "7377949d20381110",
     "e": "5f36bdaffa8144d2",
@@ -1332,6 +1437,7 @@
    "defPl": "ierburile",
    "count": false,
    "ask": "Unde este iarba?",
+   "askEn": "Where is the grass?",
    "a": {
     "w": "19be0bb9ff6ba806",
     "q": "4d2027190f74e8ed"
@@ -1348,6 +1454,7 @@
    "count": true,
    "entry": "un copac, doi copaci",
    "ask": "Unde este copacul?",
+   "askEn": "Where is the tree?",
    "a": {
     "w": "cdf62cd50dd69ae3",
     "e": "e0e9ef10c9639442",
@@ -1365,6 +1472,7 @@
    "count": true,
    "entry": "un fluture, doi fluturi",
    "ask": "Unde este fluturele?",
+   "askEn": "Where is the butterfly?",
    "a": {
     "w": "610e55315e072a56",
     "e": "736c89875d1a3162",
@@ -1382,6 +1490,7 @@
    "count": true,
    "entry": "o albină, două albine",
    "ask": "Unde este albina?",
+   "askEn": "Where is the bee?",
    "a": {
     "w": "eed253ab77a44fe3",
     "e": "a15b1bb19f4b2d19",
@@ -1399,6 +1508,7 @@
    "count": true,
    "entry": "o buburuză, două buburuze",
    "ask": "Unde este buburuza?",
+   "askEn": "Where is the ladybug?",
    "a": {
     "w": "b9a340d0453471e4",
     "e": "7a19987a93890001",
@@ -1416,6 +1526,7 @@
    "count": true,
    "entry": "o furnică, două furnici",
    "ask": "Unde este furnica?",
+   "askEn": "Where is the ant?",
    "a": {
     "w": "c6a8ce3495f72e4c",
     "e": "d055d1e07da1cc57",
@@ -1433,6 +1544,7 @@
    "count": true,
    "entry": "un melc, doi melci",
    "ask": "Unde este melcul?",
+   "askEn": "Where is the snail?",
    "a": {
     "w": "281914edca661b86",
     "e": "baed7ab7375ad27b",
@@ -1450,6 +1562,7 @@
    "count": true,
    "entry": "o broască, două broaște",
    "ask": "Unde este broasca?",
+   "askEn": "Where is the frog?",
    "a": {
     "w": "e04b474e15e3213f",
     "e": "32bb6888b977830f",
@@ -1467,6 +1580,7 @@
    "count": true,
    "entry": "un păianjen, doi păianjeni",
    "ask": "Unde este păianjenul?",
+   "askEn": "Where is the spider?",
    "a": {
     "w": "7b360dfd17de7ae5",
     "e": "c25734d463c39e78",
@@ -1484,6 +1598,7 @@
    "count": true,
    "entry": "un măr, două mere",
    "ask": "Unde este mărul?",
+   "askEn": "Where is the apple?",
    "a": {
     "w": "4b5942b329789b02",
     "e": "4429f4cd740e8394",
@@ -1501,6 +1616,7 @@
    "count": true,
    "entry": "o pară, două pere",
    "ask": "Unde este para?",
+   "askEn": "Where is the pear?",
    "a": {
     "w": "d9b2ba39a313091c",
     "e": "a4dcd9dfd751c695",
@@ -1518,6 +1634,7 @@
    "count": true,
    "entry": "o prună, două prune",
    "ask": "Unde este pruna?",
+   "askEn": "Where is the plum?",
    "a": {
     "w": "d9441f5307e72cbd",
     "e": "ebf7a2a8f7dc20f3",
@@ -1533,12 +1650,15 @@
    "def": "cireașa",
    "defPl": "cireșele",
    "count": true,
+   "name": "cireșe",
+   "nameEn": "cherries",
    "entry": "o cireașă, două cireșe",
-   "ask": "Unde este cireașa?",
+   "ask": "Unde sunt cireșele?",
+   "askEn": "Where are the cherries?",
    "a": {
-    "w": "484cde4588ddad1b",
+    "w": "12d87e4dbbf2dfd9",
     "e": "caff4a81e1c28418",
-    "q": "a75d366f2f07aa41"
+    "q": "1773eaa8ba016c42"
    }
   },
   "căpșună": {
@@ -1552,6 +1672,7 @@
    "count": true,
    "entry": "o căpșună, două căpșuni",
    "ask": "Unde este căpșuna?",
+   "askEn": "Where is the strawberry?",
    "a": {
     "w": "f489ddfcfa36b58d",
     "e": "ebf4448dabb86a85",
@@ -1560,18 +1681,17 @@
   },
   "zmeură": {
    "ro": "zmeură",
-   "en": "raspberry",
+   "en": "raspberries",
    "pic": "zmeura",
    "g": "f",
    "pl": "zmeure",
    "def": "zmeura",
    "defPl": "zmeurele",
-   "count": true,
-   "entry": "o zmeură, două zmeure",
+   "count": false,
    "ask": "Unde este zmeura?",
+   "askEn": "Where are the raspberries?",
    "a": {
     "w": "22f922a4b3f55022",
-    "e": "53f8d7193bf50dea",
     "q": "04bbac09f58305e6"
    }
   },
@@ -1586,6 +1706,7 @@
    "count": true,
    "entry": "o piersică, două piersici",
    "ask": "Unde este piersica?",
+   "askEn": "Where is the peach?",
    "a": {
     "w": "085926b712edcaec",
     "e": "9f7bca9112c4f24e",
@@ -1601,12 +1722,15 @@
    "def": "strugurele",
    "defPl": "strugurii",
    "count": true,
+   "name": "struguri",
+   "nameEn": "grapes",
    "entry": "un strugure, doi struguri",
-   "ask": "Unde este strugurele?",
+   "ask": "Unde sunt strugurii?",
+   "askEn": "Where are the grapes?",
    "a": {
-    "w": "ed30fb42161de3d2",
+    "w": "c404a0d9449cdf08",
     "e": "94a3f55598f8455c",
-    "q": "882d0d953a3be9d4"
+    "q": "323a2b6164bdc4fa"
    }
   },
   "lămâie": {
@@ -1620,6 +1744,7 @@
    "count": true,
    "entry": "o lămâie, două lămâi",
    "ask": "Unde este lămâia?",
+   "askEn": "Where is the lemon?",
    "a": {
     "w": "6efca5a455c73d3e",
     "e": "0f2808390afa9506",
@@ -1637,27 +1762,29 @@
    "count": true,
    "entry": "o portocală, două portocale",
    "ask": "Unde este portocala?",
+   "askEn": "Where is the orange?",
    "a": {
     "w": "b59ac24cba2e3906",
     "e": "cffae9d2b969aaff",
     "q": "9b1588f5b0584185"
    }
   },
-  "pepene": {
-   "ro": "pepene",
+  "pepene verde": {
+   "ro": "pepene verde",
    "en": "watermelon",
-   "pic": "pepene",
+   "pic": "pepene-verde",
    "g": "m",
-   "pl": "pepeni",
-   "def": "pepenele",
-   "defPl": "pepenii",
+   "pl": "pepeni verzi",
+   "def": "pepenele verde",
+   "defPl": "pepenii verzi",
    "count": true,
-   "entry": "un pepene, doi pepeni",
-   "ask": "Unde este pepenele?",
+   "entry": "un pepene verde, doi pepeni verzi",
+   "ask": "Unde este pepenele verde?",
+   "askEn": "Where is the watermelon?",
    "a": {
-    "w": "ad380f0d1ee82517",
-    "e": "85ff7ca5a1f27301",
-    "q": "6842a7080708c265"
+    "w": "569d66b644626aab",
+    "e": "5665d9c2593d14ae",
+    "q": "9cdef1c108ad4171"
    }
   },
   "banană": {
@@ -1671,6 +1798,7 @@
    "count": true,
    "entry": "o banană, două banane",
    "ask": "Unde este banana?",
+   "askEn": "Where is the banana?",
    "a": {
     "w": "0bcfbb9166d45d52",
     "e": "e15e06132f4c9247",
@@ -1688,6 +1816,7 @@
    "count": true,
    "entry": "o roșie, două roșii",
    "ask": "Unde este roșia?",
+   "askEn": "Where is the tomato?",
    "a": {
     "w": "729b0c1450cacbcd",
     "e": "f842b552d089db76",
@@ -1705,6 +1834,7 @@
    "count": true,
    "entry": "un cartof, doi cartofi",
    "ask": "Unde este cartoful?",
+   "askEn": "Where is the potato?",
    "a": {
     "w": "605990047fcf5729",
     "e": "ef5ae6feae18a380",
@@ -1722,6 +1852,7 @@
    "count": true,
    "entry": "un morcov, doi morcovi",
    "ask": "Unde este morcovul?",
+   "askEn": "Where is the carrot?",
    "a": {
     "w": "182bb0ad78a8a9c9",
     "e": "5c7a00b549b36aed",
@@ -1739,6 +1870,7 @@
    "count": true,
    "entry": "o ceapă, două cepe",
    "ask": "Unde este ceapa?",
+   "askEn": "Where is the onion?",
    "a": {
     "w": "fcd55d0f04c8f549",
     "e": "8b3e6d5ab3d6b0b9",
@@ -1755,6 +1887,7 @@
    "defPl": "usturoii",
    "count": false,
    "ask": "Unde este usturoiul?",
+   "askEn": "Where is the garlic?",
    "a": {
     "w": "b5049779fcd4f1f0",
     "q": "1a212b80b1758c7c"
@@ -1771,6 +1904,7 @@
    "count": true,
    "entry": "un castravete, doi castraveți",
    "ask": "Unde este castravetele?",
+   "askEn": "Where is the cucumber?",
    "a": {
     "w": "59c770917a3aafab",
     "e": "c32a4593c2f7867a",
@@ -1787,6 +1921,7 @@
    "defPl": "porumbii",
    "count": false,
    "ask": "Unde este porumbul?",
+   "askEn": "Where is the corn?",
    "a": {
     "w": "cbd1334d3c875915",
     "q": "1047231358bb3056"
@@ -1803,6 +1938,7 @@
    "count": true,
    "entry": "o ciupercă, două ciuperci",
    "ask": "Unde este ciuperca?",
+   "askEn": "Where is the mushroom?",
    "a": {
     "w": "8b3db943c749cae4",
     "e": "1f9c472dfec07acd",
@@ -1820,6 +1956,7 @@
    "count": true,
    "entry": "un ardei, doi ardei",
    "ask": "Unde este ardeiul?",
+   "askEn": "Where is the pepper?",
    "a": {
     "w": "412d67db95585f02",
     "e": "67be30254af2d4ff",
@@ -1837,6 +1974,7 @@
    "count": true,
    "entry": "o vânătă, două vinete",
    "ask": "Unde este vânăta?",
+   "askEn": "Where is the eggplant?",
    "a": {
     "w": "4479f42d76c89fad",
     "e": "9ff8217f9bf5639e",
@@ -1854,6 +1992,7 @@
    "count": true,
    "entry": "un dovleac, doi dovleci",
    "ask": "Unde este dovleacul?",
+   "askEn": "Where is the pumpkin?",
    "a": {
     "w": "9e69fb18c6dc8d05",
     "e": "e4600fb348f257d7",
@@ -1871,6 +2010,7 @@
    "count": true,
    "entry": "o varză, două verze",
    "ask": "Unde este varza?",
+   "askEn": "Where is the cabbage?",
    "a": {
     "w": "b3aeb77002b80a2e",
     "e": "6082f69cc7bacf5e",
@@ -1887,11 +2027,13 @@
    "defPl": "pâinile",
    "count": true,
    "entry": "o pâine, două pâini",
-   "ask": "Unde este pâinea?",
+   "ask": "Aș vrea o pâine, vă rog.",
+   "askEn": "I'd like a loaf of bread, please.",
    "a": {
     "w": "5edfeeb0a5f4dfde",
     "e": "a13ab86ba6d52a96",
-    "q": "a5de24b3b58fda43"
+    "q": "2e0eba93289e34e7",
+    "d": "a5de24b3b58fda43"
    }
   },
   "brânză": {
@@ -1903,10 +2045,12 @@
    "def": "brânza",
    "defPl": "brânzeturile",
    "count": false,
-   "ask": "Unde este brânza?",
+   "ask": "Aș vrea niște brânză, vă rog.",
+   "askEn": "I'd like some cheese, please.",
    "a": {
     "w": "7c4839910a0cf306",
-    "q": "368978f4a3d3f4e0"
+    "q": "e66753098b2ee1ac",
+    "d": "368978f4a3d3f4e0"
    }
   },
   "ou": {
@@ -1919,11 +2063,13 @@
    "defPl": "ouăle",
    "count": true,
    "entry": "un ou, două ouă",
-   "ask": "Unde este oul?",
+   "ask": "Aș vrea un ou, vă rog.",
+   "askEn": "I'd like an egg, please.",
    "a": {
     "w": "e6f8bebaae987a62",
     "e": "1cea5fa7c60f4d3c",
-    "q": "83e1f8948c8f28c4"
+    "q": "77cc9c67fefcd522",
+    "d": "83e1f8948c8f28c4"
    }
   },
   "carne": {
@@ -1935,10 +2081,12 @@
    "def": "carnea",
    "defPl": "cărnurile",
    "count": false,
-   "ask": "Unde este carnea?",
+   "ask": "Aș vrea niște carne, vă rog.",
+   "askEn": "I'd like some meat, please.",
    "a": {
     "w": "92b39f1cf493b2b5",
-    "q": "34a8164bde6ff2e7"
+    "q": "4cd5c0addf49b569",
+    "d": "34a8164bde6ff2e7"
    }
   },
   "salată": {
@@ -1951,11 +2099,13 @@
    "defPl": "salatele",
    "count": true,
    "entry": "o salată, două salate",
-   "ask": "Unde este salata?",
+   "ask": "Aș vrea o salată, vă rog.",
+   "askEn": "I'd like a salad, please.",
    "a": {
     "w": "43c32b2dfb183819",
     "e": "99004e74667b58b1",
-    "q": "92b617877446d21a"
+    "q": "8e44397540f443d7",
+    "d": "92b617877446d21a"
    }
   },
   "unt": {
@@ -1967,10 +2117,12 @@
    "def": "untul",
    "defPl": "unturile",
    "count": false,
-   "ask": "Unde este untul?",
+   "ask": "Aș vrea niște unt, vă rog.",
+   "askEn": "I'd like some butter, please.",
    "a": {
     "w": "c4778c5ac54d960d",
-    "q": "e7157636ebc4231e"
+    "q": "a93c43ae82faf063",
+    "d": "e7157636ebc4231e"
    }
   },
   "orez": {
@@ -1982,10 +2134,12 @@
    "def": "orezul",
    "defPl": "orezurile",
    "count": false,
-   "ask": "Unde este orezul?",
+   "ask": "Aș vrea niște orez, vă rog.",
+   "askEn": "I'd like some rice, please.",
    "a": {
     "w": "0cd6856c0166d598",
-    "q": "5331416a831fbbd8"
+    "q": "d1dec8bf6fdf2b3a",
+    "d": "5331416a831fbbd8"
    }
   },
   "iaurt": {
@@ -1998,11 +2152,13 @@
    "defPl": "iaurturile",
    "count": true,
    "entry": "un iaurt, două iaurturi",
-   "ask": "Unde este iaurtul?",
+   "ask": "Aș vrea un iaurt, vă rog.",
+   "askEn": "I'd like a yogurt, please.",
    "a": {
     "w": "7b7164e45abd6cb4",
     "e": "eff3d56149f3baa9",
-    "q": "941d64d2a7c456d7"
+    "q": "56eac68e95078b4b",
+    "d": "941d64d2a7c456d7"
    }
   },
   "supă": {
@@ -2015,11 +2171,13 @@
    "defPl": "supele",
    "count": true,
    "entry": "o supă, două supe",
-   "ask": "Unde este supa?",
+   "ask": "Aș vrea o supă, vă rog.",
+   "askEn": "I'd like a soup, please.",
    "a": {
     "w": "25d7419d2785cfff",
     "e": "acc50ee13f87174f",
-    "q": "cf2ff90f27d59843"
+    "q": "4e945139173efab0",
+    "d": "cf2ff90f27d59843"
    }
   },
   "ciorbă": {
@@ -2032,11 +2190,13 @@
    "defPl": "ciorbele",
    "count": true,
    "entry": "o ciorbă, două ciorbe",
-   "ask": "Unde este ciorba?",
+   "ask": "Aș vrea o ciorbă, vă rog.",
+   "askEn": "I'd like a sour soup, please.",
    "a": {
     "w": "c9902d1defdd5feb",
     "e": "20763da82766aa10",
-    "q": "09e6563b0414ac2f"
+    "q": "e4849f68e6679f00",
+    "d": "09e6563b0414ac2f"
    }
   },
   "mămăligă": {
@@ -2049,11 +2209,13 @@
    "defPl": "mămăligile",
    "count": true,
    "entry": "o mămăligă, două mămăligi",
-   "ask": "Unde este mămăliga?",
+   "ask": "Aș vrea o mămăligă, vă rog.",
+   "askEn": "I'd like some polenta, please.",
    "a": {
     "w": "213c77dc82f5ad90",
     "e": "2dc8e49d689299ba",
-    "q": "c08313a8520a4fe7"
+    "q": "8db13eaf9be7cda3",
+    "d": "c08313a8520a4fe7"
    }
   },
   "sarma": {
@@ -2065,12 +2227,16 @@
    "def": "sarmaua",
    "defPl": "sarmalele",
    "count": true,
+   "name": "sarmale",
+   "nameEn": "cabbage rolls",
    "entry": "o sarma, două sarmale",
-   "ask": "Unde este sarmaua?",
+   "ask": "Aș vrea niște sarmale, vă rog.",
+   "askEn": "I'd like some cabbage rolls, please.",
    "a": {
-    "w": "175f5ba8bce13cb4",
+    "w": "a7627323ae10025c",
     "e": "c6de2304020a490e",
-    "q": "74a42b94446d211a"
+    "q": "680114a98ce3e4a4",
+    "d": "78545fb35a31a2e0"
    }
   },
   "cârnat": {
@@ -2083,11 +2249,13 @@
    "defPl": "cârnații",
    "count": true,
    "entry": "un cârnat, doi cârnați",
-   "ask": "Unde este cârnatul?",
+   "ask": "Aș vrea un cârnat, vă rog.",
+   "askEn": "I'd like a sausage, please.",
    "a": {
     "w": "959c9841195aa6ea",
     "e": "bb35419065916219",
-    "q": "504e58783ef8080a"
+    "q": "469a055fa12ed6e9",
+    "d": "504e58783ef8080a"
    }
   },
   "mic": {
@@ -2099,12 +2267,16 @@
    "def": "micul",
    "defPl": "micii",
    "count": true,
+   "name": "mici",
+   "nameEn": "skinless sausages",
    "entry": "un mic, doi mici",
-   "ask": "Unde este micul?",
+   "ask": "Aș vrea niște mici, vă rog.",
+   "askEn": "I'd like some skinless sausages, please.",
    "a": {
-    "w": "bb7160fa93111aca",
+    "w": "a38c74693065b7b2",
     "e": "40b7ca7c6dd643fb",
-    "q": "f200c0c14ff63608"
+    "q": "9e88d196ec3003c5",
+    "d": "3d8e47bb3d4dd3c9"
    }
   },
   "tort": {
@@ -2117,11 +2289,13 @@
    "defPl": "torturile",
    "count": true,
    "entry": "un tort, două torturi",
-   "ask": "Unde este tortul?",
+   "ask": "Aș vrea un tort, vă rog.",
+   "askEn": "I'd like a cake, please.",
    "a": {
     "w": "f7dc31f42704fdd2",
     "e": "fa4536af80759b4d",
-    "q": "d634cd2e011ff2df"
+    "q": "c5ac424ffea8ceae",
+    "d": "d634cd2e011ff2df"
    }
   },
   "prăjitură": {
@@ -2134,11 +2308,13 @@
    "defPl": "prăjiturile",
    "count": true,
    "entry": "o prăjitură, două prăjituri",
-   "ask": "Unde este prăjitura?",
+   "ask": "Aș vrea o prăjitură, vă rog.",
+   "askEn": "I'd like a pastry, please.",
    "a": {
     "w": "824e62c08fc45e63",
     "e": "3f4169d85b602ced",
-    "q": "aca308c17bd66d34"
+    "q": "4759f29e6b2aa2f7",
+    "d": "aca308c17bd66d34"
    }
   },
   "înghețată": {
@@ -2151,11 +2327,13 @@
    "defPl": "înghețatele",
    "count": true,
    "entry": "o înghețată, două înghețate",
-   "ask": "Unde este înghețata?",
+   "ask": "Aș vrea o înghețată, vă rog.",
+   "askEn": "I'd like an ice cream, please.",
    "a": {
     "w": "ef15ae85132abb6d",
     "e": "a7a6e91d603977ff",
-    "q": "21b96803eddd16c3"
+    "q": "3d925b9806b75d9d",
+    "d": "21b96803eddd16c3"
    }
   },
   "ciocolată": {
@@ -2168,11 +2346,13 @@
    "defPl": "ciocolatele",
    "count": true,
    "entry": "o ciocolată, două ciocolate",
-   "ask": "Unde este ciocolata?",
+   "ask": "Aș vrea o ciocolată, vă rog.",
+   "askEn": "I'd like a chocolate, please.",
    "a": {
     "w": "d1cf70667597c70a",
     "e": "62ab41dfe2245926",
-    "q": "ffe5e0e10ac97a1a"
+    "q": "80ddd00db23de0b1",
+    "d": "ffe5e0e10ac97a1a"
    }
   },
   "gogoașă": {
@@ -2185,11 +2365,13 @@
    "defPl": "gogoșile",
    "count": true,
    "entry": "o gogoașă, două gogoși",
-   "ask": "Unde este gogoașa?",
+   "ask": "Aș vrea o gogoașă, vă rog.",
+   "askEn": "I'd like a doughnut, please.",
    "a": {
     "w": "3a058bb1707a2274",
     "e": "297a9627fc48fe30",
-    "q": "10d3c2adb09af37a"
+    "q": "55642549050fa547",
+    "d": "10d3c2adb09af37a"
    }
   },
   "clătită": {
@@ -2201,12 +2383,16 @@
    "def": "clătita",
    "defPl": "clătitele",
    "count": true,
+   "name": "clătite",
+   "nameEn": "pancakes",
    "entry": "o clătită, două clătite",
-   "ask": "Unde este clătita?",
+   "ask": "Aș vrea niște clătite, vă rog.",
+   "askEn": "I'd like some pancakes, please.",
    "a": {
-    "w": "240ae4ba2afd4cb3",
+    "w": "9928c2f020b605da",
     "e": "438a26bd72e1487c",
-    "q": "6de6940e8d111de2"
+    "q": "e0cc89c16bfc04b5",
+    "d": "bbb3aa7750a128b4"
    }
   },
   "plăcintă": {
@@ -2219,11 +2405,13 @@
    "defPl": "plăcintele",
    "count": true,
    "entry": "o plăcintă, două plăcinte",
-   "ask": "Unde este plăcinta?",
+   "ask": "Aș vrea o plăcintă, vă rog.",
+   "askEn": "I'd like a pie, please.",
    "a": {
     "w": "811ea3a3cadb61ce",
     "e": "6c9bbc8ee44da53e",
-    "q": "2b6a36a8247e9501"
+    "q": "6225110205ff7ee1",
+    "d": "2b6a36a8247e9501"
    }
   },
   "bomboană": {
@@ -2236,11 +2424,13 @@
    "defPl": "bomboanele",
    "count": true,
    "entry": "o bomboană, două bomboane",
-   "ask": "Unde este bomboana?",
+   "ask": "Aș vrea o bomboană, vă rog.",
+   "askEn": "I'd like a candy, please.",
    "a": {
     "w": "ed535b1a5c59f175",
     "e": "729128211bcd3508",
-    "q": "9c9d4a4df2456978"
+    "q": "a823fc961bf3f23b",
+    "d": "9c9d4a4df2456978"
    }
   },
   "covrig": {
@@ -2253,11 +2443,13 @@
    "defPl": "covrigii",
    "count": true,
    "entry": "un covrig, doi covrigi",
-   "ask": "Unde este covrigul?",
+   "ask": "Aș vrea un covrig, vă rog.",
+   "askEn": "I'd like a pretzel, please.",
    "a": {
     "w": "bf38811cc0a51bc2",
     "e": "c64b02dd8df3105f",
-    "q": "51e16a33d58829db"
+    "q": "78b557e60e814b43",
+    "d": "51e16a33d58829db"
    }
   },
   "miere": {
@@ -2269,10 +2461,12 @@
    "def": "mierea",
    "defPl": "mierile",
    "count": false,
-   "ask": "Unde este mierea?",
+   "ask": "Aș vrea niște miere, vă rog.",
+   "askEn": "I'd like some honey, please.",
    "a": {
     "w": "5a248524e5211d50",
-    "q": "b132b338f24e563d"
+    "q": "7d16be2c880d928d",
+    "d": "b132b338f24e563d"
    }
   },
   "cozonac": {
@@ -2285,11 +2479,13 @@
    "defPl": "cozonacii",
    "count": true,
    "entry": "un cozonac, doi cozonaci",
-   "ask": "Unde este cozonacul?",
+   "ask": "Aș vrea un cozonac, vă rog.",
+   "askEn": "I'd like a loaf of sweet bread, please.",
    "a": {
     "w": "26467bc54a10b71b",
     "e": "3012c01975844ce1",
-    "q": "dca423aa9d83da8c"
+    "q": "686f10f246f731ce",
+    "d": "dca423aa9d83da8c"
    }
   },
   "papanaș": {
@@ -2302,11 +2498,13 @@
    "defPl": "papanașii",
    "count": true,
    "entry": "un papanaș, doi papanași",
-   "ask": "Unde este papanașul?",
+   "ask": "Aș vrea un papanaș, vă rog.",
+   "askEn": "I'd like a cheese doughnut, please.",
    "a": {
     "w": "4ccaf63d24e78345",
     "e": "59c383d1e31442ed",
-    "q": "167e95162b44eae0"
+    "q": "a3ebe8de3922943c",
+    "d": "167e95162b44eae0"
    }
   },
   "savarină": {
@@ -2319,11 +2517,13 @@
    "defPl": "savarinele",
    "count": true,
    "entry": "o savarină, două savarine",
-   "ask": "Unde este savarina?",
+   "ask": "Aș vrea o savarină, vă rog.",
+   "askEn": "I'd like a cream cake, please.",
    "a": {
     "w": "65709bfffdc2a6c0",
     "e": "69416fc58da7dd91",
-    "q": "b0e2fcefed6eb375"
+    "q": "e313462362318443",
+    "d": "b0e2fcefed6eb375"
    }
   },
   "apă": {
@@ -2335,10 +2535,12 @@
    "def": "apa",
    "defPl": "apele",
    "count": false,
-   "ask": "Unde este apa?",
+   "ask": "Aș vrea niște apă, vă rog.",
+   "askEn": "I'd like some water, please.",
    "a": {
     "w": "b1fe90e16ccde354",
-    "q": "c4002672e62bbf49"
+    "q": "65eab833eeb62658",
+    "d": "c4002672e62bbf49"
    }
   },
   "lapte": {
@@ -2350,10 +2552,12 @@
    "def": "laptele",
    "defPl": "lăpturile",
    "count": false,
-   "ask": "Unde este laptele?",
+   "ask": "Aș vrea niște lapte, vă rog.",
+   "askEn": "I'd like some milk, please.",
    "a": {
     "w": "677ddbf5fc1d6f8e",
-    "q": "099b3264d4ef9071"
+    "q": "6baeb24fd97595f8",
+    "d": "099b3264d4ef9071"
    }
   },
   "cafea": {
@@ -2366,11 +2570,13 @@
    "defPl": "cafelele",
    "count": true,
    "entry": "o cafea, două cafele",
-   "ask": "Unde este cafeaua?",
+   "ask": "Aș vrea o cafea, vă rog.",
+   "askEn": "I'd like a coffee, please.",
    "a": {
     "w": "a22f946b17187691",
     "e": "9a492786a75f73e8",
-    "q": "b6eedbf43db5c872"
+    "q": "2eb101f905c5e5dc",
+    "d": "b6eedbf43db5c872"
    }
   },
   "ceai": {
@@ -2383,11 +2589,13 @@
    "defPl": "ceaiurile",
    "count": true,
    "entry": "un ceai, două ceaiuri",
-   "ask": "Unde este ceaiul?",
+   "ask": "Aș vrea un ceai, vă rog.",
+   "askEn": "I'd like a tea, please.",
    "a": {
     "w": "177da622d85adf10",
     "e": "ea5ea33c6328f9f2",
-    "q": "19e3c94d5388bff4"
+    "q": "5bdfc9fe8f095df0",
+    "d": "19e3c94d5388bff4"
    }
   },
   "suc": {
@@ -2400,11 +2608,13 @@
    "defPl": "sucurile",
    "count": true,
    "entry": "un suc, două sucuri",
-   "ask": "Unde este sucul?",
+   "ask": "Aș vrea un suc, vă rog.",
+   "askEn": "I'd like a juice, please.",
    "a": {
     "w": "944fd24c46cebd69",
     "e": "8b5b20edf9b93417",
-    "q": "1f2e8ea6517dedee"
+    "q": "4209acaa85426b5a",
+    "d": "1f2e8ea6517dedee"
    }
   },
   "limonadă": {
@@ -2417,11 +2627,13 @@
    "defPl": "limonadele",
    "count": true,
    "entry": "o limonadă, două limonade",
-   "ask": "Unde este limonada?",
+   "ask": "Aș vrea o limonadă, vă rog.",
+   "askEn": "I'd like a lemonade, please.",
    "a": {
     "w": "8168863257016a45",
     "e": "0a26efd853af99b2",
-    "q": "7f98e6c362a44f0e"
+    "q": "7ec08583906967be",
+    "d": "7f98e6c362a44f0e"
    }
   },
   "vin": {
@@ -2434,11 +2646,13 @@
    "defPl": "vinurile",
    "count": true,
    "entry": "un vin, două vinuri",
-   "ask": "Unde este vinul?",
+   "ask": "Aș vrea un vin, vă rog.",
+   "askEn": "I'd like a wine, please.",
    "a": {
     "w": "ca45e05037bb3788",
     "e": "e053d526781ef6b6",
-    "q": "56a25d6ce4399aff"
+    "q": "4c6ebaf28ae4c9c6",
+    "d": "56a25d6ce4399aff"
    }
   },
   "bere": {
@@ -2451,11 +2665,13 @@
    "defPl": "berile",
    "count": true,
    "entry": "o bere, două beri",
-   "ask": "Unde este berea?",
+   "ask": "Aș vrea o bere, vă rog.",
+   "askEn": "I'd like a beer, please.",
    "a": {
     "w": "fcca59633dcd4ed6",
     "e": "f3d6bc7e115d1d5e",
-    "q": "ac6321685465416a"
+    "q": "bf2517b6a1ac38d2",
+    "d": "ac6321685465416a"
    }
   },
   "sticlă": {
@@ -2468,11 +2684,13 @@
    "defPl": "sticlele",
    "count": true,
    "entry": "o sticlă, două sticle",
-   "ask": "Unde este sticla?",
+   "ask": "Aș vrea o sticlă, vă rog.",
+   "askEn": "I'd like a bottle, please.",
    "a": {
     "w": "e52fc4b041a6923a",
     "e": "702f407da0a728fe",
-    "q": "96187ff01191344f"
+    "q": "b3cb37d2e833c3f9",
+    "d": "96187ff01191344f"
    }
   },
   "pahar": {
@@ -2485,11 +2703,13 @@
    "defPl": "paharele",
    "count": true,
    "entry": "un pahar, două pahare",
-   "ask": "Unde este paharul?",
+   "ask": "Aș vrea un pahar, vă rog.",
+   "askEn": "I'd like a glass, please.",
    "a": {
     "w": "129d78da3572ff14",
     "e": "a7a620b7d4932902",
-    "q": "bc5d65934f6715c3"
+    "q": "83db64e34e2d5aca",
+    "d": "bc5d65934f6715c3"
    }
   },
   "cană": {
@@ -2502,11 +2722,13 @@
    "defPl": "cănile",
    "count": true,
    "entry": "o cană, două căni",
-   "ask": "Unde este cana?",
+   "ask": "Aș vrea o cană, vă rog.",
+   "askEn": "I'd like a mug, please.",
    "a": {
     "w": "b5798b79126ccf96",
     "e": "1ad8cc81c81fa9db",
-    "q": "4ad9cd76216618e1"
+    "q": "c94b4b24494425f7",
+    "d": "4ad9cd76216618e1"
    }
   },
   "gheață": {
@@ -2518,10 +2740,12 @@
    "def": "gheața",
    "defPl": "ghețurile",
    "count": false,
-   "ask": "Unde este gheața?",
+   "ask": "Aș vrea niște gheață, vă rog.",
+   "askEn": "I'd like some ice, please.",
    "a": {
     "w": "025c61c1e8b2cf3e",
-    "q": "e15eb1e4ac7951cb"
+    "q": "963350ca32022cf8",
+    "d": "e15eb1e4ac7951cb"
    }
   },
   "frigider": {
@@ -2535,6 +2759,7 @@
    "count": true,
    "entry": "un frigider, două frigidere",
    "ask": "Unde este frigiderul?",
+   "askEn": "Where is the refrigerator?",
    "a": {
     "w": "7506042e0025e1b0",
     "e": "c725017304823a62",
@@ -2552,6 +2777,7 @@
    "count": true,
    "entry": "un aragaz, două aragazuri",
    "ask": "Unde este aragazul?",
+   "askEn": "Where is the stove?",
    "a": {
     "w": "c673d0a845506bb5",
     "e": "f2ac0d813572428a",
@@ -2569,6 +2795,7 @@
    "count": true,
    "entry": "o oală, două oale",
    "ask": "Unde este oala?",
+   "askEn": "Where is the pot?",
    "a": {
     "w": "f3d17008647bffb9",
     "e": "25dafa6ad7a4bbf8",
@@ -2586,6 +2813,7 @@
    "count": true,
    "entry": "o tigaie, două tigăi",
    "ask": "Unde este tigaia?",
+   "askEn": "Where is the frying pan?",
    "a": {
     "w": "e61ed25de07471f6",
     "e": "2c88a84a6a47f104",
@@ -2603,6 +2831,7 @@
    "count": true,
    "entry": "un ceainic, două ceainice",
    "ask": "Unde este ceainicul?",
+   "askEn": "Where is the kettle?",
    "a": {
     "w": "2b14f90daa12b577",
     "e": "0789357cdaa4eae1",
@@ -2620,6 +2849,7 @@
    "count": true,
    "entry": "o farfurie, două farfurii",
    "ask": "Unde este farfuria?",
+   "askEn": "Where is the plate?",
    "a": {
     "w": "c5bac54175f1425d",
     "e": "8a70a8ebeead28f0",
@@ -2637,6 +2867,7 @@
    "count": true,
    "entry": "un castron, două castroane",
    "ask": "Unde este castronul?",
+   "askEn": "Where is the bowl?",
    "a": {
     "w": "4e3456429a98fc01",
     "e": "f19071c4a6839e7d",
@@ -2654,6 +2885,7 @@
    "count": true,
    "entry": "o lingură, două linguri",
    "ask": "Unde este lingura?",
+   "askEn": "Where is the spoon?",
    "a": {
     "w": "70d1a568aabfbb09",
     "e": "1214dfe90f6255b2",
@@ -2671,6 +2903,7 @@
    "count": true,
    "entry": "o furculiță, două furculițe",
    "ask": "Unde este furculița?",
+   "askEn": "Where is the fork?",
    "a": {
     "w": "37587cd334ad27e8",
     "e": "e7c684c4b28c1250",
@@ -2688,6 +2921,7 @@
    "count": true,
    "entry": "un cuțit, două cuțite",
    "ask": "Unde este cuțitul?",
+   "askEn": "Where is the knife?",
    "a": {
     "w": "e33696144605e71d",
     "e": "f763ac667c3771e9",
@@ -2705,6 +2939,7 @@
    "count": true,
    "entry": "un șervețel, două șervețele",
    "ask": "Unde este șervețelul?",
+   "askEn": "Where is the napkin?",
    "a": {
     "w": "14dafaf48332a583",
     "e": "ed276410455a3b8b",
@@ -2721,6 +2956,7 @@
    "defPl": "sărurile",
    "count": false,
    "ask": "Unde este sarea?",
+   "askEn": "Where is the salt?",
    "a": {
     "w": "4d866a10a685bdc1",
     "q": "d0ffb90077acc0c1"
@@ -2737,6 +2973,7 @@
    "count": true,
    "entry": "o casă, două case",
    "ask": "Unde este casa?",
+   "askEn": "Where is the house?",
    "a": {
     "w": "ddbacf828b3812af",
     "e": "a00fa1053c2d3c1b",
@@ -2754,6 +2991,7 @@
    "count": true,
    "entry": "o ușă, două uși",
    "ask": "Unde este ușa?",
+   "askEn": "Where is the door?",
    "a": {
     "w": "2ed12fd042c18ec5",
     "e": "9b7d3795b9f92a79",
@@ -2771,6 +3009,7 @@
    "count": true,
    "entry": "o fereastră, două ferestre",
    "ask": "Unde este fereastra?",
+   "askEn": "Where is the window?",
    "a": {
     "w": "dc702585b53f240e",
     "e": "ba7465909ebcfdfb",
@@ -2788,6 +3027,7 @@
    "count": true,
    "entry": "un perete, doi pereți",
    "ask": "Unde este peretele?",
+   "askEn": "Where is the wall?",
    "a": {
     "w": "619a4411f4e08c6a",
     "e": "537e21408a09beb3",
@@ -2805,6 +3045,7 @@
    "count": true,
    "entry": "un balcon, două balcoane",
    "ask": "Unde este balconul?",
+   "askEn": "Where is the balcony?",
    "a": {
     "w": "001706f37445afe9",
     "e": "1490c56cf1181391",
@@ -2822,6 +3063,7 @@
    "count": true,
    "entry": "o podea, două podele",
    "ask": "Unde este podeaua?",
+   "askEn": "Where is the floor?",
    "a": {
     "w": "08f4c5a60295b917",
     "e": "546979f2ddaed3bb",
@@ -2839,6 +3081,7 @@
    "count": true,
    "entry": "un acoperiș, două acoperișuri",
    "ask": "Unde este acoperișul?",
+   "askEn": "Where is the roof?",
    "a": {
     "w": "812dbaf55e918e44",
     "e": "04909b453abc63b0",
@@ -2856,6 +3099,7 @@
    "count": true,
    "entry": "o scară, două scări",
    "ask": "Unde este scara?",
+   "askEn": "Where is the staircase?",
    "a": {
     "w": "dca5d9ed37550b34",
     "e": "d48206f9269c1855",
@@ -2873,6 +3117,7 @@
    "count": true,
    "entry": "o poartă, două porți",
    "ask": "Unde este poarta?",
+   "askEn": "Where is the gate?",
    "a": {
     "w": "a9743d9f5547698d",
     "e": "3f0e4eb857bf7a1e",
@@ -2890,6 +3135,7 @@
    "count": true,
    "entry": "un gard, două garduri",
    "ask": "Unde este gardul?",
+   "askEn": "Where is the fence?",
    "a": {
     "w": "4651fcd3646c7681",
     "e": "bda99f525cbb0519",
@@ -2907,6 +3153,7 @@
    "count": true,
    "entry": "o grădină, două grădini",
    "ask": "Unde este grădina?",
+   "askEn": "Where is the garden?",
    "a": {
     "w": "b3a7baefe087cef7",
     "e": "a1ffb5d5743f74c4",
@@ -2924,6 +3171,7 @@
    "count": true,
    "entry": "o cheie, două chei",
    "ask": "Unde este cheia?",
+   "askEn": "Where is the key?",
    "a": {
     "w": "73c160b48b291498",
     "e": "2af9780b1024f82e",
@@ -2941,6 +3189,7 @@
    "count": true,
    "entry": "un pat, două paturi",
    "ask": "Unde este patul?",
+   "askEn": "Where is the bed?",
    "a": {
     "w": "58596ccc1f7a9ee6",
     "e": "638d9e34ab2ce73b",
@@ -2958,6 +3207,7 @@
    "count": true,
    "entry": "un scaun, două scaune",
    "ask": "Unde este scaunul?",
+   "askEn": "Where is the chair?",
    "a": {
     "w": "98a23dfc9a7153cb",
     "e": "93362e2bd216533b",
@@ -2975,6 +3225,7 @@
    "count": true,
    "entry": "o masă, două mese",
    "ask": "Unde este masa?",
+   "askEn": "Where is the table?",
    "a": {
     "w": "0f6d6e3cffd9dd15",
     "e": "a82c9d6232ce7f53",
@@ -2992,6 +3243,7 @@
    "count": true,
    "entry": "o canapea, două canapele",
    "ask": "Unde este canapeaua?",
+   "askEn": "Where is the sofa?",
    "a": {
     "w": "0b1bc75539b68803",
     "e": "cbe66bf6a216f329",
@@ -3009,6 +3261,7 @@
    "count": true,
    "entry": "un dulap, două dulapuri",
    "ask": "Unde este dulapul?",
+   "askEn": "Where is the wardrobe?",
    "a": {
     "w": "0ab495f778de195f",
     "e": "d4e7a43be0698779",
@@ -3026,6 +3279,7 @@
    "count": true,
    "entry": "un covor, două covoare",
    "ask": "Unde este covorul?",
+   "askEn": "Where is the rug?",
    "a": {
     "w": "11c5f62a6919fe3c",
     "e": "8e217dd993233b7b",
@@ -3043,6 +3297,7 @@
    "count": true,
    "entry": "o pernă, două perne",
    "ask": "Unde este perna?",
+   "askEn": "Where is the pillow?",
    "a": {
     "w": "2b5048c302af1472",
     "e": "a4d03696bd4624c3",
@@ -3060,6 +3315,7 @@
    "count": true,
    "entry": "o pătură, două pături",
    "ask": "Unde este pătura?",
+   "askEn": "Where is the blanket?",
    "a": {
     "w": "035fcd5336943535",
     "e": "3e66f078c28dc168",
@@ -3077,6 +3333,7 @@
    "count": true,
    "entry": "o lampă, două lămpi",
    "ask": "Unde este lampa?",
+   "askEn": "Where is the lamp?",
    "a": {
     "w": "324c12c161e6d3e2",
     "e": "7644e3a5d5c173f8",
@@ -3094,6 +3351,7 @@
    "count": true,
    "entry": "un televizor, două televizoare",
    "ask": "Unde este televizorul?",
+   "askEn": "Where is the television?",
    "a": {
     "w": "3bb8e3022c66f5c5",
     "e": "8284d65682deb0b6",
@@ -3111,6 +3369,7 @@
    "count": true,
    "entry": "un telefon, două telefoane",
    "ask": "Unde este telefonul?",
+   "askEn": "Where is the phone?",
    "a": {
     "w": "6cf719c422500391",
     "e": "82d8a76afa4fc834",
@@ -3128,6 +3387,7 @@
    "count": true,
    "entry": "un ceas, două ceasuri",
    "ask": "Unde este ceasul?",
+   "askEn": "Where is the clock?",
    "a": {
     "w": "8b352faf8d0cef71",
     "e": "35d5bfdeb398e4b4",
@@ -3145,6 +3405,7 @@
    "count": true,
    "entry": "un duș, două dușuri",
    "ask": "Unde este dușul?",
+   "askEn": "Where is the shower?",
    "a": {
     "w": "34eb3ad8d31d4578",
     "e": "fa12c73bf049e6dc",
@@ -3162,6 +3423,7 @@
    "count": true,
    "entry": "o cadă, două căzi",
    "ask": "Unde este cada?",
+   "askEn": "Where is the bathtub?",
    "a": {
     "w": "577299bd8ac13d62",
     "e": "94c87d7455bcc24f",
@@ -3179,6 +3441,7 @@
    "count": true,
    "entry": "o toaletă, două toalete",
    "ask": "Unde este toaleta?",
+   "askEn": "Where is the toilet?",
    "a": {
     "w": "dad99948d8f1a861",
     "e": "cfb2153d4d30efbc",
@@ -3196,6 +3459,7 @@
    "count": true,
    "entry": "o chiuvetă, două chiuvete",
    "ask": "Unde este chiuveta?",
+   "askEn": "Where is the sink?",
    "a": {
     "w": "5937dedf9e68f2e5",
     "e": "6890bcd1f9947b79",
@@ -3213,6 +3477,7 @@
    "count": true,
    "entry": "o oglindă, două oglinzi",
    "ask": "Unde este oglinda?",
+   "askEn": "Where is the mirror?",
    "a": {
     "w": "f23b98908de860fc",
     "e": "9757d1f1f7d66299",
@@ -3230,6 +3495,7 @@
    "count": true,
    "entry": "un săpun, două săpunuri",
    "ask": "Unde este săpunul?",
+   "askEn": "Where is the soap?",
    "a": {
     "w": "c031ade000512634",
     "e": "6e1766e6a4d0bab1",
@@ -3247,6 +3513,7 @@
    "count": true,
    "entry": "un șampon, două șampoane",
    "ask": "Unde este șamponul?",
+   "askEn": "Where is the shampoo?",
    "a": {
     "w": "b2e8660d6a18d8a6",
     "e": "3c796c4e9c685ce2",
@@ -3264,6 +3531,7 @@
    "count": true,
    "entry": "un prosop, două prosoape",
    "ask": "Unde este prosopul?",
+   "askEn": "Where is the towel?",
    "a": {
     "w": "8128e7f908b60318",
     "e": "87e0c36667ea7e7c",
@@ -3281,6 +3549,7 @@
    "count": true,
    "entry": "un burete, doi bureți",
    "ask": "Unde este buretele?",
+   "askEn": "Where is the sponge?",
    "a": {
     "w": "1dfde2d1febd9629",
     "e": "2ac0876aa25b6986",
@@ -3298,6 +3567,7 @@
    "count": true,
    "entry": "un pieptăn, doi piepteni",
    "ask": "Unde este pieptănul?",
+   "askEn": "Where is the comb?",
    "a": {
     "w": "7c92f8974d41502e",
     "e": "e98e527f52d587ed",
@@ -3315,6 +3585,7 @@
    "count": true,
    "entry": "o periuță de dinți, două periuțe de dinți",
    "ask": "Unde este periuța de dinți?",
+   "askEn": "Where is the toothbrush?",
    "a": {
     "w": "b461d640b7122893",
     "e": "39c239e291d0cb77",
@@ -3331,6 +3602,7 @@
    "defPl": "pastele de dinți",
    "count": false,
    "ask": "Unde este pasta de dinți?",
+   "askEn": "Where is the toothpaste?",
    "a": {
     "w": "0fcaef5d82227b71",
     "q": "467c3fc785645f27"
@@ -3346,6 +3618,7 @@
    "defPl": "sorii",
    "count": false,
    "ask": "Unde este soarele?",
+   "askEn": "Where is the sun?",
    "a": {
     "w": "38363b039ca90815",
     "q": "79b8057bb053654c"
@@ -3359,12 +3632,11 @@
    "pl": "luni",
    "def": "luna",
    "defPl": "lunile",
-   "count": true,
-   "entry": "o lună, două luni",
+   "count": false,
    "ask": "Unde este luna?",
+   "askEn": "Where is the moon?",
    "a": {
     "w": "2bee4db93e076303",
-    "e": "6a38ed76b6436924",
     "q": "7eb296238b1309e8"
    }
   },
@@ -3379,6 +3651,7 @@
    "count": true,
    "entry": "o stea, două stele",
    "ask": "Unde este steaua?",
+   "askEn": "Where is the star?",
    "a": {
     "w": "8955ee2b17cd9a46",
     "e": "e635e5908b7d6b48",
@@ -3396,6 +3669,7 @@
    "count": true,
    "entry": "un nor, doi nori",
    "ask": "Unde este norul?",
+   "askEn": "Where is the cloud?",
    "a": {
     "w": "13ff578170f4d1a2",
     "e": "be0f6d315e55785b",
@@ -3413,6 +3687,7 @@
    "count": true,
    "entry": "o ploaie, două ploi",
    "ask": "Unde este ploaia?",
+   "askEn": "Where is the rain?",
    "a": {
     "w": "4d3081d55ae9e626",
     "e": "0d29d03736e236eb",
@@ -3429,6 +3704,7 @@
    "defPl": "zăpezile",
    "count": false,
    "ask": "Unde este zăpada?",
+   "askEn": "Where is the snow?",
    "a": {
     "w": "5fd3743cf9d77181",
     "q": "80d3c876d892a3a6"
@@ -3445,6 +3721,7 @@
    "count": true,
    "entry": "un vânt, două vânturi",
    "ask": "Unde este vântul?",
+   "askEn": "Where is the wind?",
    "a": {
     "w": "e586e8f1ebc3750c",
     "e": "ddbfeb2e35007366",
@@ -3462,6 +3739,7 @@
    "count": true,
    "entry": "o furtună, două furtuni",
    "ask": "Unde este furtuna?",
+   "askEn": "Where is the storm?",
    "a": {
     "w": "2f61e206dbe08874",
     "e": "351e812d6a42f269",
@@ -3479,6 +3757,7 @@
    "count": true,
    "entry": "un fulger, două fulgere",
    "ask": "Unde este fulgerul?",
+   "askEn": "Where is the lightning?",
    "a": {
     "w": "211b7ef041c61ddf",
     "e": "7a5b5b13ce9b8053",
@@ -3496,6 +3775,7 @@
    "count": true,
    "entry": "un curcubeu, două curcubeie",
    "ask": "Unde este curcubeul?",
+   "askEn": "Where is the rainbow?",
    "a": {
     "w": "02ad663874d1ead9",
     "e": "db40f56bfbd77ccd",
@@ -3512,6 +3792,7 @@
    "defPl": "cețurile",
    "count": false,
    "ask": "Unde este ceața?",
+   "askEn": "Where is the fog?",
    "a": {
     "w": "5d34f457cf70b53d",
     "q": "cf4a52d2b5a70eb3"
@@ -3528,6 +3809,7 @@
    "count": true,
    "entry": "o umbrelă, două umbrele",
    "ask": "Unde este umbrela?",
+   "askEn": "Where is the umbrella?",
    "a": {
     "w": "12c40c980bf53eec",
     "e": "8930539346036bd8",
@@ -3545,6 +3827,7 @@
    "count": true,
    "entry": "un munte, doi munți",
    "ask": "Unde este muntele?",
+   "askEn": "Where is the mountain?",
    "a": {
     "w": "c698e0693bfa7116",
     "e": "4a08253b35be0e76",
@@ -3562,6 +3845,7 @@
    "count": true,
    "entry": "un deal, două dealuri",
    "ask": "Unde este dealul?",
+   "askEn": "Where is the hill?",
    "a": {
     "w": "c974d62bda495365",
     "e": "eae617e159d1be5a",
@@ -3579,6 +3863,7 @@
    "count": true,
    "entry": "un câmp, două câmpuri",
    "ask": "Unde este câmpul?",
+   "askEn": "Where is the field?",
    "a": {
     "w": "9268f930e74649a9",
     "e": "6c92de544cd03e04",
@@ -3596,6 +3881,7 @@
    "count": true,
    "entry": "o pădure, două păduri",
    "ask": "Unde este pădurea?",
+   "askEn": "Where is the forest?",
    "a": {
     "w": "63943977bd73a40d",
     "e": "6cd74579b5d97891",
@@ -3613,6 +3899,7 @@
    "count": true,
    "entry": "un râu, două râuri",
    "ask": "Unde este râul?",
+   "askEn": "Where is the river?",
    "a": {
     "w": "2efcf008266619dd",
     "e": "3aa7c851f7e520f5",
@@ -3630,6 +3917,7 @@
    "count": true,
    "entry": "un lac, două lacuri",
    "ask": "Unde este lacul?",
+   "askEn": "Where is the lake?",
    "a": {
     "w": "421663162fd6be89",
     "e": "4670a53ef9ade05c",
@@ -3647,6 +3935,7 @@
    "count": true,
    "entry": "o mare, două mări",
    "ask": "Unde este marea?",
+   "askEn": "Where is the sea?",
    "a": {
     "w": "48706a003f44a3b8",
     "e": "1c6bb3cd4ceb9b03",
@@ -3664,6 +3953,7 @@
    "count": true,
    "entry": "o insulă, două insule",
    "ask": "Unde este insula?",
+   "askEn": "Where is the island?",
    "a": {
     "w": "c1f39e9ea7aaa181",
     "e": "1e2b47f0c69d3669",
@@ -3681,6 +3971,7 @@
    "count": true,
    "entry": "o plajă, două plaje",
    "ask": "Unde este plaja?",
+   "askEn": "Where is the beach?",
    "a": {
     "w": "53fd42d122fea279",
     "e": "f2860bfaf8ed0079",
@@ -3698,6 +3989,7 @@
    "count": true,
    "entry": "o piatră, două pietre",
    "ask": "Unde este piatra?",
+   "askEn": "Where is the stone?",
    "a": {
     "w": "61851333e9a22433",
     "e": "1a6f598759a04049",
@@ -3715,6 +4007,7 @@
    "count": true,
    "entry": "un brad, doi brazi",
    "ask": "Unde este bradul?",
+   "askEn": "Where is the fir tree?",
    "a": {
     "w": "83f106717751dd7a",
     "e": "a34ebea99ad2be75",
@@ -3732,6 +4025,7 @@
    "count": true,
    "entry": "o frunză, două frunze",
    "ask": "Unde este frunza?",
+   "askEn": "Where is the leaf?",
    "a": {
     "w": "f631c2b5557dbc31",
     "e": "cfc1550ce4081c44",
@@ -3749,6 +4043,7 @@
    "count": true,
    "entry": "o cămașă, două cămăși",
    "ask": "Unde este cămașa?",
+   "askEn": "Where is the shirt?",
    "a": {
     "w": "7db61126ad42777e",
     "e": "9633856e1f1dd2c0",
@@ -3766,6 +4061,7 @@
    "count": true,
    "entry": "un tricou, două tricouri",
    "ask": "Unde este tricoul?",
+   "askEn": "Where is the T-shirt?",
    "a": {
     "w": "c0feeac18fa49687",
     "e": "c33f4d93418e1fae",
@@ -3783,6 +4079,7 @@
    "count": true,
    "entry": "un pulover, două pulovere",
    "ask": "Unde este puloverul?",
+   "askEn": "Where is the sweater?",
    "a": {
     "w": "5c1187c638ff2c94",
     "e": "b42ac8108c4c6d32",
@@ -3800,6 +4097,7 @@
    "count": true,
    "entry": "o rochie, două rochii",
    "ask": "Unde este rochia?",
+   "askEn": "Where is the dress?",
    "a": {
     "w": "2816717a9a76c379",
     "e": "e1aca8738379261e",
@@ -3817,6 +4115,7 @@
    "count": true,
    "entry": "o fustă, două fuste",
    "ask": "Unde este fusta?",
+   "askEn": "Where is the skirt?",
    "a": {
     "w": "ca313b4dceb5932e",
     "e": "bc8b356931445d12",
@@ -3833,6 +4132,7 @@
    "defPl": "pantalonii",
    "count": false,
    "ask": "Unde sunt pantalonii?",
+   "askEn": "Where are the pants?",
    "a": {
     "w": "c5f3f97926e90b9e",
     "q": "020dcbfbc13524bb"
@@ -3849,6 +4149,7 @@
    "count": true,
    "entry": "un palton, două paltoane",
    "ask": "Unde este paltonul?",
+   "askEn": "Where is the coat?",
    "a": {
     "w": "5495fad759f71a2d",
     "e": "67d9883baf6a464e",
@@ -3866,6 +4167,7 @@
    "count": true,
    "entry": "o căciulă, două căciuli",
    "ask": "Unde este căciula?",
+   "askEn": "Where is the winter hat?",
    "a": {
     "w": "148c795149e82ecd",
     "e": "b64b159cdbebac25",
@@ -3883,6 +4185,7 @@
    "count": true,
    "entry": "o pălărie, două pălării",
    "ask": "Unde este pălăria?",
+   "askEn": "Where is the hat?",
    "a": {
     "w": "41fcaded58240937",
     "e": "4315c2c826a9d8a2",
@@ -3900,6 +4203,7 @@
    "count": true,
    "entry": "un fular, două fulare",
    "ask": "Unde este fularul?",
+   "askEn": "Where is the scarf?",
    "a": {
     "w": "2437015be985e62a",
     "e": "a1a3748f8057d284",
@@ -3917,6 +4221,7 @@
    "count": true,
    "entry": "o mănușă, două mănuși",
    "ask": "Unde este mănușa?",
+   "askEn": "Where is the glove?",
    "a": {
     "w": "6bf3cd600d6daf95",
     "e": "c503445f67437afa",
@@ -3934,6 +4239,7 @@
    "count": true,
    "entry": "o șosetă, două șosete",
    "ask": "Unde este șoseta?",
+   "askEn": "Where is the sock?",
    "a": {
     "w": "f789e99909cface0",
     "e": "805c3ce2e1d5ae1d",
@@ -3951,6 +4257,7 @@
    "count": true,
    "entry": "un pantof, doi pantofi",
    "ask": "Unde este pantoful?",
+   "askEn": "Where is the shoe?",
    "a": {
     "w": "fd893031131b5fb3",
     "e": "42b529574bf45cc5",
@@ -3968,6 +4275,7 @@
    "count": true,
    "entry": "o cizmă, două cizme",
    "ask": "Unde este cizma?",
+   "askEn": "Where is the boot?",
    "a": {
     "w": "25192da87b664a46",
     "e": "3c16dd11f11bd04a",
@@ -3985,6 +4293,7 @@
    "count": true,
    "entry": "o ie, două ii",
    "ask": "Unde este ia?",
+   "askEn": "Where is the embroidered blouse?",
    "a": {
     "w": "c186e34e150be13e",
     "e": "e6a996b6e7ee87d5",
@@ -4002,6 +4311,7 @@
    "count": true,
    "entry": "o curea, două curele",
    "ask": "Unde este cureaua?",
+   "askEn": "Where is the belt?",
    "a": {
     "w": "ff1406aa768e8405",
     "e": "74d4051eaa28a025",
@@ -4019,6 +4329,7 @@
    "count": true,
    "entry": "un cap, două capete",
    "ask": "Unde este capul?",
+   "askEn": "Where is the head?",
    "a": {
     "w": "8c4056d0ee7c1eda",
     "e": "13e2113965c83142",
@@ -4035,6 +4346,7 @@
    "defPl": "perii",
    "count": false,
    "ask": "Unde este părul?",
+   "askEn": "Where is the hair?",
    "a": {
     "w": "b4087e9471a61f2b",
     "q": "c856b875ea737646"
@@ -4051,6 +4363,7 @@
    "count": true,
    "entry": "un ochi, doi ochi",
    "ask": "Unde este ochiul?",
+   "askEn": "Where is the eye?",
    "a": {
     "w": "598af602ec793f53",
     "e": "a676891fcdeefe6c",
@@ -4068,6 +4381,7 @@
    "count": true,
    "entry": "o ureche, două urechi",
    "ask": "Unde este urechea?",
+   "askEn": "Where is the ear?",
    "a": {
     "w": "7fb6d09453d63ad5",
     "e": "bca5b56da20a94d5",
@@ -4085,6 +4399,7 @@
    "count": true,
    "entry": "un nas, două nasuri",
    "ask": "Unde este nasul?",
+   "askEn": "Where is the nose?",
    "a": {
     "w": "2b9ca25a4a85cc1b",
     "e": "750875b23202483a",
@@ -4102,6 +4417,7 @@
    "count": true,
    "entry": "o gură, două guri",
    "ask": "Unde este gura?",
+   "askEn": "Where is the mouth?",
    "a": {
     "w": "f7c5ce3095f15f9c",
     "e": "b7ec275ecbf8b13a",
@@ -4119,6 +4435,7 @@
    "count": true,
    "entry": "un dinte, doi dinți",
    "ask": "Unde este dintele?",
+   "askEn": "Where is the tooth?",
    "a": {
     "w": "d6b89629346620da",
     "e": "3309e25e6355ec8c",
@@ -4136,6 +4453,7 @@
    "count": true,
    "entry": "o limbă, două limbi",
    "ask": "Unde este limba?",
+   "askEn": "Where is the tongue?",
    "a": {
     "w": "ec559c8c4cdf6ad2",
     "e": "cb9dd905a4275e7d",
@@ -4153,6 +4471,7 @@
    "count": true,
    "entry": "un braț, două brațe",
    "ask": "Unde este brațul?",
+   "askEn": "Where is the arm?",
    "a": {
     "w": "f9806f90fe099172",
     "e": "5d0284c7a323eeb4",
@@ -4170,6 +4489,7 @@
    "count": true,
    "entry": "o mână, două mâini",
    "ask": "Unde este mâna?",
+   "askEn": "Where is the hand?",
    "a": {
     "w": "3d37710eed45a40b",
     "e": "cc71d373c26dd2ed",
@@ -4187,6 +4507,7 @@
    "count": true,
    "entry": "un deget, două degete",
    "ask": "Unde este degetul?",
+   "askEn": "Where is the finger?",
    "a": {
     "w": "5318042985c27723",
     "e": "241068bd72e4ff28",
@@ -4204,6 +4525,7 @@
    "count": true,
    "entry": "un picior, două picioare",
    "ask": "Unde este piciorul?",
+   "askEn": "Where is the leg?",
    "a": {
     "w": "26c3a070951a6253",
     "e": "8289586bfa50345f",
@@ -4221,6 +4543,7 @@
    "count": true,
    "entry": "o inimă, două inimi",
    "ask": "Unde este inima?",
+   "askEn": "Where is the heart?",
    "a": {
     "w": "2f94fcd208c8b8d4",
     "e": "e4c55b7ad394f380",
@@ -4238,6 +4561,7 @@
    "count": true,
    "entry": "o mamă, două mame",
    "ask": "Unde este mama?",
+   "askEn": "Where is the mother?",
    "a": {
     "w": "6f20e759386532f7",
     "e": "85c2216a80acd89c",
@@ -4250,15 +4574,16 @@
    "pic": "tata",
    "g": "m",
    "pl": "tați",
-   "def": "tata",
+   "def": "tatăl",
    "defPl": "tații",
    "count": true,
    "entry": "un tată, doi tați",
-   "ask": "Unde este tata?",
+   "ask": "Unde este tatăl?",
+   "askEn": "Where is the father?",
    "a": {
     "w": "eb4f16ce26f28786",
     "e": "0a6975668cd333ca",
-    "q": "52384a30c6d2d092"
+    "q": "6f0a8e753159bc94"
    }
   },
   "frate": {
@@ -4272,6 +4597,7 @@
    "count": true,
    "entry": "un frate, doi frați",
    "ask": "Unde este fratele?",
+   "askEn": "Where is the brother?",
    "a": {
     "w": "549829ee00e9a198",
     "e": "c535cbdac0821847",
@@ -4289,6 +4615,7 @@
    "count": true,
    "entry": "o soră, două surori",
    "ask": "Unde este sora?",
+   "askEn": "Where is the sister?",
    "a": {
     "w": "1c8e919d7e7ca5ac",
     "e": "db0c6bad2e2d454b",
@@ -4306,6 +4633,7 @@
    "count": true,
    "entry": "un bunic, doi bunici",
    "ask": "Unde este bunicul?",
+   "askEn": "Where is the grandfather?",
    "a": {
     "w": "0ddabe7e6d5ba5cf",
     "e": "7327a74fc449e7c9",
@@ -4323,6 +4651,7 @@
    "count": true,
    "entry": "o bunică, două bunici",
    "ask": "Unde este bunica?",
+   "askEn": "Where is the grandmother?",
    "a": {
     "w": "b228bd60caae0fbb",
     "e": "91dd1375e74501b5",
@@ -4340,6 +4669,7 @@
    "count": true,
    "entry": "o familie, două familii",
    "ask": "Unde este familia?",
+   "askEn": "Where is the family?",
    "a": {
     "w": "5931b4238b1b8d55",
     "e": "7ddc393e5961046d",
@@ -4357,6 +4687,7 @@
    "count": true,
    "entry": "un bărbat, doi bărbați",
    "ask": "Unde este bărbatul?",
+   "askEn": "Where is the man?",
    "a": {
     "w": "bbe97cb164bbd11e",
     "e": "f375196fb17f9ea5",
@@ -4374,6 +4705,7 @@
    "count": true,
    "entry": "o femeie, două femei",
    "ask": "Unde este femeia?",
+   "askEn": "Where is the woman?",
    "a": {
     "w": "82d4003234c949f5",
     "e": "4b03080a2162f4c8",
@@ -4391,6 +4723,7 @@
    "count": true,
    "entry": "un băiat, doi băieți",
    "ask": "Unde este băiatul?",
+   "askEn": "Where is the boy?",
    "a": {
     "w": "072fe75d5d6ba27c",
     "e": "6f8ab4235ed6925d",
@@ -4408,6 +4741,7 @@
    "count": true,
    "entry": "o fată, două fete",
    "ask": "Unde este fata?",
+   "askEn": "Where is the girl?",
    "a": {
     "w": "e6d3e9fcaa7c755b",
     "e": "3fcf57d227c1ef63",
@@ -4425,6 +4759,7 @@
    "count": true,
    "entry": "un copil, doi copii",
    "ask": "Unde este copilul?",
+   "askEn": "Where is the child?",
    "a": {
     "w": "41ce59bd8c263ef2",
     "e": "92708d0f2115eab0",
@@ -4442,6 +4777,7 @@
    "count": true,
    "entry": "un medic, doi medici",
    "ask": "Unde este medicul?",
+   "askEn": "Where is the doctor?",
    "a": {
     "w": "15a18c12c4fb8311",
     "e": "c5efcc30fc76577a",
@@ -4459,6 +4795,7 @@
    "count": true,
    "entry": "un dentist, doi dentiști",
    "ask": "Unde este dentistul?",
+   "askEn": "Where is the dentist?",
    "a": {
     "w": "09cdf7f62285a9b6",
     "e": "303122190c3da063",
@@ -4476,6 +4813,7 @@
    "count": true,
    "entry": "un polițist, doi polițiști",
    "ask": "Unde este polițistul?",
+   "askEn": "Where is the police officer?",
    "a": {
     "w": "3ea7c090706c3521",
     "e": "5b7c59ad89b10e31",
@@ -4493,6 +4831,7 @@
    "count": true,
    "entry": "un pompier, doi pompieri",
    "ask": "Unde este pompierul?",
+   "askEn": "Where is the firefighter?",
    "a": {
     "w": "eab6f09344e80bf7",
     "e": "4546b9447f008b98",
@@ -4510,6 +4849,7 @@
    "count": true,
    "entry": "un șofer, doi șoferi",
    "ask": "Unde este șoferul?",
+   "askEn": "Where is the driver?",
    "a": {
     "w": "0bb486607ef69ec4",
     "e": "b30be9089553088d",
@@ -4527,6 +4867,7 @@
    "count": true,
    "entry": "un bucătar, doi bucătari",
    "ask": "Unde este bucătarul?",
+   "askEn": "Where is the cook?",
    "a": {
     "w": "1c94a9e36fc185e5",
     "e": "e90dfedb5eea6bc7",
@@ -4544,6 +4885,7 @@
    "count": true,
    "entry": "un brutar, doi brutari",
    "ask": "Unde este brutarul?",
+   "askEn": "Where is the baker?",
    "a": {
     "w": "9e5eaa60ba7fdc16",
     "e": "92d746deb4850d99",
@@ -4561,6 +4903,7 @@
    "count": true,
    "entry": "un ospătar, doi ospătari",
    "ask": "Unde este ospătarul?",
+   "askEn": "Where is the waiter?",
    "a": {
     "w": "fd81504e8b2b0174",
     "e": "8ed5a09ab174ce52",
@@ -4578,6 +4921,7 @@
    "count": true,
    "entry": "un vânzător, doi vânzători",
    "ask": "Unde este vânzătorul?",
+   "askEn": "Where is the salesman?",
    "a": {
     "w": "80eb1588056a0094",
     "e": "467493544b0dec6d",
@@ -4595,6 +4939,7 @@
    "count": true,
    "entry": "un profesor, doi profesori",
    "ask": "Unde este profesorul?",
+   "askEn": "Where is the teacher?",
    "a": {
     "w": "b6fd2131e78bf93a",
     "e": "82d1a7cd2663bcad",
@@ -4612,6 +4957,7 @@
    "count": true,
    "entry": "un pictor, doi pictori",
    "ask": "Unde este pictorul?",
+   "askEn": "Where is the painter?",
    "a": {
     "w": "bc81ceef037858f0",
     "e": "b22288f82d6d3b16",
@@ -4629,6 +4975,7 @@
    "count": true,
    "entry": "un cântăreț, doi cântăreți",
    "ask": "Unde este cântărețul?",
+   "askEn": "Where is the singer?",
    "a": {
     "w": "fc55552485a2ba96",
     "e": "c8d2c45fd5490a46",
@@ -4646,6 +4993,7 @@
    "count": true,
    "entry": "o profesoară, două profesoare",
    "ask": "Unde este profesoara?",
+   "askEn": "Where is the teacher (woman)?",
    "a": {
     "w": "7eead43c45674db5",
     "e": "8013808f6cf00127",
@@ -4663,27 +5011,29 @@
    "count": true,
    "entry": "o vânzătoare, două vânzătoare",
    "ask": "Unde este vânzătoarea?",
+   "askEn": "Where is the saleswoman?",
    "a": {
     "w": "3faa3d1996f1e655",
     "e": "3b478c353266d1b3",
     "q": "3b3d434e3154a4c7"
    }
   },
-  "țăran": {
-   "ro": "țăran",
-   "en": "peasant",
-   "pic": "taran",
+  "fermier": {
+   "ro": "fermier",
+   "en": "farmer",
+   "pic": "fermier",
    "g": "m",
-   "pl": "țărani",
-   "def": "țăranul",
-   "defPl": "țăranii",
+   "pl": "fermieri",
+   "def": "fermierul",
+   "defPl": "fermierii",
    "count": true,
-   "entry": "un țăran, doi țărani",
-   "ask": "Unde este țăranul?",
+   "entry": "un fermier, doi fermieri",
+   "ask": "Unde este fermierul?",
+   "askEn": "Where is the farmer?",
    "a": {
-    "w": "2b42539dfeb376bc",
-    "e": "5684b0784787b2e3",
-    "q": "47deb56c05883a49"
+    "w": "747e65ac35eebbdf",
+    "e": "9b1ca0f5f13aa0f4",
+    "q": "bb89a3a403fb5d58"
    }
   },
   "mașină": {
@@ -4697,6 +5047,7 @@
    "count": true,
    "entry": "o mașină, două mașini",
    "ask": "Unde este mașina?",
+   "askEn": "Where is the car?",
    "a": {
     "w": "0e6c369a521a86ad",
     "e": "f2b0e613a9178766",
@@ -4714,6 +5065,7 @@
    "count": true,
    "entry": "un tren, două trenuri",
    "ask": "Unde este trenul?",
+   "askEn": "Where is the train?",
    "a": {
     "w": "dd169435011ec8dd",
     "e": "4e6243858f1a5d29",
@@ -4731,6 +5083,7 @@
    "count": true,
    "entry": "un avion, două avioane",
    "ask": "Unde este avionul?",
+   "askEn": "Where is the airplane?",
    "a": {
     "w": "db3c20343680801d",
     "e": "42a4f558c3fdcb2a",
@@ -4748,6 +5101,7 @@
    "count": true,
    "entry": "un autobuz, două autobuze",
    "ask": "Unde este autobuzul?",
+   "askEn": "Where is the bus?",
    "a": {
     "w": "0b8c3a5317404bed",
     "e": "eb46c272039adb29",
@@ -4765,6 +5119,7 @@
    "count": true,
    "entry": "un tramvai, două tramvaie",
    "ask": "Unde este tramvaiul?",
+   "askEn": "Where is the tram?",
    "a": {
     "w": "d3461b0a5d14421f",
     "e": "d0e0314fe7ce0332",
@@ -4782,6 +5137,7 @@
    "count": true,
    "entry": "un metrou, două metrouri",
    "ask": "Unde este metroul?",
+   "askEn": "Where is the subway?",
    "a": {
     "w": "a3eb8608ca7e122a",
     "e": "d750d02a15a73edf",
@@ -4799,6 +5155,7 @@
    "count": true,
    "entry": "un taxi, două taxiuri",
    "ask": "Unde este taxiul?",
+   "askEn": "Where is the taxi?",
    "a": {
     "w": "05792951619a8c97",
     "e": "314965b093cc41cb",
@@ -4816,6 +5173,7 @@
    "count": true,
    "entry": "o bicicletă, două biciclete",
    "ask": "Unde este bicicleta?",
+   "askEn": "Where is the bicycle?",
    "a": {
     "w": "8d1e1ec41468eb57",
     "e": "8975080b71027d72",
@@ -4833,6 +5191,7 @@
    "count": true,
    "entry": "un camion, două camioane",
    "ask": "Unde este camionul?",
+   "askEn": "Where is the truck?",
    "a": {
     "w": "178898cf42fc9aa6",
     "e": "6e0f7251e87c277b",
@@ -4850,6 +5209,7 @@
    "count": true,
    "entry": "o căruță, două căruțe",
    "ask": "Unde este căruța?",
+   "askEn": "Where is the horse cart?",
    "a": {
     "w": "7b68dfbe7fd77612",
     "e": "abf0a87caa2a4491",
@@ -4867,6 +5227,7 @@
    "count": true,
    "entry": "o barcă, două bărci",
    "ask": "Unde este barca?",
+   "askEn": "Where is the boat?",
    "a": {
     "w": "a119040f24fd6f32",
     "e": "7b257f3fb133b8c2",
@@ -4884,6 +5245,7 @@
    "count": true,
    "entry": "un vapor, două vapoare",
    "ask": "Unde este vaporul?",
+   "askEn": "Where is the ship?",
    "a": {
     "w": "d6caa162896247ec",
     "e": "54374a309fa7a48e",
@@ -4901,6 +5263,7 @@
    "count": true,
    "entry": "un oraș, două orașe",
    "ask": "Unde este orașul?",
+   "askEn": "Where is the city?",
    "a": {
     "w": "360e710c74997297",
     "e": "cc85727c9ab9fc59",
@@ -4918,6 +5281,7 @@
    "count": true,
    "entry": "o stradă, două străzi",
    "ask": "Unde este strada?",
+   "askEn": "Where is the street?",
    "a": {
     "w": "f27421f2eb33beae",
     "e": "975b988711c79ea3",
@@ -4935,6 +5299,7 @@
    "count": true,
    "entry": "un parc, două parcuri",
    "ask": "Unde este parcul?",
+   "askEn": "Where is the park?",
    "a": {
     "w": "e71e4170123e7ade",
     "e": "9ea52baf0439f7b2",
@@ -4952,6 +5317,7 @@
    "count": true,
    "entry": "o piață, două piețe",
    "ask": "Unde este piața?",
+   "askEn": "Where is the market?",
    "a": {
     "w": "c58ef768fb0897de",
     "e": "f26e0b31a644e402",
@@ -4969,6 +5335,7 @@
    "count": true,
    "entry": "un magazin, două magazine",
    "ask": "Unde este magazinul?",
+   "askEn": "Where is the store?",
    "a": {
     "w": "56ca34007b365f83",
     "e": "ff645cd6d16044bd",
@@ -4986,6 +5353,7 @@
    "count": true,
    "entry": "o farmacie, două farmacii",
    "ask": "Unde este farmacia?",
+   "askEn": "Where is the pharmacy?",
    "a": {
     "w": "c2308fe8b5598b8b",
     "e": "fd584bba319a54e0",
@@ -5003,6 +5371,7 @@
    "count": true,
    "entry": "un restaurant, două restaurante",
    "ask": "Unde este restaurantul?",
+   "askEn": "Where is the restaurant?",
    "a": {
     "w": "13c1810ec3612a41",
     "e": "5a60ac851f810e0d",
@@ -5020,6 +5389,7 @@
    "count": true,
    "entry": "o școală, două școli",
    "ask": "Unde este școala?",
+   "askEn": "Where is the school?",
    "a": {
     "w": "4460246b50da658c",
     "e": "384b78c3c5d4d579",
@@ -5037,6 +5407,7 @@
    "count": true,
    "entry": "un spital, două spitale",
    "ask": "Unde este spitalul?",
+   "askEn": "Where is the hospital?",
    "a": {
     "w": "519ef0812b015da6",
     "e": "05c5d525cd13e2ed",
@@ -5054,6 +5425,7 @@
    "count": true,
    "entry": "o biserică, două biserici",
    "ask": "Unde este biserica?",
+   "askEn": "Where is the church?",
    "a": {
     "w": "fda67f1cb7cdf290",
     "e": "e321d9803f3bb16d",
@@ -5071,6 +5443,7 @@
    "count": true,
    "entry": "un muzeu, două muzee",
    "ask": "Unde este muzeul?",
+   "askEn": "Where is the museum?",
    "a": {
     "w": "b2e51303eaada9b7",
     "e": "b7452a1dcf9ded13",
@@ -5088,6 +5461,7 @@
    "count": true,
    "entry": "o bancă, două bănci",
    "ask": "Unde este banca?",
+   "askEn": "Where is the bank?",
    "a": {
     "w": "6f07ed47af89c6ab",
     "e": "c5fdc2675915ebf8",
@@ -5105,6 +5479,7 @@
    "count": true,
    "entry": "o poștă, două poște",
    "ask": "Unde este poșta?",
+   "askEn": "Where is the post office?",
    "a": {
     "w": "584fcf9654e3ad81",
     "e": "360153e9e6e54dc0",
@@ -5122,6 +5497,7 @@
    "count": true,
    "entry": "un bloc, două blocuri",
    "ask": "Unde este blocul?",
+   "askEn": "Where is the apartment building?",
    "a": {
     "w": "bcd477b287d65d01",
     "e": "79344e4a7341f6cb",
@@ -5139,6 +5515,7 @@
    "count": true,
    "entry": "un teatru, două teatre",
    "ask": "Unde este teatrul?",
+   "askEn": "Where is the theater?",
    "a": {
     "w": "492471c3766fbf37",
     "e": "fd5de9c59674a492",
@@ -5156,6 +5533,7 @@
    "count": true,
    "entry": "un pașaport, două pașapoarte",
    "ask": "Unde este pașaportul?",
+   "askEn": "Where is the passport?",
    "a": {
     "w": "3a01ffc673dc5256",
     "e": "8c8e61496d79faa4",
@@ -5173,6 +5551,7 @@
    "count": true,
    "entry": "un bilet, două bilete",
    "ask": "Unde este biletul?",
+   "askEn": "Where is the ticket?",
    "a": {
     "w": "3531fbaef2843d14",
     "e": "97d7915d8ab10c87",
@@ -5189,6 +5568,7 @@
    "defPl": "banii",
    "count": false,
    "ask": "Unde sunt banii?",
+   "askEn": "Where is the money?",
    "a": {
     "w": "415efa62b9917aa5",
     "q": "67563f0b36ad4cf7"
@@ -5205,6 +5585,7 @@
    "count": true,
    "entry": "o hartă, două hărți",
    "ask": "Unde este harta?",
+   "askEn": "Where is the map?",
    "a": {
     "w": "92bc95414fbe0ba4",
     "e": "4f72cd7cdfa4c9b7",
@@ -5222,6 +5603,7 @@
    "count": true,
    "entry": "o valiză, două valize",
    "ask": "Unde este valiza?",
+   "askEn": "Where is the suitcase?",
    "a": {
     "w": "019271dc133906e1",
     "e": "1f2e6220eecdf69e",
@@ -5239,6 +5621,7 @@
    "count": true,
    "entry": "un aeroport, două aeroporturi",
    "ask": "Unde este aeroportul?",
+   "askEn": "Where is the airport?",
    "a": {
     "w": "c6d95fe36711ccef",
     "e": "ee1b0ff0512eef41",
@@ -5256,6 +5639,7 @@
    "count": true,
    "entry": "o gară, două gări",
    "ask": "Unde este gara?",
+   "askEn": "Where is the train station?",
    "a": {
     "w": "7f1cdb8483a9a957",
     "e": "55120e54fe0e3821",
@@ -5273,6 +5657,7 @@
    "count": true,
    "entry": "un hotel, două hoteluri",
    "ask": "Unde este hotelul?",
+   "askEn": "Where is the hotel?",
    "a": {
     "w": "e6f94efb6c0ac15b",
     "e": "2f08b94ad607b7b5",
@@ -5290,6 +5675,7 @@
    "count": true,
    "entry": "un drum, două drumuri",
    "ask": "Unde este drumul?",
+   "askEn": "Where is the road?",
    "a": {
     "w": "c66ff4e8eb7a7561",
     "e": "dd74568ef173dd2b",
@@ -5307,6 +5693,7 @@
    "count": true,
    "entry": "un pod, două poduri",
    "ask": "Unde este podul?",
+   "askEn": "Where is the bridge?",
    "a": {
     "w": "671eec03eb7b2dc3",
     "e": "fdea4e7e2bc6a6fa",
@@ -5324,6 +5711,7 @@
    "count": true,
    "entry": "un cort, două corturi",
    "ask": "Unde este cortul?",
+   "askEn": "Where is the tent?",
    "a": {
     "w": "0421c90c88998636",
     "e": "349fdb07bf7c77fc",
@@ -5341,6 +5729,7 @@
    "count": true,
    "entry": "un castel, două castele",
    "ask": "Unde este castelul?",
+   "askEn": "Where is the castle?",
    "a": {
     "w": "7eefbd3579664e8a",
     "e": "3d637fcfb54d7d96",
@@ -5358,6 +5747,7 @@
    "count": true,
    "entry": "o carte, două cărți",
    "ask": "Unde este cartea?",
+   "askEn": "Where is the book?",
    "a": {
     "w": "005bcc0e924203b2",
     "e": "090d23f02e7dbe15",
@@ -5375,6 +5765,7 @@
    "count": true,
    "entry": "un caiet, două caiete",
    "ask": "Unde este caietul?",
+   "askEn": "Where is the notebook?",
    "a": {
     "w": "d18dc22747109782",
     "e": "3949d1daf87f734a",
@@ -5392,6 +5783,7 @@
    "count": true,
    "entry": "un creion, două creioane",
    "ask": "Unde este creionul?",
+   "askEn": "Where is the pencil?",
    "a": {
     "w": "004793d36230f3cf",
     "e": "41c99fba9a64cae7",
@@ -5409,6 +5801,7 @@
    "count": true,
    "entry": "un pix, două pixuri",
    "ask": "Unde este pixul?",
+   "askEn": "Where is the pen?",
    "a": {
     "w": "64382f5ce5a962b5",
     "e": "5f566df329386323",
@@ -5426,6 +5819,7 @@
    "count": true,
    "entry": "o riglă, două rigle",
    "ask": "Unde este rigla?",
+   "askEn": "Where is the ruler?",
    "a": {
     "w": "6c42f5dcc2fa8c2e",
     "e": "ec585347022d0a0d",
@@ -5443,6 +5837,7 @@
    "count": true,
    "entry": "o radieră, două radiere",
    "ask": "Unde este radiera?",
+   "askEn": "Where is the eraser?",
    "a": {
     "w": "d58b4e940d36a899",
     "e": "a85e7a91273fdd8c",
@@ -5460,6 +5855,7 @@
    "count": true,
    "entry": "o foarfecă, două foarfeci",
    "ask": "Unde este foarfeca?",
+   "askEn": "Where are the scissors?",
    "a": {
     "w": "7959861a1ccf800b",
     "e": "e98fb0281bbecdab",
@@ -5477,6 +5873,7 @@
    "count": true,
    "entry": "un ghiozdan, două ghiozdane",
    "ask": "Unde este ghiozdanul?",
+   "askEn": "Where is the schoolbag?",
    "a": {
     "w": "124295ffd80b43c7",
     "e": "baef1c04aa44aa11",
@@ -5494,6 +5891,7 @@
    "count": true,
    "entry": "o hârtie, două hârtii",
    "ask": "Unde este hârtia?",
+   "askEn": "Where is the paper?",
    "a": {
     "w": "f046a075d0a63870",
     "e": "864cbec25d1c433a",
@@ -5511,6 +5909,7 @@
    "count": true,
    "entry": "o pensulă, două pensule",
    "ask": "Unde este pensula?",
+   "askEn": "Where is the paintbrush?",
    "a": {
     "w": "a6cf1f2bc17e9c4c",
     "e": "4d55c9698a7895dc",
@@ -5528,6 +5927,7 @@
    "count": true,
    "entry": "o tablă, două table",
    "ask": "Unde este tabla?",
+   "askEn": "Where is the blackboard?",
    "a": {
     "w": "e4781cd8833a906c",
     "e": "6345160dd80b1481",
@@ -5545,6 +5945,7 @@
    "count": true,
    "entry": "un elev, doi elevi",
    "ask": "Unde este elevul?",
+   "askEn": "Where is the pupil?",
    "a": {
     "w": "327c47372dfee7a1",
     "e": "0ab8bbe9dfd9b373",
@@ -5561,11 +5962,12 @@
    "defPl": "filmele",
    "count": true,
    "entry": "un film, două filme",
-   "ask": "Unde este filmul?",
+   "ask": "Îmi place filmul.",
+   "askEn": "I like the movie.",
    "a": {
     "w": "2cff69c8aa24f932",
     "e": "c3a1268627d8e6ec",
-    "q": "c1ebeb7a408a6167"
+    "q": "4d915423be817f1b"
    }
   },
   "muzică": {
@@ -5577,10 +5979,11 @@
    "def": "muzica",
    "defPl": "muzicile",
    "count": false,
-   "ask": "Unde este muzica?",
+   "ask": "Îmi place muzica.",
+   "askEn": "I like music.",
    "a": {
     "w": "0c95d4025c8ab4b4",
-    "q": "3c9f561fceb4c8df"
+    "q": "67b90d6abb5ba2bb"
    }
   },
   "concert": {
@@ -5593,11 +5996,12 @@
    "defPl": "concertele",
    "count": true,
    "entry": "un concert, două concerte",
-   "ask": "Unde este concertul?",
+   "ask": "Îmi place concertul.",
+   "askEn": "I like the concert.",
    "a": {
     "w": "c91e40a91b103bce",
     "e": "9193d0f12f64497e",
-    "q": "f82e51bb66b8cded"
+    "q": "ae1af7e0f07e7fd4"
    }
   },
   "chitară": {
@@ -5610,11 +6014,12 @@
    "defPl": "chitarele",
    "count": true,
    "entry": "o chitară, două chitare",
-   "ask": "Unde este chitara?",
+   "ask": "Îmi place chitara.",
+   "askEn": "I like the guitar.",
    "a": {
     "w": "9ac5de89072969a0",
     "e": "c9671346fd056e79",
-    "q": "df04847125f0c352"
+    "q": "39d4c62eb34b2f21"
    }
   },
   "dans": {
@@ -5627,11 +6032,12 @@
    "defPl": "dansurile",
    "count": true,
    "entry": "un dans, două dansuri",
-   "ask": "Unde este dansul?",
+   "ask": "Îmi place dansul.",
+   "askEn": "I like the dance.",
    "a": {
     "w": "9521ea9fa822b636",
     "e": "968c148810451e2a",
-    "q": "86fe294418e3d957"
+    "q": "5b1e12501518c1a4"
    }
   },
   "fotbal": {
@@ -5643,10 +6049,11 @@
    "def": "fotbalul",
    "defPl": "fotbalurile",
    "count": false,
-   "ask": "Unde este fotbalul?",
+   "ask": "Îmi place fotbalul.",
+   "askEn": "I like soccer.",
    "a": {
     "w": "bb0559216ffd27f1",
-    "q": "65dd100074b0f8d5"
+    "q": "f277d0bf414b68a8"
    }
   },
   "minge": {
@@ -5659,11 +6066,12 @@
    "defPl": "mingile",
    "count": true,
    "entry": "o minge, două mingi",
-   "ask": "Unde este mingea?",
+   "ask": "Îmi place mingea.",
+   "askEn": "I like the ball.",
    "a": {
     "w": "766ed74230d97593",
     "e": "90e5244271fce466",
-    "q": "a4f4da1dcbc64569"
+    "q": "5f7549f6fa7d37b8"
    }
   },
   "șah": {
@@ -5675,10 +6083,11 @@
    "def": "șahul",
    "defPl": "șahii",
    "count": false,
-   "ask": "Unde este șahul?",
+   "ask": "Îmi place șahul.",
+   "askEn": "I like chess.",
    "a": {
     "w": "7903ba2940f47bfd",
-    "q": "94b288c24d23e110"
+    "q": "84a78a4976540caf"
    }
   },
   "piscină": {
@@ -5691,11 +6100,12 @@
    "defPl": "piscinele",
    "count": true,
    "entry": "o piscină, două piscine",
-   "ask": "Unde este piscina?",
+   "ask": "Îmi place piscina.",
+   "askEn": "I like the swimming pool.",
    "a": {
     "w": "6779e08b31e1a7ec",
     "e": "4e616967b5980a38",
-    "q": "1d95b36021e0fa1b"
+    "q": "362f3ff73f0fecde"
    }
   },
   "plimbare": {
@@ -5708,11 +6118,12 @@
    "defPl": "plimbările",
    "count": true,
    "entry": "o plimbare, două plimbări",
-   "ask": "Unde este plimbarea?",
+   "ask": "Îmi place plimbarea.",
+   "askEn": "I like the walk.",
    "a": {
     "w": "f04433738517ffdd",
     "e": "88d061b9c6cecedf",
-    "q": "9e2f49653b50d961"
+    "q": "72d8bcb6e32a5d49"
    }
   },
   "excursie": {
@@ -5725,11 +6136,12 @@
    "defPl": "excursiile",
    "count": true,
    "entry": "o excursie, două excursii",
-   "ask": "Unde este excursia?",
+   "ask": "Îmi place excursia.",
+   "askEn": "I like the trip.",
    "a": {
     "w": "da1555a15642e061",
     "e": "30d774464df47eeb",
-    "q": "c18b2a8ae0e7514b"
+    "q": "6d3ea0bd6d2f7f42"
    }
   },
   "fotografie": {
@@ -5742,11 +6154,12 @@
    "defPl": "fotografiile",
    "count": true,
    "entry": "o fotografie, două fotografii",
-   "ask": "Unde este fotografia?",
+   "ask": "Îmi place fotografia.",
+   "askEn": "I like the photo.",
    "a": {
     "w": "66c4ddda540cd22a",
     "e": "0a9cfaa079b77731",
-    "q": "6435e4e24a28e311"
+    "q": "b3b2a07f1bb9f7e2"
    }
   },
   "Moș Crăciun": {
@@ -5759,6 +6172,7 @@
    "defPl": "Moșii Crăciun",
    "count": false,
    "ask": "Unde este Moș Crăciun?",
+   "askEn": "Where is Santa Claus?",
    "a": {
     "w": "6aa3d4a40c36b242",
     "q": "2a868f338a3597ba"
@@ -5775,6 +6189,7 @@
    "count": true,
    "entry": "o sanie, două sănii",
    "ask": "Unde este sania?",
+   "askEn": "Where is the sleigh?",
    "a": {
     "w": "442e9e41b1b52534",
     "e": "9a29b688aae93762",
@@ -5792,6 +6207,7 @@
    "count": true,
    "entry": "un ren, doi reni",
    "ask": "Unde este renul?",
+   "askEn": "Where is the reindeer?",
    "a": {
     "w": "8d0c71bfd340739f",
     "e": "419e17d32acbfaa2",
@@ -5809,6 +6225,7 @@
    "count": true,
    "entry": "un cadou, două cadouri",
    "ask": "Unde este cadoul?",
+   "askEn": "Where is the gift?",
    "a": {
     "w": "1c2c834be207131f",
     "e": "4f583e708832b31b",
@@ -5826,6 +6243,7 @@
    "count": true,
    "entry": "un glob, două globuri",
    "ask": "Unde este globul?",
+   "askEn": "Where is the ornament?",
    "a": {
     "w": "9b3fbd4384355a90",
     "e": "113fba8b6c05efe5",
@@ -5843,6 +6261,7 @@
    "count": true,
    "entry": "un clopoțel, doi clopoței",
    "ask": "Unde este clopoțelul?",
+   "askEn": "Where is the little bell?",
    "a": {
     "w": "8dc77247c4083dd1",
     "e": "22d92509bb53aa18",
@@ -5860,6 +6279,7 @@
    "count": true,
    "entry": "un înger, doi îngeri",
    "ask": "Unde este îngerul?",
+   "askEn": "Where is the angel?",
    "a": {
     "w": "66289b432e4962e5",
     "e": "c06f57e02ce5693e",
@@ -5877,6 +6297,7 @@
    "count": true,
    "entry": "un colindător, doi colindători",
    "ask": "Unde este colindătorul?",
+   "askEn": "Where is the caroler?",
    "a": {
     "w": "bb54d79516f44d6f",
     "e": "0687abe832508700",
@@ -5894,6 +6315,7 @@
    "count": true,
    "entry": "un om de zăpadă, doi oameni de zăpadă",
    "ask": "Unde este omul de zăpadă?",
+   "askEn": "Where is the snowman?",
    "a": {
     "w": "16a2ec797c0e9d78",
     "e": "3c12f782ac7171fe",
@@ -5911,6 +6333,7 @@
    "count": true,
    "entry": "o turtă dulce, două turte dulci",
    "ask": "Unde este turta dulce?",
+   "askEn": "Where is the gingerbread?",
    "a": {
     "w": "6abe75a36b2bf4dc",
     "e": "9e4324c06c56c2f3",
@@ -5928,6 +6351,7 @@
    "count": true,
    "entry": "o coroniță, două coronițe",
    "ask": "Unde este coronița?",
+   "askEn": "Where is the wreath?",
    "a": {
     "w": "0b0aa9cd7d910c50",
     "e": "87d32fd0a682fb48",
@@ -5945,6 +6369,7 @@
    "count": true,
    "entry": "o iesle, două iesle",
    "ask": "Unde este ieslea?",
+   "askEn": "Where is the manger?",
    "a": {
     "w": "f73df80ca331fa3b",
     "e": "d20a52c49b682950",
@@ -5962,6 +6387,7 @@
    "count": true,
    "entry": "un mărțișor, două mărțișoare",
    "ask": "Unde este mărțișorul?",
+   "askEn": "Where is the March charm?",
    "a": {
     "w": "9e92493be6a11bf6",
     "e": "b2255afc81db9294",
@@ -5979,6 +6405,7 @@
    "count": true,
    "entry": "un șnur, două șnururi",
    "ask": "Unde este șnurul?",
+   "askEn": "Where is the cord?",
    "a": {
     "w": "ed93eabae4bb54d4",
     "e": "d90e5de80dace5c6",
@@ -5996,6 +6423,7 @@
    "count": true,
    "entry": "o fundă, două funde",
    "ask": "Unde este funda?",
+   "askEn": "Where is the bow?",
    "a": {
     "w": "b7fa58700038da80",
     "e": "c46110f3ce0b0134",
@@ -6013,6 +6441,7 @@
    "count": true,
    "entry": "un ghiocel, doi ghiocei",
    "ask": "Unde este ghiocelul?",
+   "askEn": "Where is the snowdrop?",
    "a": {
     "w": "affa4cbbdc961e4b",
     "e": "43efb3e7c78f4b1a",
@@ -6030,6 +6459,7 @@
    "count": true,
    "entry": "o narcisă, două narcise",
    "ask": "Unde este narcisa?",
+   "askEn": "Where is the daffodil?",
    "a": {
     "w": "a5c8267317cf84c9",
     "e": "477db1f4e6c3ec84",
@@ -6047,6 +6477,7 @@
    "count": true,
    "entry": "o zambilă, două zambile",
    "ask": "Unde este zambila?",
+   "askEn": "Where is the hyacinth?",
    "a": {
     "w": "3350fd49e1e8662e",
     "e": "77147aaf0195a3cf",
@@ -6064,6 +6495,7 @@
    "count": true,
    "entry": "un buchet, două buchete",
    "ask": "Unde este buchetul?",
+   "askEn": "Where is the bouquet?",
    "a": {
     "w": "d6b40129dcb97151",
     "e": "0ffcdb45726d9ef2",
@@ -6081,6 +6513,7 @@
    "count": true,
    "entry": "o felicitare, două felicitări",
    "ask": "Unde este felicitarea?",
+   "askEn": "Where is the greeting card?",
    "a": {
     "w": "99ed974e7a128bf0",
     "e": "b0e5ac8bad8c37fb",
@@ -6098,6 +6531,7 @@
    "count": true,
    "entry": "o potcoavă, două potcoave",
    "ask": "Unde este potcoava?",
+   "askEn": "Where is the horseshoe?",
    "a": {
     "w": "94fc97c6805ad47b",
     "e": "14e57fb1da703fd6",
@@ -6114,6 +6548,7 @@
    "defPl": "trifoiurile",
    "count": false,
    "ask": "Unde este trifoiul?",
+   "askEn": "Where is the clover?",
    "a": {
     "w": "4a5b25491f6c0d85",
     "q": "9d0df2b773cbbd3a"
@@ -6130,6 +6565,7 @@
    "count": true,
    "entry": "un hornar, doi hornari",
    "ask": "Unde este hornarul?",
+   "askEn": "Where is the chimney sweep?",
    "a": {
     "w": "50a95ae33abb77f6",
     "e": "5c521389f2bc5ce0",
@@ -6147,6 +6583,7 @@
    "count": true,
    "entry": "o brățară, două brățări",
    "ask": "Unde este brățara?",
+   "askEn": "Where is the bracelet?",
    "a": {
     "w": "4b2976c6176df88f",
     "e": "cd60d1153653142a",
@@ -6164,6 +6601,7 @@
    "count": true,
    "entry": "un ou roșu, două ouă roșii",
    "ask": "Unde este oul roșu?",
+   "askEn": "Where is the red egg?",
    "a": {
     "w": "33b4645b98f1cf79",
     "e": "fd5b83352db8c963",
@@ -6181,6 +6619,7 @@
    "count": true,
    "entry": "o lumânare, două lumânări",
    "ask": "Unde este lumânarea?",
+   "askEn": "Where is the candle?",
    "a": {
     "w": "8941cbf1297f0254",
     "e": "2eda7b617c275960",
@@ -6198,6 +6637,7 @@
    "count": true,
    "entry": "un miel, doi miei",
    "ask": "Unde este mielul?",
+   "askEn": "Where is the lamb?",
    "a": {
     "w": "ded0e2573135da12",
     "e": "f0527fe93191e4ef",
@@ -6215,6 +6655,7 @@
    "count": true,
    "entry": "un iepuraș, doi iepurași",
    "ask": "Unde este iepurașul?",
+   "askEn": "Where is the bunny?",
    "a": {
     "w": "a64f1947610f1fc3",
     "e": "d89bcf305cbd51d1",
@@ -6232,6 +6673,7 @@
    "count": true,
    "entry": "o pască, două păști",
    "ask": "Unde este pasca?",
+   "askEn": "Where is the Easter bread?",
    "a": {
     "w": "1d27d9b92800281c",
     "e": "76f78e67f86d9b81",
@@ -6249,6 +6691,7 @@
    "count": true,
    "entry": "un clopot, două clopote",
    "ask": "Unde este clopotul?",
+   "askEn": "Where is the bell?",
    "a": {
     "w": "0d3fadce04fa5452",
     "e": "bcc0950fb9d44360",
@@ -6266,6 +6709,7 @@
    "count": true,
    "entry": "un coș, două coșuri",
    "ask": "Unde este coșul?",
+   "askEn": "Where is the basket?",
    "a": {
     "w": "50008aec3202b5ce",
     "e": "786805d8a455089e",
@@ -6283,6 +6727,7 @@
    "count": true,
    "entry": "un preot, doi preoți",
    "ask": "Unde este preotul?",
+   "askEn": "Where is the priest?",
    "a": {
     "w": "8fe70c48ca205b6c",
     "e": "22c2662e46d26e08",
@@ -6300,6 +6745,7 @@
    "count": true,
    "entry": "o icoană, două icoane",
    "ask": "Unde este icoana?",
+   "askEn": "Where is the icon?",
    "a": {
     "w": "03c32adeb031dfda",
     "e": "92b6d1bcada26878",
@@ -6317,6 +6763,7 @@
    "count": true,
    "entry": "o cruce, două cruci",
    "ask": "Unde este crucea?",
+   "askEn": "Where is the cross?",
    "a": {
     "w": "a315a4bba5ee0e34",
     "e": "dd45f54cb97822d3",
@@ -6334,6 +6781,7 @@
    "count": true,
    "entry": "un drob, două droburi",
    "ask": "Unde este drobul?",
+   "askEn": "Where is the lamb loaf?",
    "a": {
     "w": "3fe517e076f2dfa2",
     "e": "7decc5896313cd79",
@@ -6351,6 +6799,7 @@
    "count": true,
    "entry": "o candelă, două candele",
    "ask": "Unde este candela?",
+   "askEn": "Where is the oil lamp?",
    "a": {
     "w": "a9165d396185e786",
     "e": "4fa443a103ce6380",
@@ -6368,6 +6817,7 @@
    "count": true,
    "entry": "un balon, două baloane",
    "ask": "Unde este balonul?",
+   "askEn": "Where is the balloon?",
    "a": {
     "w": "6a1e8fd697608691",
     "e": "1deadd63d5095ab7",
@@ -6385,6 +6835,7 @@
    "count": true,
    "entry": "o petrecere, două petreceri",
    "ask": "Unde este petrecerea?",
+   "askEn": "Where is the party?",
    "a": {
     "w": "598e828ed6742053",
     "e": "9b0c60be447ecb14",
@@ -6402,6 +6853,7 @@
    "count": true,
    "entry": "un prieten, doi prieteni",
    "ask": "Unde este prietenul?",
+   "askEn": "Where is the friend?",
    "a": {
     "w": "518d53b29a79f8c7",
     "e": "47aff9bddf659d43",
@@ -6419,27 +6871,29 @@
    "count": true,
    "entry": "un invitat, doi invitați",
    "ask": "Unde este invitatul?",
+   "askEn": "Where is the guest?",
    "a": {
     "w": "44dcdca45cd9893f",
     "e": "7c5c13a5d2960aa0",
     "q": "ab1bf716625caee8"
    }
   },
-  "coif": {
-   "ro": "coif",
+  "coif de petrecere": {
+   "ro": "coif de petrecere",
    "en": "party hat",
-   "pic": "coif",
+   "pic": "coif-de-petrecere",
    "g": "n",
-   "pl": "coifuri",
-   "def": "coiful",
-   "defPl": "coifurile",
+   "pl": "coifuri de petrecere",
+   "def": "coiful de petrecere",
+   "defPl": "coifurile de petrecere",
    "count": true,
-   "entry": "un coif, două coifuri",
-   "ask": "Unde este coiful?",
+   "entry": "un coif de petrecere, două coifuri de petrecere",
+   "ask": "Unde este coiful de petrecere?",
+   "askEn": "Where is the party hat?",
    "a": {
-    "w": "f6fd84fc6a0574b2",
-    "e": "fb30a8d1f26c6f48",
-    "q": "ff5eb26cc264d7a6"
+    "w": "4874963ac0c5bc08",
+    "e": "6bcae1c5c5c6702c",
+    "q": "e2691163766cd2a9"
    }
   },
   "păpușă": {
@@ -6453,6 +6907,7 @@
    "count": true,
    "entry": "o păpușă, două păpuși",
    "ask": "Unde este păpușa?",
+   "askEn": "Where is the doll?",
    "a": {
     "w": "c7ab74d64552203e",
     "e": "fd89bd1b8f2cd413",
@@ -6470,6 +6925,7 @@
    "count": true,
    "entry": "un ursuleț, doi ursuleți",
    "ask": "Unde este ursulețul?",
+   "askEn": "Where is the teddy bear?",
    "a": {
     "w": "2a07117a22db57b0",
     "e": "835c8e0fdd356e7c",
@@ -6487,6 +6943,7 @@
    "count": true,
    "entry": "un clovn, doi clovni",
    "ask": "Unde este clovnul?",
+   "askEn": "Where is the clown?",
    "a": {
     "w": "0ddf3d33db150279",
     "e": "d966f2120f6b5d50",
@@ -6503,6 +6960,7 @@
    "defPl": "artificiile",
    "count": false,
    "ask": "Unde sunt artificiile?",
+   "askEn": "Where are the fireworks?",
    "a": {
     "w": "8f82ebded8492c29",
     "q": "5c1a4690629dd45d"
@@ -6519,6 +6977,7 @@
    "count": true,
    "entry": "o jucărie, două jucării",
    "ask": "Unde este jucăria?",
+   "askEn": "Where is the toy?",
    "a": {
     "w": "c386b353d866e514",
     "e": "2e3a213d9cd7bd21",
@@ -6536,6 +6995,7 @@
    "count": true,
    "entry": "un fursec, două fursecuri",
    "ask": "Unde este fursecul?",
+   "askEn": "Where is the cookie?",
    "a": {
     "w": "1049f1b4c837d1f2",
     "e": "2dd4fc98fa6c635c",
@@ -6553,6 +7013,7 @@
    "count": true,
    "entry": "un zmeu, două zmeie",
    "ask": "Unde este zmeul?",
+   "askEn": "Where is the kite?",
    "a": {
     "w": "f50c23daa75088c5",
     "e": "155286fd1e45e844",
@@ -6570,6 +7031,7 @@
    "count": true,
    "entry": "un mire, doi miri",
    "ask": "Unde este mirele?",
+   "askEn": "Where is the groom?",
    "a": {
     "w": "838b573b5b2fd06d",
     "e": "74e7ac16d42d6c00",
@@ -6587,6 +7049,7 @@
    "count": true,
    "entry": "o mireasă, două mirese",
    "ask": "Unde este mireasa?",
+   "askEn": "Where is the bride?",
    "a": {
     "w": "5e0fde2c9a12cf0c",
     "e": "fe488dbaea1aa8f2",
@@ -6604,6 +7067,7 @@
    "count": true,
    "entry": "o verighetă, două verighete",
    "ask": "Unde este verigheta?",
+   "askEn": "Where is the wedding ring?",
    "a": {
     "w": "68ad8e9ee5a16fcf",
     "e": "129bc459e4078fe2",
@@ -6621,6 +7085,7 @@
    "count": true,
    "entry": "un voal, două voaluri",
    "ask": "Unde este voalul?",
+   "askEn": "Where is the veil?",
    "a": {
     "w": "28c0901ebd1d14f4",
     "e": "638f77da46a55fec",
@@ -6638,6 +7103,7 @@
    "count": true,
    "entry": "un naș, doi nași",
    "ask": "Unde este nașul?",
+   "askEn": "Where is the godfather?",
    "a": {
     "w": "a91dec60414f22a4",
     "e": "c7292270f3c7dddb",
@@ -6655,6 +7121,7 @@
    "count": true,
    "entry": "o nașă, două nașe",
    "ask": "Unde este nașa?",
+   "askEn": "Where is the godmother?",
    "a": {
     "w": "946b7cf71023530e",
     "e": "6e13194b17c35e7d",
@@ -6672,6 +7139,7 @@
    "count": true,
    "entry": "un lăutar, doi lăutari",
    "ask": "Unde este lăutarul?",
+   "askEn": "Where is the folk musician?",
    "a": {
     "w": "8909791f92ac3903",
     "e": "e040538c29eb36f8",
@@ -6689,6 +7157,7 @@
    "count": true,
    "entry": "o horă, două hore",
    "ask": "Unde este hora?",
+   "askEn": "Where is the ring dance?",
    "a": {
     "w": "03e4986d31df7952",
     "e": "472d837c2b589c18",
@@ -6705,6 +7174,7 @@
    "defPl": "șampaniile",
    "count": false,
    "ask": "Unde este șampania?",
+   "askEn": "Where is the champagne?",
    "a": {
     "w": "74a50ac9dfe091f4",
     "q": "19d154cdcb2ee283"
@@ -6721,6 +7191,7 @@
    "count": true,
    "entry": "o invitație, două invitații",
    "ask": "Unde este invitația?",
+   "askEn": "Where is the invitation?",
    "a": {
     "w": "a135e853e18d0d53",
     "e": "b9d56ebc68b408b5",
@@ -6738,6 +7209,7 @@
    "count": true,
    "entry": "un costum, două costume",
    "ask": "Unde este costumul?",
+   "askEn": "Where is the suit?",
    "a": {
     "w": "54a55728bd96b136",
     "e": "0a0d48fec87840a0",
@@ -6755,6 +7227,7 @@
    "count": true,
    "entry": "un papion, două papioane",
    "ask": "Unde este papionul?",
+   "askEn": "Where is the bow tie?",
    "a": {
     "w": "9d6ca0be3fd5b8e2",
     "e": "021d072eef350713",

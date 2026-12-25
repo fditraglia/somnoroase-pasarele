@@ -7,7 +7,7 @@ import { txt, button, panel, iconButton, withEmoji } from '../ui.js';
 import { queuePictures, loadPictures, pictureKey } from '../world/pictures.js';
 import { sfx, music, applySettings } from '../audio/synth.js';
 import { voice } from '../audio/voice.js';
-import { topicById, wordsOf, TOPICS, PHRASES, POEM } from '../data/content.js';
+import { topicById, wordsOf, nameOf, enOf, TOPICS, PHRASES, POEM } from '../data/content.js';
 import { progress } from '../state/progress.js';
 import { buildSession, roundAudio, TIERS } from '../game/rounds.js';
 import {
@@ -17,6 +17,7 @@ import { Backdrop } from '../world/backdrop.js';
 
 const AIM_STEPS = 44;      // how much of the flight the dotted preview shows
 const SPARE_BIRDS = [10, 9, 8]; // misses allowed per level, by tier
+const SAY_IT = 2600;       // ms left for repeating a sentence aloud
 const MIN_REVEAL = 2400;   // ms an answer stays up, spoken or not, unless tapped away
 const BANNER_TOP = 154;    // where the answer panel goes: high, or low over the grass
 const BANNER_LOW = H - 74;
@@ -47,7 +48,6 @@ export default class GameScene extends Phaser.Scene {
     this.topic = topicById(this.topicId);
     this.session = buildSession(this.topic, this.tierId);
     this.total = this.session.rounds.length;
-    this.registry.set('holidays', !!this.topic.holiday); // the page of topics to go back to
 
     this.backdrop = new Backdrop(this, { tree: true, night: 0 });
     if (this.topicId === 'craciun') this.letItSnow();
@@ -238,7 +238,7 @@ export default class GameScene extends Phaser.Scene {
   setPrompt(main, sub, hasAudio, words = []) {
     const pics = words.map((w) => pictureKey(this, w)).filter(Boolean);
     // if the pictures did not load, a question made only of pictures is put in words
-    this.promptMain.setText(main === '?' && words.length && !pics.length ? words[0].en : main);
+    this.promptMain.setText(main === '?' && words.length && !pics.length ? enOf(words[0]) : main);
     this.promptSub.setText(sub);
     // long prompts shrink to stay clear of the corner readouts
     const step = PROMPT_PIC + 4;
@@ -590,7 +590,7 @@ export default class GameScene extends Phaser.Scene {
     const points = 100 + (firstTry ? 50 : 0) + (firstTry ? Math.min(this.streak - 1, 5) * 10 : 0);
     this.score += points;
     this.results[round.index] = { word: round.word, firstTry };
-    progress.record(round.word.ro, firstTry);
+    if (!round.greeting) progress.record(round.word.ro, firstTry);
 
     const at = targetPos(target);
     sfx.correct();
@@ -606,7 +606,8 @@ export default class GameScene extends Phaser.Scene {
     const [ro, en] = nest ? [PHRASES.goodNight.ro, PHRASES.goodNight.en] : Phaser.Utils.Array.GetRandom(PRAISE);
     // keep the panel off the bird: high if the answer was low in the tree
     const low = target.kind === 'tower' || at.y < 330;
-    this.showBanner(round.reveal.main, round.reveal.sub, `${ro}  ·  ${en}`, 0, low ? BANNER_LOW : BANNER_TOP);
+    const bannerY = low ? BANNER_LOW : BANNER_TOP;
+    this.showBanner(round.reveal.main, round.reveal.sub, `${ro}  ·  ${en}`, 0, bannerY);
     if (nest) this.landInNest(target); // it flies on to its branch when the next round starts
     else this.time.delayedCall(380, () => { if (this.round === round) this.roostBird(); });
 
@@ -620,10 +621,19 @@ export default class GameScene extends Phaser.Scene {
       else this.finish();
     };
     const shownAt = this.time.now;
-    const spoken = voice.play(clips, {
-      onDone: () => this.time.delayedCall(Math.max(650, MIN_REVEAL - (this.time.now - shownAt)), advance),
+    let spoken = 0; // stays 0 when the sound is off
+    spoken = voice.play(clips, {
+      onDone: () => {
+        if (advanced) return;
+        if (round.reveal.sayIt && spoken) { // time to repeat the sentence aloud
+          this.showBanner(round.reveal.main, round.reveal.sub, 'Acum tu!  ·  Now you say it', 0, bannerY);
+          this.bannerTap.setVisible(true);
+          this.time.delayedCall(SAY_IT, advance);
+        } else this.time.delayedCall(Math.max(650, MIN_REVEAL - (this.time.now - shownAt)), advance);
+      },
     });
-    this.time.delayedCall(Math.max(MIN_REVEAL, spoken + 1500), advance); // in case a clip never reports back
+    // in case a clip never reports back
+    this.time.delayedCall(Math.max(MIN_REVEAL, spoken + 1500) + (round.reveal.sayIt ? SAY_IT : 0), advance);
     this.time.delayedCall(400, () => {
       if (advanced) return;
       this.skip = () => { voice.stop(); advance(); };
@@ -647,7 +657,7 @@ export default class GameScene extends Phaser.Scene {
     const o = target.option;
     let spoken = 0;
     if (o.word) {
-      this.showToast(`✗  ${o.kind === 'text' ? o.text : o.word.ro} = ${o.gloss || o.word.en}`);
+      this.showToast(`✗  ${o.kind === 'text' ? o.text : nameOf(o.word)} = ${o.gloss || enOf(o.word)}`);
       spoken = voice.play(o.word.a.w);
     } else {
       this.showToast(`✗  ${o.text}${o.gloss ? ` = ${o.gloss}` : ''}`);
@@ -844,7 +854,7 @@ export default class GameScene extends Phaser.Scene {
       g.lineStyle(2, r.firstTry ? 0xffd166 : 0xff9f80, 1).strokeRoundedRect(cx - 45, cy - 34, 90, 68, 12);
       const key = pictureKey(this, r.word);
       if (key) add(this.add.image(cx, cy - 11, key).setDisplaySize(40, 40).setDepth(42));
-      const label = add(txt(this, cx, cy + 19, r.word.ro, { fontFamily: FONT_DISPLAY, fontSize: '16px', color: '#ffffff', fontStyle: '500' }).setOrigin(0.5).setDepth(42));
+      const label = add(txt(this, cx, cy + 19, nameOf(r.word), { fontFamily: FONT_DISPLAY, fontSize: '16px', color: '#ffffff', fontStyle: '500' }).setOrigin(0.5).setDepth(42));
       label.setScale(Math.min(1, 82 / label.width));
       const zone = add(this.add.zone(cx, cy, 90, 68).setInteractive({ useHandCursor: true }).setDepth(43));
       zone.on('pointerup', () => voice.play(r.word.a.e ?? r.word.a.w));

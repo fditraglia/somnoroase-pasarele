@@ -1,30 +1,30 @@
-id	ro	en	icon	greeting	greeting_en	reply	reply_en
-animale	Animale	Animals	câine				
-salbatice	Animale sălbatice	Wild animals	leu				
-pasari	Păsări	Birds	bufniță				
-gradina	În grădină	In the garden	floare				
-fructe	Fructe	Fruit	măr				
-legume	Legume	Vegetables	morcov				
-mancare	Mâncare	Food	pâine				
-dulciuri	Dulciuri	Sweets	tort				
-masa	Băuturi	Drinks	cafea				
-bucatarie	Bucătăria	The kitchen	oală				
-casa	Casa	The house	casă				
-acasa	Camera	The room	canapea				
-lucruri	Baia	The bathroom	duș				
-cer	Cer și vreme	Sky and weather	soare				
-natura	Natură	Nature	munte				
-haine	Haine	Clothes	tricou				
-corp	Corpul	The body	mână				
-oameni	Familie și oameni	Family and people	familie				
-meserii	Meserii	Jobs	polițist				
-transport	Transport	Getting around	mașină				
-oras	În oraș	In town	biserică				
-calatorie	Călătorie	Travel	valiză				
-scoala	La școală	At school	creion				
-timpliber	Timp liber	Free time	chitară				
-craciun	Crăciun	Christmas	Moș Crăciun	Crăciun fericit!	Merry Christmas!		
-martisor	Mărțișor	The first of March	mărțișor	O primăvară frumoasă!	Have a lovely spring!		
-paste	Paște	Easter	ou roșu	Hristos a înviat!	Christ is risen!	Adevărat a înviat!	Truly He is risen!
-nastere	Zi de naștere	Birthday	balon	La mulți ani!	Happy birthday!		
-nunta	Nuntă	Wedding	mireasă	Casă de piatră!	A house of stone! (a lasting marriage)		
+section	id	ro	en	icon	sentence	situation	greeting	greeting_en	reply	reply_en
+sarbatori	craciun	Crăciun	Christmas	Moș Crăciun	where	It is Christmas Day.	Crăciun fericit!	Merry Christmas!		
+sarbatori	martisor	Mărțișor	The first of March	mărțișor	where	You give a friend a mărțișor.	O primăvară frumoasă!	Have a lovely spring!		
+sarbatori	paste	Paște	Easter	ou roșu	where	You greet someone on Easter Sunday.	Hristos a înviat!	Christ is risen!	Adevărat a înviat!	Truly He is risen!
+sarbatori	nastere	Zi de naștere	Birthday	balon	where	It is your friend's birthday.	La mulți ani!	Happy birthday!		
+sarbatori	nunta	Nuntă	Wedding	mireasă	where	You congratulate the newlyweds.	Casă de piatră!	A house of stone! (a lasting marriage)		
+natura	animale	Animale	Animals	câine	where					
+natura	salbatice	Animale sălbatice	Wild animals	leu	where					
+natura	pasari	Păsări	Birds	bufniță	where					
+natura	gradina	În grădină	In the garden	floare	where					
+natura	natura	Natură	Nature	munte	where					
+natura	cer	Cer și vreme	Sky and weather	soare	where					
+mancare	fructe	Fructe	Fruit	măr	where					
+mancare	legume	Legume	Vegetables	morcov	where					
+mancare	mancare	Mâncare	Food	pâine	want					
+mancare	dulciuri	Dulciuri	Sweets	tort	want					
+mancare	masa	Băuturi	Drinks	cafea	want					
+acasa	casa	Casa	The house	casă	where					
+acasa	acasa	Camera	The room	canapea	where					
+acasa	lucruri	Baia	The bathroom	duș	where					
+acasa	bucatarie	Bucătăria	The kitchen	oală	where					
+oameni	oameni	Familie și oameni	Family and people	familie	where					
+oameni	corp	Corpul	The body	mână	where					
+oameni	haine	Haine	Clothes	tricou	where					
+oameni	meserii	Meserii	Jobs	polițist	where					
+lume	transport	Transport	Getting around	mașină	where					
+lume	oras	În oraș	In town	biserică	where					
+lume	calatorie	Călătorie	Travel	valiză	where					
+lume	scoala	La școală	At school	creion	where					
+lume	timpliber	Timp liber	Free time	chitară	like					
