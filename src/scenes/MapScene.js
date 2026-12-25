@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { W, H, FONT_DISPLAY, COLOR } from '../constants.js';
 import { view, bindView } from '../view.js';
-import { txt, panel, iconButton, withEmoji } from '../ui.js';
+import { txt, button, panel, iconButton, withEmoji } from '../ui.js';
 import { queuePictures, loadPictures, pictureKey } from '../world/pictures.js';
 import { music } from '../audio/synth.js';
 import { voice } from '../audio/voice.js';
@@ -19,31 +19,46 @@ export default class MapScene extends Phaser.Scene {
     super('Map');
   }
 
+  // Everyday topics and holidays have a page each.
+  init() {
+    this.holidays = !!this.registry.get('holidays');
+    this.topics = TOPICS.filter((t) => !!t.holiday === this.holidays);
+  }
+
   preload() {
-    queuePictures(this, TOPICS.map(iconOf));
+    queuePictures(this, this.topics.map(iconOf));
   }
 
   create() {
     this.backdrop = new Backdrop(this, { tree: false, night: 0.9 });
     this.add.rectangle(W / 2, H / 2, 4000, H * 2, 0x0d0830, 0.42);
 
-    txt(this, W / 2, 30, 'Alege o temă', { fontFamily: FONT_DISPLAY, fontSize: '32px', color: COLOR.gold, fontStyle: '600' }).setOrigin(0.5);
-    txt(this, W / 2, 59, 'Choose a topic', { fontSize: '15px', color: COLOR.pale, fontStyle: '700' }).setOrigin(0.5);
+    [[false, 'Teme', 'Topics'], [true, 'Sărbători', 'Holidays']].forEach(([holidays, ro, en], i) => {
+      const here = holidays === this.holidays;
+      button(this, W / 2 - 112 + i * 224, 36, `${ro}  ·  ${en}`, {
+        w: 212, h: 44, fontSize: 19, depth: 20,
+        fill: here ? 0xffd166 : 0x2a1f63, stroke: here ? 0x4a2148 : 0xfff0c8, color: here ? COLOR.ink : '#ffffff',
+        onClick: () => { if (!here && !this.modal) { this.registry.set('holidays', holidays); this.scene.restart(); } },
+      });
+    });
     this.backBtn = iconButton(this, 0, 36, '‹', () => this.scene.start('Title'), { fontSize: 30 });
     this.statText = txt(this, 0, 22, `★ ${progress.totalStars()} / ${TOPICS.length * TIERS.length * 3}`, {
       fontFamily: FONT_DISPLAY, fontSize: '20px', color: COLOR.gold, fontStyle: '500',
     }).setOrigin(1, 0);
 
-    const cols = 5;
+    // The few holidays get larger cards than the many topics.
+    const [cols, zoom] = this.holidays ? [3, 1.6] : [5, 1];
     const cw = 190;
-    const ch = 91; // five rows, so room for 25 topics
+    const ch = 91; // five rows fit, so there is room for 25 topics
     const gx = 10;
-    const gy = 7;
-    const left = (W - (cols * cw + (cols - 1) * gx)) / 2;
-    TOPICS.forEach((topic, i) => {
-      const x = left + (i % cols) * (cw + gx);
-      const y = 80 + Math.floor(i / cols) * (ch + gy);
-      this.topicCard(topic, x, y, cw, ch);
+    const gy = this.holidays ? 14 : 7;
+    const top = this.holidays ? 130 : 80;
+    this.topics.forEach((topic, i) => {
+      const row = Math.floor(i / cols);
+      const inRow = Math.min(cols, this.topics.length - row * cols);
+      const left = (W - (inRow * (cw * zoom + gx) - gx)) / 2;
+      const x = (this.holidays ? left : (W - (cols * (cw + gx) - gx)) / 2) + (i % cols) * (cw * zoom + gx);
+      this.topicCard(topic, x, top + row * (ch * zoom + gy), cw, ch, zoom);
     });
 
     this.modal = null;
@@ -55,8 +70,8 @@ export default class MapScene extends Phaser.Scene {
     this.input.once('pointerdown', () => music.start());
   }
 
-  topicCard(topic, x, y, w, h) {
-    const c = this.add.container(x + w / 2, y + h / 2);
+  topicCard(topic, x, y, w, h, zoom) {
+    const c = this.add.container(x + (w * zoom) / 2, y + (h * zoom) / 2).setScale(zoom);
     const g = this.add.graphics();
     const draw = (hover) => {
       g.clear();
@@ -86,6 +101,7 @@ export default class MapScene extends Phaser.Scene {
     if (m > 0) bar.fillStyle(0xb6f5a8, 1).fillRoundedRect(-w / 2 + 104, h / 2 - 22, Math.max(7, (w - 118) * m), 7, 3.5);
     c.add(bar);
 
+    c.list.forEach((o) => { if (o.setResolution) o.setResolution(Math.max(1, view.zoom * zoom)); }); // stay sharp when enlarged
     c.setSize(w, h);
     c.setInteractive({ useHandCursor: true });
     c.on('pointerover', () => draw(true));
@@ -169,7 +185,19 @@ export default class MapScene extends Phaser.Scene {
       c.on('pointerup', () => { music.start(); this.scene.start('Game', { topicId: topic.id, tier: tier.id }); });
     });
 
+    // on a holiday: what people say to each other
+    const said = topic.greeting ?? [];
+    said.forEach((g, i) => {
+      const h = said.length > 1 ? 40 : 60;
+      const y = said.length > 1 ? 488 + i * 45 : 505;
+      add(button(this, 848, y, `🔊 ${g.ro}`, {
+        w: 232, h, fontSize: 18, fill: 0xffd166, onClick: () => { music.start(); voice.load(this, [g.a]).then(() => voice.play(g.a)); },
+      })).label.setY(said.length > 1 ? -9 : -12);
+      const en = add(txt(this, 848, y + (said.length > 1 ? 11 : 14), g.en, { fontSize: '13px', color: '#5a3a2a', fontStyle: '700' }).setOrigin(0.5).setDepth(51));
+      en.setScale(Math.min(1, 212 / en.width));
+    });
+
     // fetch this topic's spoken words in the background
-    voice.load(this, words.flatMap((w) => [w.a.e ?? w.a.w]));
+    voice.load(this, [...words.map((w) => w.a.e ?? w.a.w), ...said.map((g) => g.a)]);
   }
 }

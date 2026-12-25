@@ -24,7 +24,7 @@ salbatice	girafă	giraffe	1
 salbatice	maimuță	monkey	1	f|maimuțe|maimuța|maimuțele
 salbatice	șarpe	snake	1	
 pasari	vrabie	sparrow	1	f|vrăbii|vrabia|vrăbiile
-pasari	rândunică	swallow	1	f|rândunici|rândunica|rândunicile
+pasari,martisor	rândunică	swallow	1	f|rândunici|rândunica|rândunicile
 pasari	barză	stork	1	f|berze|barza|berzele
 pasari	bufniță	owl	1	f|bufnițe|bufnița|bufnițele
 pasari	porumbel	pigeon	1	m|porumbei|porumbelul|porumbeii
@@ -37,12 +37,12 @@ pasari	gâscă	goose	1
 pasari	lebădă	swan	1	
 gradina	floare	flower	1	
 gradina	trandafir	rose	1	
-gradina	lalea	tulip	1	f|lalele|laleaua|lalelele
+gradina,martisor	lalea	tulip	1	f|lalele|laleaua|lalelele
 gradina	iarbă	grass	0	
 gradina	copac	tree	1	
 gradina	fluture	butterfly	1	
 gradina	albină	bee	1	
-gradina	buburuză	ladybug	1	f|buburuze|buburuza|buburuzele
+gradina,martisor	buburuză	ladybug	1	f|buburuze|buburuza|buburuzele
 gradina	furnică	ant	1	f|furnici|furnica|furnicile
 gradina	melc	snail	1	
 gradina	broască	frog	1	f|broaște|broasca|broaștele
@@ -82,10 +82,10 @@ mancare	iaurt	yogurt	1
 mancare	supă	soup	1	
 mancare	ciorbă	sour soup	1	
 mancare	mămăligă	polenta	1	
-mancare	sarma	cabbage roll	1	f|sarmale|sarmaua|sarmalele
+mancare,craciun	sarma	cabbage roll	1	f|sarmale|sarmaua|sarmalele
 mancare	cârnat	sausage	1	
 mancare	mic	skinless sausage	1	m|mici|micul|micii
-dulciuri	tort	cake	1	
+dulciuri,nastere,nunta	tort	cake	1	
 dulciuri	prăjitură	pastry	1	
 dulciuri	înghețată	ice cream	1	
 dulciuri	ciocolată	chocolate	1	
@@ -95,7 +95,7 @@ dulciuri	plăcintă	pie	1
 dulciuri	bomboană	candy	1	
 dulciuri	covrig	pretzel	1	
 dulciuri	miere	honey	0	f|mieri|mierea|mierile
-dulciuri	cozonac	sweet bread	1	
+dulciuri,craciun,paste	cozonac	sweet bread	1	
 dulciuri	papanaș	cheese doughnut	1	m|papanași|papanașul|papanașii
 dulciuri	savarină	cream cake	1	f|savarine|savarina|savarinele
 masa	apă	water	0	
@@ -160,7 +160,7 @@ lucruri	periuță de dinți	toothbrush	1	f|periuțe de dinți|periuța de dinți
 lucruri	pastă de dinți	toothpaste	0	f|paste de dinți|pasta de dinți|pastele de dinți
 cer	soare	sun	0	
 cer	lună	moon	1	
-cer	stea	star	1	
+cer,craciun	stea	star	1	
 cer	nor	cloud	1	
 cer	ploaie	rain	1	
 cer	zăpadă	snow	0	
@@ -180,7 +180,7 @@ natura	mare	sea	1
 natura	insulă	island	1	
 natura	plajă	beach	1	
 natura	piatră	stone	1	
-natura	brad	fir tree	1	
+natura,craciun	brad	fir tree	1	
 natura	frunză	leaf	1	
 haine	cămașă	shirt	1	
 haine	tricou	T-shirt	1	
@@ -210,7 +210,7 @@ corp	braț	arm	1
 corp	mână	hand	1	
 corp	deget	finger	1	
 corp	picior	leg	1	
-corp	inimă	heart	1	
+corp,martisor	inimă	heart	1	
 oameni	mamă	mother	1	
 oameni	tată	father	1	
 oameni	frate	brother	1	
@@ -259,7 +259,7 @@ oras	farmacie	pharmacy	1
 oras	restaurant	restaurant	1	n|restaurante|restaurantul|restaurantele
 oras	școală	school	1	
 oras	spital	hospital	1	
-oras	biserică	church	1	
+oras,paste,nunta	biserică	church	1	
 oras	muzeu	museum	1	
 oras	bancă	bank	1	
 oras	poștă	post office	1	
@@ -301,3 +301,63 @@ timpliber	piscină	swimming pool	1
 timpliber	plimbare	walk	1	
 timpliber	excursie	trip	1	
 timpliber	fotografie	photo	1	
+craciun	Moș Crăciun	Santa Claus	0	m|Moși Crăciun|Moș Crăciun|Moșii Crăciun
+craciun	sanie	sleigh	1	f|sănii|sania|săniile
+craciun	ren	reindeer	1	m|reni|renul|renii
+craciun,nastere	cadou	gift	1	n|cadouri|cadoul|cadourile
+craciun	glob	ornament	1	n|globuri|globul|globurile
+craciun	clopoțel	little bell	1	m|clopoței|clopoțelul|clopoțeii
+craciun	înger	angel	1	m|îngeri|îngerul|îngerii
+craciun	colindător	caroler	1	m|colindători|colindătorul|colindătorii
+craciun	om de zăpadă	snowman	1	m|oameni de zăpadă|omul de zăpadă|oamenii de zăpadă
+craciun	turtă dulce	gingerbread	1	f|turte dulci|turta dulce|turtele dulci
+craciun	coroniță	wreath	1	f|coronițe|coronița|coronițele
+craciun	iesle	manger	1	f|iesle|ieslea|ieslele
+martisor	mărțișor	March charm	1	n|mărțișoare|mărțișorul|mărțișoarele
+martisor	șnur	cord	1	n|șnururi|șnurul|șnururile
+martisor	fundă	bow	1	f|funde|funda|fundele
+martisor	ghiocel	snowdrop	1	m|ghiocei|ghiocelul|ghioceii
+martisor	narcisă	daffodil	1	f|narcise|narcisa|narcisele
+martisor	zambilă	hyacinth	1	f|zambile|zambila|zambilele
+martisor,nunta	buchet	bouquet	1	n|buchete|buchetul|buchetele
+martisor,nastere	felicitare	greeting card	1	f|felicitări|felicitarea|felicitările
+martisor	potcoavă	horseshoe	1	f|potcoave|potcoava|potcoavele
+martisor	trifoi	clover	0	n|trifoiuri|trifoiul|trifoiurile
+martisor	hornar	chimney sweep	1	m|hornari|hornarul|hornarii
+martisor	brățară	bracelet	1	f|brățări|brățara|brățările
+paste	ou roșu	red egg	1	n|ouă roșii|oul roșu|ouăle roșii
+paste,nastere	lumânare	candle	1	f|lumânări|lumânarea|lumânările
+paste	miel	lamb	1	m|miei|mielul|mieii
+paste	iepuraș	bunny	1	m|iepurași|iepurașul|iepurașii
+paste	pască	Easter bread	1	f|păști|pasca|păștile
+paste	clopot	bell	1	n|clopote|clopotul|clopotele
+paste	coș	basket	1	n|coșuri|coșul|coșurile
+paste,nunta	preot	priest	1	m|preoți|preotul|preoții
+paste	icoană	icon	1	f|icoane|icoana|icoanele
+paste	cruce	cross	1	f|cruci|crucea|crucile
+paste	drob	lamb loaf	1	n|droburi|drobul|droburile
+paste	candelă	oil lamp	1	f|candele|candela|candelele
+nastere	balon	balloon	1	n|baloane|balonul|baloanele
+nastere	petrecere	party	1	f|petreceri|petrecerea|petrecerile
+nastere	prieten	friend	1	m|prieteni|prietenul|prietenii
+nastere	invitat	guest	1	m|invitați|invitatul|invitații
+nastere	coif	party hat	1	n|coifuri|coiful|coifurile
+nastere	păpușă	doll	1	f|păpuși|păpușa|păpușile
+nastere	ursuleț	teddy bear	1	m|ursuleți|ursulețul|ursuleții
+nastere	clovn	clown	1	m|clovni|clovnul|clovnii
+nastere	artificii	fireworks	p	n|artificii|artificiile|artificiile
+nastere	jucărie	toy	1	f|jucării|jucăria|jucăriile
+nastere	fursec	cookie	1	n|fursecuri|fursecul|fursecurile
+nastere	zmeu	kite	1	n|zmeie|zmeul|zmeiele
+nunta	mire	groom	1	m|miri|mirele|mirii
+nunta	mireasă	bride	1	f|mirese|mireasa|miresele
+nunta	verighetă	wedding ring	1	f|verighete|verigheta|verighetele
+nunta	voal	veil	1	n|voaluri|voalul|voalurile
+nunta	naș	godfather	1	m|nași|nașul|nașii
+nunta	nașă	godmother	1	f|nașe|nașa|nașele
+nunta	lăutar	folk musician	1	m|lăutari|lăutarul|lăutarii
+nunta	horă	ring dance	1	f|hore|hora|horele
+nunta	șampanie	champagne	0	f|șampanii|șampania|șampaniile
+nunta	invitație	invitation	1	f|invitații|invitația|invitațiile
+nunta	costum	suit	1	n|costume|costumul|costumele
+nunta	papion	bow tie	1	n|papioane|papionul|papioanele

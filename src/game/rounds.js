@@ -46,10 +46,12 @@ const EN_PLURAL = {
   'police officer': 'police officers', 'post office': 'post offices',
   'fir tree': 'fir trees', 'train station': 'train stations', mouse: 'mice', goose: 'geese',
   deer: 'deer', scarf: 'scarves', salesman: 'salesmen', saleswoman: 'saleswomen',
-  'teacher (woman)': 'teachers (women)',
+  'teacher (woman)': 'teachers (women)', snowman: 'snowmen', reindeer: 'reindeer',
+  'lamb loaf': 'lamb loaves',
 };
 const NO_EN_PLURAL = new Set(['pants', 'luggage', 'bunch of grapes', 'scissors', 'money', 'paper', 'corn', 'polenta',
-  'lightning', 'bread', 'sweet bread', 'rain', 'wind', 'soap', 'shampoo']);
+  'lightning', 'bread', 'sweet bread', 'rain', 'wind', 'soap', 'shampoo',
+  'gingerbread', 'Easter bread']);
 function enPlural(en) {
   if (NO_EN_PLURAL.has(en)) return null;
   if (EN_PLURAL[en]) return EN_PLURAL[en];
@@ -62,14 +64,20 @@ function enPlural(en) {
 // Pairs that must not be offered in the same round: the pictures are too alike,
 // or one picture would also be a fair answer for the other word.
 const LOOKALIKES = `
-  tort prăjitură, supă ciorbă, cârnat mic, săpun șampon, apă pahar, pahar vin, cană cafea, cană ceai,
-  cană bere, sticlă lapte, limonadă suc, floare trandafir, floare lalea, gâscă lebădă, găină cocoș,
-  mașină taxi, tren metrou, tren tramvai, nor ploaie, nor furtună, nor ceață, ploaie furtună,
-  furtună fulger, insulă plajă, mare plajă, pădure brad, oraș bloc, piață magazin, muzeu bancă,
-  cămașă ie, cap păr, cap gură, gură limbă, braț mână, mână deget, mamă femeie, tată bărbat,
-  frate băiat, frate soră, soră fată, copil băiat, copil fată, familie mamă, familie tată,
-  muzică concert, fotbal minge, plimbare excursie, drum hartă, șofer polițist, brutar bucătar
-`.split(',').map((pair) => pair.trim().split(' '));
+  tort/prăjitură, supă/ciorbă, cârnat/mic, săpun/șampon, apă/pahar, pahar/vin, cană/cafea,
+  cană/ceai, cană/bere, sticlă/lapte, limonadă/suc, floare/trandafir, floare/lalea, gâscă/lebădă,
+  găină/cocoș, mașină/taxi, tren/metrou, tren/tramvai, nor/ploaie, nor/furtună, nor/ceață,
+  ploaie/furtună, furtună/fulger, insulă/plajă, mare/plajă, pădure/brad, oraș/bloc, piață/magazin,
+  muzeu/bancă, cămașă/ie, cap/păr, cap/gură, gură/limbă, braț/mână, mână/deget, mamă/femeie,
+  tată/bărbat, frate/băiat, frate/soră, soră/fată, copil/băiat, copil/fată, familie/mamă,
+  familie/tată, muzică/concert, fotbal/minge, plimbare/excursie, drum/hartă, șofer/polițist,
+  brutar/bucătar, colindător/stea, iesle/stea, Moș Crăciun/cadou, coroniță/brad, mărțișor/șnur,
+  mărțișor/fundă, mărțișor/brățară, mărțișor/potcoavă, șnur/brățară, fundă/șnur, felicitare/inimă,
+  buchet/lalea, ou roșu/coș, ou roșu/iepuraș, coș/iepuraș, preot/cruce, pască/cozonac, drob/cozonac,
+  candelă/lumânare, petrecere/coif, petrecere/prieten, invitat/cadou, invitat/prieten,
+  jucărie/păpușă, jucărie/ursuleț, jucărie/zmeu, mire/costum, mire/papion, costum/papion,
+  mireasă/voal, mireasă/buchet, mire/naș, mireasă/nașă
+`.split(',').map((pair) => pair.trim().split('/'));
 const alike = (a, b) => LOOKALIKES.some((p) => p.includes(a) && p.includes(b));
 
 // Drop any word that could be mistaken for the answer or for a word already kept.
@@ -83,6 +91,9 @@ function distinct(w, candidates) {
 
 const picOption = (w, caption) => ({ key: w.ro, kind: 'pic', sub: caption ? w.en : null, word: w });
 const pictured = (w, text) => ({ main: text, pics: [w] });
+// A name such as Moș Crăciun has no separate form for "the", in either language.
+const isName = (w) => w.def === w.ro;
+const theEn = (w) => (isName(w) ? w.en : `the ${w.en}`);
 const textOption = (text, extra = {}) => ({ key: text, kind: 'text', text, ...extra });
 const entryText = (w) => (w.entry ? w.entry.replace(', ', '  ·  ') : w.ro);
 
@@ -104,7 +115,7 @@ const BUILD = {
       prompt: { main: '🔊  ?', sub: 'Listen, then find the picture', audio: w.a.q, afterMain: w.ask },
       options: [w, ...others].map((x) => picOption(x, false)),
       answer: w.ro,
-      reveal: { main: w.ask, sub: `Where ${w.ask.startsWith('Unde sunt') ? 'are' : 'is'} the ${w.en}?`, audio: [w.a.w] },
+      reveal: { main: w.ask, sub: `Where ${w.ask.startsWith('Unde sunt') ? 'are' : 'is'} ${theEn(w)}?`, audio: [w.a.w] },
     };
   },
   // Tier 2: a picture; find the Romanian word.
@@ -191,10 +202,13 @@ function fitType(type, w) {
   return type;
 }
 
+// The grammar level leaves out names, which have no forms to ask about.
+const poolOf = (topic, tier) => wordsOf(topic).filter((w) => tier.id !== 3 || !isName(w));
+
 // Choose the level's words: the least familiar first, so replaying a topic
 // drills what was missed. Ties are broken at random.
 function chooseWords(topic, tier, count) {
-  const all = shuffle(wordsOf(topic));
+  const all = shuffle(poolOf(topic, tier));
   const score = (w) => progress.strength(w.ro) + (progress.seen(w.ro) ? 0.5 : 0)
     + (tier.id === 3 && !w.count ? 2 : 0);
   return all.sort((a, b) => score(a) - score(b)).slice(0, count);
@@ -204,7 +218,7 @@ export function buildSession(topic, tierId) {
   const tier = TIERS[tierId - 1];
   const total = tier.types.length;
   const words = shuffle(chooseWords(topic, tier, total));
-  const pool = wordsOf(topic);
+  const pool = poolOf(topic, tier);
   const rounds = words.map((w, i) => {
     const type = fitType(tier.types[i], w);
     const mechanic = tier.mechanics[i];

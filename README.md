@@ -8,7 +8,7 @@ The name comes from Mihai Eminescu's lullaby **"Somnoroase păsărele"** ("Sleep
 
 ## How it plays
 
-Pick one of 24 topics (animals, fruit, the house, getting around, and so on; 302 words in all). A topic opens into its word list, where tapping a word plays it, and into three levels of increasing language depth. Every topic and level is open from the start.
+Pick one of 24 everyday topics (animals, fruit, the house, getting around, and so on) or one of 5 holidays and celebrations (Crăciun, Mărțișor, Paște, Zi de naștere, Nuntă); there are 362 words in all. A topic opens into its word list, where tapping a word plays it, and into three levels of increasing language depth. Every topic and level is open from the start.
 
 A level is eight rounds. In each round a prompt appears at the top, the targets show the possible answers, and you sling a sleepy bird at the right one. Drag anywhere to draw the bird back, release to launch, and use the dotted arc to aim. The sky darkens from dusk to night as the level goes on, and each bird that finds its answer flies to a free branch and sleeps there until the end of the level.
 
@@ -64,8 +64,8 @@ The following development shortcuts work on the dev server only:
 
 The vocabulary is built from two small tables joined onto the A1–A2 word list in the companion repository `~/limba-românǎ` (`deck-data/limba-romana-a1a2.jsonl`), which supplies gender, plural, and definite forms from dexonline.
 
-- `content/topics.tsv` — the topics; `icon` is the word whose picture stands for the topic. Saved stars are stored under the topic id, so an id stays the same when a topic is renamed (`acasa` is now Camera, `masa` is Băuturi, `lucruri` is Baia).
-- `content/words.tsv` — one row per word: topic, Romanian, English, and whether it is countable (`1` yes, `0` no, `p` plural only). A word missing from the companion list has its forms in the last column as `gender|plural|definite sg|definite pl`.
+- `content/topics.tsv` — the topics; `icon` is the word whose picture stands for the topic. Saved stars are stored under the topic id, so an id stays the same when a topic is renamed (`acasa` is now Camera, `masa` is Băuturi, `lucruri` is Baia). A topic with a `greeting` is a holiday: it goes on the Sărbători page, and its levels end with that greeting instead of "Somn ușor!"; `reply` is the usual answer, if there is one.
+- `content/words.tsv` — one row per word: topic, Romanian, English, and whether it is countable (`1` yes, `0` no, `p` plural only). A word can be in several topics, separated by commas with its own topic first. A word missing from the companion list has its forms in the last column as `gender|plural|definite sg|definite pl`.
 - `content/extras.json` — the bird's phrases and the poem with its translation
 
 ```bash

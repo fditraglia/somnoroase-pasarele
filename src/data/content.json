@@ -493,6 +493,169 @@
     "excursie",
     "fotografie"
    ]
+  },
+  {
+   "id": "craciun",
+   "ro": "Crăciun",
+   "en": "Christmas",
+   "icon": "Moș Crăciun",
+   "words": [
+    "Moș Crăciun",
+    "sanie",
+    "ren",
+    "cadou",
+    "glob",
+    "clopoțel",
+    "înger",
+    "colindător",
+    "om de zăpadă",
+    "turtă dulce",
+    "coroniță",
+    "iesle",
+    "sarma",
+    "cozonac",
+    "stea",
+    "brad"
+   ],
+   "holiday": true,
+   "greeting": [
+    {
+     "ro": "Crăciun fericit!",
+     "en": "Merry Christmas!",
+     "a": "96be68f64fc23718"
+    }
+   ]
+  },
+  {
+   "id": "martisor",
+   "ro": "Mărțișor",
+   "en": "The first of March",
+   "icon": "mărțișor",
+   "words": [
+    "mărțișor",
+    "șnur",
+    "fundă",
+    "ghiocel",
+    "narcisă",
+    "zambilă",
+    "buchet",
+    "felicitare",
+    "potcoavă",
+    "trifoi",
+    "hornar",
+    "brățară",
+    "rândunică",
+    "lalea",
+    "buburuză",
+    "inimă"
+   ],
+   "holiday": true,
+   "greeting": [
+    {
+     "ro": "O primăvară frumoasă!",
+     "en": "Have a lovely spring!",
+     "a": "b6d4425b3997ae96"
+    }
+   ]
+  },
+  {
+   "id": "paste",
+   "ro": "Paște",
+   "en": "Easter",
+   "icon": "ou roșu",
+   "words": [
+    "ou roșu",
+    "lumânare",
+    "miel",
+    "iepuraș",
+    "pască",
+    "clopot",
+    "coș",
+    "preot",
+    "icoană",
+    "cruce",
+    "drob",
+    "candelă",
+    "cozonac",
+    "biserică"
+   ],
+   "holiday": true,
+   "greeting": [
+    {
+     "ro": "Hristos a înviat!",
+     "en": "Christ is risen!",
+     "a": "e1d49f4b0fab61dc"
+    },
+    {
+     "ro": "Adevărat a înviat!",
+     "en": "Truly He is risen!",
+     "a": "21498396d08ea998"
+    }
+   ]
+  },
+  {
+   "id": "nastere",
+   "ro": "Zi de naștere",
+   "en": "Birthday",
+   "icon": "balon",
+   "words": [
+    "balon",
+    "petrecere",
+    "prieten",
+    "invitat",
+    "coif",
+    "păpușă",
+    "ursuleț",
+    "clovn",
+    "artificii",
+    "jucărie",
+    "fursec",
+    "zmeu",
+    "tort",
+    "cadou",
+    "felicitare",
+    "lumânare"
+   ],
+   "holiday": true,
+   "greeting": [
+    {
+     "ro": "La mulți ani!",
+     "en": "Happy birthday!",
+     "a": "86cc6a699b51db7c"
+    }
+   ]
+  },
+  {
+   "id": "nunta",
+   "ro": "Nuntă",
+   "en": "Wedding",
+   "icon": "mireasă",
+   "words": [
+    "mire",
+    "mireasă",
+    "verighetă",
+    "voal",
+    "naș",
+    "nașă",
+    "lăutar",
+    "horă",
+    "șampanie",
+    "invitație",
+    "costum",
+    "papion",
+    "tort",
+    "biserică",
+    "buchet",
+    "preot"
+   ],
+   "holiday": true,
+   "greeting": [
+    {
+     "ro": "Casă de piatră!",
+     "en": "A house of stone! (a lasting marriage)",
+     "a": "af668a212bbfa34b"
+    }
+   ]
   }
  ],
  "words": {
@@ -5584,6 +5747,1018 @@
     "w": "66c4ddda540cd22a",
     "e": "0a9cfaa079b77731",
     "q": "6435e4e24a28e311"
+   }
+  },
+  "Moș Crăciun": {
+   "ro": "Moș Crăciun",
+   "en": "Santa Claus",
+   "pic": "mos-craciun",
+   "g": "m",
+   "pl": "Moși Crăciun",
+   "def": "Moș Crăciun",
+   "defPl": "Moșii Crăciun",
+   "count": false,
+   "ask": "Unde este Moș Crăciun?",
+   "a": {
+    "w": "6aa3d4a40c36b242",
+    "q": "2a868f338a3597ba"
+   }
+  },
+  "sanie": {
+   "ro": "sanie",
+   "en": "sleigh",
+   "pic": "sanie",
+   "g": "f",
+   "pl": "sănii",
+   "def": "sania",
+   "defPl": "săniile",
+   "count": true,
+   "entry": "o sanie, două sănii",
+   "ask": "Unde este sania?",
+   "a": {
+    "w": "442e9e41b1b52534",
+    "e": "9a29b688aae93762",
+    "q": "40ee73f38adfff57"
+   }
+  },
+  "ren": {
+   "ro": "ren",
+   "en": "reindeer",
+   "pic": "ren",
+   "g": "m",
+   "pl": "reni",
+   "def": "renul",
+   "defPl": "renii",
+   "count": true,
+   "entry": "un ren, doi reni",
+   "ask": "Unde este renul?",
+   "a": {
+    "w": "8d0c71bfd340739f",
+    "e": "419e17d32acbfaa2",
+    "q": "87398d424bf1dd44"
+   }
+  },
+  "cadou": {
+   "ro": "cadou",
+   "en": "gift",
+   "pic": "cadou",
+   "g": "n",
+   "pl": "cadouri",
+   "def": "cadoul",
+   "defPl": "cadourile",
+   "count": true,
+   "entry": "un cadou, două cadouri",
+   "ask": "Unde este cadoul?",
+   "a": {
+    "w": "1c2c834be207131f",
+    "e": "4f583e708832b31b",
+    "q": "c01425b397dfc416"
+   }
+  },
+  "glob": {
+   "ro": "glob",
+   "en": "ornament",
+   "pic": "glob",
+   "g": "n",
+   "pl": "globuri",
+   "def": "globul",
+   "defPl": "globurile",
+   "count": true,
+   "entry": "un glob, două globuri",
+   "ask": "Unde este globul?",
+   "a": {
+    "w": "9b3fbd4384355a90",
+    "e": "113fba8b6c05efe5",
+    "q": "8f7373823bdf9f6e"
+   }
+  },
+  "clopoțel": {
+   "ro": "clopoțel",
+   "en": "little bell",
+   "pic": "clopotel",
+   "g": "m",
+   "pl": "clopoței",
+   "def": "clopoțelul",
+   "defPl": "clopoțeii",
+   "count": true,
+   "entry": "un clopoțel, doi clopoței",
+   "ask": "Unde este clopoțelul?",
+   "a": {
+    "w": "8dc77247c4083dd1",
+    "e": "22d92509bb53aa18",
+    "q": "17eef46ed01a55cb"
+   }
+  },
+  "înger": {
+   "ro": "înger",
+   "en": "angel",
+   "pic": "inger",
+   "g": "m",
+   "pl": "îngeri",
+   "def": "îngerul",
+   "defPl": "îngerii",
+   "count": true,
+   "entry": "un înger, doi îngeri",
+   "ask": "Unde este îngerul?",
+   "a": {
+    "w": "66289b432e4962e5",
+    "e": "c06f57e02ce5693e",
+    "q": "f368957b13d1d62d"
+   }
+  },
+  "colindător": {
+   "ro": "colindător",
+   "en": "caroler",
+   "pic": "colindator",
+   "g": "m",
+   "pl": "colindători",
+   "def": "colindătorul",
+   "defPl": "colindătorii",
+   "count": true,
+   "entry": "un colindător, doi colindători",
+   "ask": "Unde este colindătorul?",
+   "a": {
+    "w": "bb54d79516f44d6f",
+    "e": "0687abe832508700",
+    "q": "4485198a4e821529"
+   }
+  },
+  "om de zăpadă": {
+   "ro": "om de zăpadă",
+   "en": "snowman",
+   "pic": "om-de-zapada",
+   "g": "m",
+   "pl": "oameni de zăpadă",
+   "def": "omul de zăpadă",
+   "defPl": "oamenii de zăpadă",
+   "count": true,
+   "entry": "un om de zăpadă, doi oameni de zăpadă",
+   "ask": "Unde este omul de zăpadă?",
+   "a": {
+    "w": "16a2ec797c0e9d78",
+    "e": "3c12f782ac7171fe",
+    "q": "9e83325ef87ad594"
+   }
+  },
+  "turtă dulce": {
+   "ro": "turtă dulce",
+   "en": "gingerbread",
+   "pic": "turta-dulce",
+   "g": "f",
+   "pl": "turte dulci",
+   "def": "turta dulce",
+   "defPl": "turtele dulci",
+   "count": true,
+   "entry": "o turtă dulce, două turte dulci",
+   "ask": "Unde este turta dulce?",
+   "a": {
+    "w": "6abe75a36b2bf4dc",
+    "e": "9e4324c06c56c2f3",
+    "q": "d4cadfb62b0cc0c0"
+   }
+  },
+  "coroniță": {
+   "ro": "coroniță",
+   "en": "wreath",
+   "pic": "coronita",
+   "g": "f",
+   "pl": "coronițe",
+   "def": "coronița",
+   "defPl": "coronițele",
+   "count": true,
+   "entry": "o coroniță, două coronițe",
+   "ask": "Unde este coronița?",
+   "a": {
+    "w": "0b0aa9cd7d910c50",
+    "e": "87d32fd0a682fb48",
+    "q": "9efabcf845b43e0b"
+   }
+  },
+  "iesle": {
+   "ro": "iesle",
+   "en": "manger",
+   "pic": "iesle",
+   "g": "f",
+   "pl": "iesle",
+   "def": "ieslea",
+   "defPl": "ieslele",
+   "count": true,
+   "entry": "o iesle, două iesle",
+   "ask": "Unde este ieslea?",
+   "a": {
+    "w": "f73df80ca331fa3b",
+    "e": "d20a52c49b682950",
+    "q": "62e7eb18695479a7"
+   }
+  },
+  "mărțișor": {
+   "ro": "mărțișor",
+   "en": "March charm",
+   "pic": "martisor",
+   "g": "n",
+   "pl": "mărțișoare",
+   "def": "mărțișorul",
+   "defPl": "mărțișoarele",
+   "count": true,
+   "entry": "un mărțișor, două mărțișoare",
+   "ask": "Unde este mărțișorul?",
+   "a": {
+    "w": "9e92493be6a11bf6",
+    "e": "b2255afc81db9294",
+    "q": "a436dea0f2a0da80"
+   }
+  },
+  "șnur": {
+   "ro": "șnur",
+   "en": "cord",
+   "pic": "snur",
+   "g": "n",
+   "pl": "șnururi",
+   "def": "șnurul",
+   "defPl": "șnururile",
+   "count": true,
+   "entry": "un șnur, două șnururi",
+   "ask": "Unde este șnurul?",
+   "a": {
+    "w": "ed93eabae4bb54d4",
+    "e": "d90e5de80dace5c6",
+    "q": "418556d3733754dc"
+   }
+  },
+  "fundă": {
+   "ro": "fundă",
+   "en": "bow",
+   "pic": "funda",
+   "g": "f",
+   "pl": "funde",
+   "def": "funda",
+   "defPl": "fundele",
+   "count": true,
+   "entry": "o fundă, două funde",
+   "ask": "Unde este funda?",
+   "a": {
+    "w": "b7fa58700038da80",
+    "e": "c46110f3ce0b0134",
+    "q": "b9708213cc2c10b4"
+   }
+  },
+  "ghiocel": {
+   "ro": "ghiocel",
+   "en": "snowdrop",
+   "pic": "ghiocel",
+   "g": "m",
+   "pl": "ghiocei",
+   "def": "ghiocelul",
+   "defPl": "ghioceii",
+   "count": true,
+   "entry": "un ghiocel, doi ghiocei",
+   "ask": "Unde este ghiocelul?",
+   "a": {
+    "w": "affa4cbbdc961e4b",
+    "e": "43efb3e7c78f4b1a",
+    "q": "6103626314c1c4b1"
+   }
+  },
+  "narcisă": {
+   "ro": "narcisă",
+   "en": "daffodil",
+   "pic": "narcisa",
+   "g": "f",
+   "pl": "narcise",
+   "def": "narcisa",
+   "defPl": "narcisele",
+   "count": true,
+   "entry": "o narcisă, două narcise",
+   "ask": "Unde este narcisa?",
+   "a": {
+    "w": "a5c8267317cf84c9",
+    "e": "477db1f4e6c3ec84",
+    "q": "b341fda0ca3da02d"
+   }
+  },
+  "zambilă": {
+   "ro": "zambilă",
+   "en": "hyacinth",
+   "pic": "zambila",
+   "g": "f",
+   "pl": "zambile",
+   "def": "zambila",
+   "defPl": "zambilele",
+   "count": true,
+   "entry": "o zambilă, două zambile",
+   "ask": "Unde este zambila?",
+   "a": {
+    "w": "3350fd49e1e8662e",
+    "e": "77147aaf0195a3cf",
+    "q": "66220448de786bad"
+   }
+  },
+  "buchet": {
+   "ro": "buchet",
+   "en": "bouquet",
+   "pic": "buchet",
+   "g": "n",
+   "pl": "buchete",
+   "def": "buchetul",
+   "defPl": "buchetele",
+   "count": true,
+   "entry": "un buchet, două buchete",
+   "ask": "Unde este buchetul?",
+   "a": {
+    "w": "d6b40129dcb97151",
+    "e": "0ffcdb45726d9ef2",
+    "q": "3431b4813878ea5a"
+   }
+  },
+  "felicitare": {
+   "ro": "felicitare",
+   "en": "greeting card",
+   "pic": "felicitare",
+   "g": "f",
+   "pl": "felicitări",
+   "def": "felicitarea",
+   "defPl": "felicitările",
+   "count": true,
+   "entry": "o felicitare, două felicitări",
+   "ask": "Unde este felicitarea?",
+   "a": {
+    "w": "99ed974e7a128bf0",
+    "e": "b0e5ac8bad8c37fb",
+    "q": "7f477fa095f1def2"
+   }
+  },
+  "potcoavă": {
+   "ro": "potcoavă",
+   "en": "horseshoe",
+   "pic": "potcoava",
+   "g": "f",
+   "pl": "potcoave",
+   "def": "potcoava",
+   "defPl": "potcoavele",
+   "count": true,
+   "entry": "o potcoavă, două potcoave",
+   "ask": "Unde este potcoava?",
+   "a": {
+    "w": "94fc97c6805ad47b",
+    "e": "14e57fb1da703fd6",
+    "q": "34940d9837c5d456"
+   }
+  },
+  "trifoi": {
+   "ro": "trifoi",
+   "en": "clover",
+   "pic": "trifoi",
+   "g": "n",
+   "pl": "trifoiuri",
+   "def": "trifoiul",
+   "defPl": "trifoiurile",
+   "count": false,
+   "ask": "Unde este trifoiul?",
+   "a": {
+    "w": "4a5b25491f6c0d85",
+    "q": "9d0df2b773cbbd3a"
+   }
+  },
+  "hornar": {
+   "ro": "hornar",
+   "en": "chimney sweep",
+   "pic": "hornar",
+   "g": "m",
+   "pl": "hornari",
+   "def": "hornarul",
+   "defPl": "hornarii",
+   "count": true,
+   "entry": "un hornar, doi hornari",
+   "ask": "Unde este hornarul?",
+   "a": {
+    "w": "50a95ae33abb77f6",
+    "e": "5c521389f2bc5ce0",
+    "q": "ef8d6b28e12820a0"
+   }
+  },
+  "brățară": {
+   "ro": "brățară",
+   "en": "bracelet",
+   "pic": "bratara",
+   "g": "f",
+   "pl": "brățări",
+   "def": "brățara",
+   "defPl": "brățările",
+   "count": true,
+   "entry": "o brățară, două brățări",
+   "ask": "Unde este brățara?",
+   "a": {
+    "w": "4b2976c6176df88f",
+    "e": "cd60d1153653142a",
+    "q": "831bab2ed92e0b4c"
+   }
+  },
+  "ou roșu": {
+   "ro": "ou roșu",
+   "en": "red egg",
+   "pic": "ou-rosu",
+   "g": "n",
+   "pl": "ouă roșii",
+   "def": "oul roșu",
+   "defPl": "ouăle roșii",
+   "count": true,
+   "entry": "un ou roșu, două ouă roșii",
+   "ask": "Unde este oul roșu?",
+   "a": {
+    "w": "33b4645b98f1cf79",
+    "e": "fd5b83352db8c963",
+    "q": "4fe10369476b4767"
+   }
+  },
+  "lumânare": {
+   "ro": "lumânare",
+   "en": "candle",
+   "pic": "lumanare",
+   "g": "f",
+   "pl": "lumânări",
+   "def": "lumânarea",
+   "defPl": "lumânările",
+   "count": true,
+   "entry": "o lumânare, două lumânări",
+   "ask": "Unde este lumânarea?",
+   "a": {
+    "w": "8941cbf1297f0254",
+    "e": "2eda7b617c275960",
+    "q": "563febb441f61a1d"
+   }
+  },
+  "miel": {
+   "ro": "miel",
+   "en": "lamb",
+   "pic": "miel",
+   "g": "m",
+   "pl": "miei",
+   "def": "mielul",
+   "defPl": "mieii",
+   "count": true,
+   "entry": "un miel, doi miei",
+   "ask": "Unde este mielul?",
+   "a": {
+    "w": "ded0e2573135da12",
+    "e": "f0527fe93191e4ef",
+    "q": "daf7f8814ad8a265"
+   }
+  },
+  "iepuraș": {
+   "ro": "iepuraș",
+   "en": "bunny",
+   "pic": "iepuras",
+   "g": "m",
+   "pl": "iepurași",
+   "def": "iepurașul",
+   "defPl": "iepurașii",
+   "count": true,
+   "entry": "un iepuraș, doi iepurași",
+   "ask": "Unde este iepurașul?",
+   "a": {
+    "w": "a64f1947610f1fc3",
+    "e": "d89bcf305cbd51d1",
+    "q": "0ca6828859638a56"
+   }
+  },
+  "pască": {
+   "ro": "pască",
+   "en": "Easter bread",
+   "pic": "pasca",
+   "g": "f",
+   "pl": "păști",
+   "def": "pasca",
+   "defPl": "păștile",
+   "count": true,
+   "entry": "o pască, două păști",
+   "ask": "Unde este pasca?",
+   "a": {
+    "w": "1d27d9b92800281c",
+    "e": "76f78e67f86d9b81",
+    "q": "d68c21a49d7be8e2"
+   }
+  },
+  "clopot": {
+   "ro": "clopot",
+   "en": "bell",
+   "pic": "clopot",
+   "g": "n",
+   "pl": "clopote",
+   "def": "clopotul",
+   "defPl": "clopotele",
+   "count": true,
+   "entry": "un clopot, două clopote",
+   "ask": "Unde este clopotul?",
+   "a": {
+    "w": "0d3fadce04fa5452",
+    "e": "bcc0950fb9d44360",
+    "q": "d8c0fc829a885e1f"
+   }
+  },
+  "coș": {
+   "ro": "coș",
+   "en": "basket",
+   "pic": "cos",
+   "g": "n",
+   "pl": "coșuri",
+   "def": "coșul",
+   "defPl": "coșurile",
+   "count": true,
+   "entry": "un coș, două coșuri",
+   "ask": "Unde este coșul?",
+   "a": {
+    "w": "50008aec3202b5ce",
+    "e": "786805d8a455089e",
+    "q": "c07d81a79cd2cd2e"
+   }
+  },
+  "preot": {
+   "ro": "preot",
+   "en": "priest",
+   "pic": "preot",
+   "g": "m",
+   "pl": "preoți",
+   "def": "preotul",
+   "defPl": "preoții",
+   "count": true,
+   "entry": "un preot, doi preoți",
+   "ask": "Unde este preotul?",
+   "a": {
+    "w": "8fe70c48ca205b6c",
+    "e": "22c2662e46d26e08",
+    "q": "76a2e3d85e737f08"
+   }
+  },
+  "icoană": {
+   "ro": "icoană",
+   "en": "icon",
+   "pic": "icoana",
+   "g": "f",
+   "pl": "icoane",
+   "def": "icoana",
+   "defPl": "icoanele",
+   "count": true,
+   "entry": "o icoană, două icoane",
+   "ask": "Unde este icoana?",
+   "a": {
+    "w": "03c32adeb031dfda",
+    "e": "92b6d1bcada26878",
+    "q": "4505136421f8b74b"
+   }
+  },
+  "cruce": {
+   "ro": "cruce",
+   "en": "cross",
+   "pic": "cruce",
+   "g": "f",
+   "pl": "cruci",
+   "def": "crucea",
+   "defPl": "crucile",
+   "count": true,
+   "entry": "o cruce, două cruci",
+   "ask": "Unde este crucea?",
+   "a": {
+    "w": "a315a4bba5ee0e34",
+    "e": "dd45f54cb97822d3",
+    "q": "b1e1b8340ab03d4e"
+   }
+  },
+  "drob": {
+   "ro": "drob",
+   "en": "lamb loaf",
+   "pic": "drob",
+   "g": "n",
+   "pl": "droburi",
+   "def": "drobul",
+   "defPl": "droburile",
+   "count": true,
+   "entry": "un drob, două droburi",
+   "ask": "Unde este drobul?",
+   "a": {
+    "w": "3fe517e076f2dfa2",
+    "e": "7decc5896313cd79",
+    "q": "962f69d1745def10"
+   }
+  },
+  "candelă": {
+   "ro": "candelă",
+   "en": "oil lamp",
+   "pic": "candela",
+   "g": "f",
+   "pl": "candele",
+   "def": "candela",
+   "defPl": "candelele",
+   "count": true,
+   "entry": "o candelă, două candele",
+   "ask": "Unde este candela?",
+   "a": {
+    "w": "a9165d396185e786",
+    "e": "4fa443a103ce6380",
+    "q": "c042c9441dd4c721"
+   }
+  },
+  "balon": {
+   "ro": "balon",
+   "en": "balloon",
+   "pic": "balon",
+   "g": "n",
+   "pl": "baloane",
+   "def": "balonul",
+   "defPl": "baloanele",
+   "count": true,
+   "entry": "un balon, două baloane",
+   "ask": "Unde este balonul?",
+   "a": {
+    "w": "6a1e8fd697608691",
+    "e": "1deadd63d5095ab7",
+    "q": "d60f582e1aacc036"
+   }
+  },
+  "petrecere": {
+   "ro": "petrecere",
+   "en": "party",
+   "pic": "petrecere",
+   "g": "f",
+   "pl": "petreceri",
+   "def": "petrecerea",
+   "defPl": "petrecerile",
+   "count": true,
+   "entry": "o petrecere, două petreceri",
+   "ask": "Unde este petrecerea?",
+   "a": {
+    "w": "598e828ed6742053",
+    "e": "9b0c60be447ecb14",
+    "q": "4ae62a15a20a9778"
+   }
+  },
+  "prieten": {
+   "ro": "prieten",
+   "en": "friend",
+   "pic": "prieten",
+   "g": "m",
+   "pl": "prieteni",
+   "def": "prietenul",
+   "defPl": "prietenii",
+   "count": true,
+   "entry": "un prieten, doi prieteni",
+   "ask": "Unde este prietenul?",
+   "a": {
+    "w": "518d53b29a79f8c7",
+    "e": "47aff9bddf659d43",
+    "q": "3ae4b9dd6be58dd3"
+   }
+  },
+  "invitat": {
+   "ro": "invitat",
+   "en": "guest",
+   "pic": "invitat",
+   "g": "m",
+   "pl": "invitați",
+   "def": "invitatul",
+   "defPl": "invitații",
+   "count": true,
+   "entry": "un invitat, doi invitați",
+   "ask": "Unde este invitatul?",
+   "a": {
+    "w": "44dcdca45cd9893f",
+    "e": "7c5c13a5d2960aa0",
+    "q": "ab1bf716625caee8"
+   }
+  },
+  "coif": {
+   "ro": "coif",
+   "en": "party hat",
+   "pic": "coif",
+   "g": "n",
+   "pl": "coifuri",
+   "def": "coiful",
+   "defPl": "coifurile",
+   "count": true,
+   "entry": "un coif, două coifuri",
+   "ask": "Unde este coiful?",
+   "a": {
+    "w": "f6fd84fc6a0574b2",
+    "e": "fb30a8d1f26c6f48",
+    "q": "ff5eb26cc264d7a6"
+   }
+  },
+  "păpușă": {
+   "ro": "păpușă",
+   "en": "doll",
+   "pic": "papusa",
+   "g": "f",
+   "pl": "păpuși",
+   "def": "păpușa",
+   "defPl": "păpușile",
+   "count": true,
+   "entry": "o păpușă, două păpuși",
+   "ask": "Unde este păpușa?",
+   "a": {
+    "w": "c7ab74d64552203e",
+    "e": "fd89bd1b8f2cd413",
+    "q": "9db71e64b1433ea2"
+   }
+  },
+  "ursuleț": {
+   "ro": "ursuleț",
+   "en": "teddy bear",
+   "pic": "ursulet",
+   "g": "m",
+   "pl": "ursuleți",
+   "def": "ursulețul",
+   "defPl": "ursuleții",
+   "count": true,
+   "entry": "un ursuleț, doi ursuleți",
+   "ask": "Unde este ursulețul?",
+   "a": {
+    "w": "2a07117a22db57b0",
+    "e": "835c8e0fdd356e7c",
+    "q": "a4f7a119d9f1722c"
+   }
+  },
+  "clovn": {
+   "ro": "clovn",
+   "en": "clown",
+   "pic": "clovn",
+   "g": "m",
+   "pl": "clovni",
+   "def": "clovnul",
+   "defPl": "clovnii",
+   "count": true,
+   "entry": "un clovn, doi clovni",
+   "ask": "Unde este clovnul?",
+   "a": {
+    "w": "0ddf3d33db150279",
+    "e": "d966f2120f6b5d50",
+    "q": "64c9b2be02dcbf17"
+   }
+  },
+  "artificii": {
+   "ro": "artificii",
+   "en": "fireworks",
+   "pic": "artificii",
+   "g": "n",
+   "pl": "artificii",
+   "def": "artificiile",
+   "defPl": "artificiile",
+   "count": false,
+   "ask": "Unde sunt artificiile?",
+   "a": {
+    "w": "8f82ebded8492c29",
+    "q": "5c1a4690629dd45d"
+   }
+  },
+  "jucărie": {
+   "ro": "jucărie",
+   "en": "toy",
+   "pic": "jucarie",
+   "g": "f",
+   "pl": "jucării",
+   "def": "jucăria",
+   "defPl": "jucăriile",
+   "count": true,
+   "entry": "o jucărie, două jucării",
+   "ask": "Unde este jucăria?",
+   "a": {
+    "w": "c386b353d866e514",
+    "e": "2e3a213d9cd7bd21",
+    "q": "09cef4e327eb75ba"
+   }
+  },
+  "fursec": {
+   "ro": "fursec",
+   "en": "cookie",
+   "pic": "fursec",
+   "g": "n",
+   "pl": "fursecuri",
+   "def": "fursecul",
+   "defPl": "fursecurile",
+   "count": true,
+   "entry": "un fursec, două fursecuri",
+   "ask": "Unde este fursecul?",
+   "a": {
+    "w": "1049f1b4c837d1f2",
+    "e": "2dd4fc98fa6c635c",
+    "q": "8a8b1fbc43e0197f"
+   }
+  },
+  "zmeu": {
+   "ro": "zmeu",
+   "en": "kite",
+   "pic": "zmeu",
+   "g": "n",
+   "pl": "zmeie",
+   "def": "zmeul",
+   "defPl": "zmeiele",
+   "count": true,
+   "entry": "un zmeu, două zmeie",
+   "ask": "Unde este zmeul?",
+   "a": {
+    "w": "f50c23daa75088c5",
+    "e": "155286fd1e45e844",
+    "q": "8135a02ee7071c92"
+   }
+  },
+  "mire": {
+   "ro": "mire",
+   "en": "groom",
+   "pic": "mire",
+   "g": "m",
+   "pl": "miri",
+   "def": "mirele",
+   "defPl": "mirii",
+   "count": true,
+   "entry": "un mire, doi miri",
+   "ask": "Unde este mirele?",
+   "a": {
+    "w": "838b573b5b2fd06d",
+    "e": "74e7ac16d42d6c00",
+    "q": "07c2abc5d642b107"
+   }
+  },
+  "mireasă": {
+   "ro": "mireasă",
+   "en": "bride",
+   "pic": "mireasa",
+   "g": "f",
+   "pl": "mirese",
+   "def": "mireasa",
+   "defPl": "miresele",
+   "count": true,
+   "entry": "o mireasă, două mirese",
+   "ask": "Unde este mireasa?",
+   "a": {
+    "w": "5e0fde2c9a12cf0c",
+    "e": "fe488dbaea1aa8f2",
+    "q": "a7b510be3797772c"
+   }
+  },
+  "verighetă": {
+   "ro": "verighetă",
+   "en": "wedding ring",
+   "pic": "verigheta",
+   "g": "f",
+   "pl": "verighete",
+   "def": "verigheta",
+   "defPl": "verighetele",
+   "count": true,
+   "entry": "o verighetă, două verighete",
+   "ask": "Unde este verigheta?",
+   "a": {
+    "w": "68ad8e9ee5a16fcf",
+    "e": "129bc459e4078fe2",
+    "q": "5170ae41dc891514"
+   }
+  },
+  "voal": {
+   "ro": "voal",
+   "en": "veil",
+   "pic": "voal",
+   "g": "n",
+   "pl": "voaluri",
+   "def": "voalul",
+   "defPl": "voalurile",
+   "count": true,
+   "entry": "un voal, două voaluri",
+   "ask": "Unde este voalul?",
+   "a": {
+    "w": "28c0901ebd1d14f4",
+    "e": "638f77da46a55fec",
+    "q": "ff526566c28fa9d2"
+   }
+  },
+  "naș": {
+   "ro": "naș",
+   "en": "godfather",
+   "pic": "nas-de-nunta",
+   "g": "m",
+   "pl": "nași",
+   "def": "nașul",
+   "defPl": "nașii",
+   "count": true,
+   "entry": "un naș, doi nași",
+   "ask": "Unde este nașul?",
+   "a": {
+    "w": "a91dec60414f22a4",
+    "e": "c7292270f3c7dddb",
+    "q": "7d8071d55096f67f"
+   }
+  },
+  "nașă": {
+   "ro": "nașă",
+   "en": "godmother",
+   "pic": "nasa",
+   "g": "f",
+   "pl": "nașe",
+   "def": "nașa",
+   "defPl": "nașele",
+   "count": true,
+   "entry": "o nașă, două nașe",
+   "ask": "Unde este nașa?",
+   "a": {
+    "w": "946b7cf71023530e",
+    "e": "6e13194b17c35e7d",
+    "q": "2ae9cabd1e91c2b1"
+   }
+  },
+  "lăutar": {
+   "ro": "lăutar",
+   "en": "folk musician",
+   "pic": "lautar",
+   "g": "m",
+   "pl": "lăutari",
+   "def": "lăutarul",
+   "defPl": "lăutarii",
+   "count": true,
+   "entry": "un lăutar, doi lăutari",
+   "ask": "Unde este lăutarul?",
+   "a": {
+    "w": "8909791f92ac3903",
+    "e": "e040538c29eb36f8",
+    "q": "46169bc2a05ffb05"
+   }
+  },
+  "horă": {
+   "ro": "horă",
+   "en": "ring dance",
+   "pic": "hora",
+   "g": "f",
+   "pl": "hore",
+   "def": "hora",
+   "defPl": "horele",
+   "count": true,
+   "entry": "o horă, două hore",
+   "ask": "Unde este hora?",
+   "a": {
+    "w": "03e4986d31df7952",
+    "e": "472d837c2b589c18",
+    "q": "090311056cd530cd"
+   }
+  },
+  "șampanie": {
+   "ro": "șampanie",
+   "en": "champagne",
+   "pic": "sampanie",
+   "g": "f",
+   "pl": "șampanii",
+   "def": "șampania",
+   "defPl": "șampaniile",
+   "count": false,
+   "ask": "Unde este șampania?",
+   "a": {
+    "w": "74a50ac9dfe091f4",
+    "q": "19d154cdcb2ee283"
+   }
+  },
+  "invitație": {
+   "ro": "invitație",
+   "en": "invitation",
+   "pic": "invitatie",
+   "g": "f",
+   "pl": "invitații",
+   "def": "invitația",
+   "defPl": "invitațiile",
+   "count": true,
+   "entry": "o invitație, două invitații",
+   "ask": "Unde este invitația?",
+   "a": {
+    "w": "a135e853e18d0d53",
+    "e": "b9d56ebc68b408b5",
+    "q": "0195abfc5bb79ec8"
+   }
+  },
+  "costum": {
+   "ro": "costum",
+   "en": "suit",
+   "pic": "costum",
+   "g": "n",
+   "pl": "costume",
+   "def": "costumul",
+   "defPl": "costumele",
+   "count": true,
+   "entry": "un costum, două costume",
+   "ask": "Unde este costumul?",
+   "a": {
+    "w": "54a55728bd96b136",
+    "e": "0a0d48fec87840a0",
+    "q": "ae8d40ffc2f5a0ea"
+   }
+  },
+  "papion": {
+   "ro": "papion",
+   "en": "bow tie",
+   "pic": "papion",
+   "g": "n",
+   "pl": "papioane",
+   "def": "papionul",
+   "defPl": "papioanele",
+   "count": true,
+   "entry": "un papion, două papioane",
+   "ask": "Unde este papionul?",
+   "a": {
+    "w": "9d6ca0be3fd5b8e2",
+    "e": "021d072eef350713",
+    "q": "29cbe5f55e92fa56"
    }
   }
  },

@@ -47,8 +47,10 @@ export default class GameScene extends Phaser.Scene {
     this.topic = topicById(this.topicId);
     this.session = buildSession(this.topic, this.tierId);
     this.total = this.session.rounds.length;
+    this.registry.set('holidays', !!this.topic.holiday); // the page of topics to go back to
 
     this.backdrop = new Backdrop(this, { tree: true, night: 0 });
+    if (this.topicId === 'craciun') this.letItSnow();
     this.buildWorld();
     this.buildEffects();
     this.buildHud();
@@ -89,7 +91,7 @@ export default class GameScene extends Phaser.Scene {
     const go = () => { if (ready && waited && this.state === 'intro') this.startRound(this.startAt); };
     const rounds = this.session.rounds;
     const { session } = this;
-    const first = [...roundAudio(rounds[this.startAt]), ...Object.values(PHRASES).map((p) => p.a)];
+    const first = [...roundAudio(rounds[this.startAt]), ...[...Object.values(PHRASES), ...(this.topic.greeting ?? [])].map((p) => p.a)];
     voice.load(this, first).then(() => {
       if (this.session !== session || !this.sys.isActive()) return; // the player has left
       voice.load(this, rounds.flatMap(roundAudio));
@@ -97,6 +99,15 @@ export default class GameScene extends Phaser.Scene {
     });
     this.time.delayedCall(1500, () => { waited = true; go(); });
     this.time.delayedCall(8000, () => { ready = true; go(); }); // do not wait forever on a slow network
+  }
+
+  // Christmas levels: slow snow in front of the sky and behind the tree.
+  letItSnow() {
+    this.add.particles(0, 0, 'glow', {
+      x: { min: -240, max: W + 240 }, y: -12, lifespan: 15000, advance: 15000, frequency: 110,
+      speedY: { min: 32, max: 58 }, speedX: { min: -14, max: 14 },
+      scale: { min: 0.14, max: 0.34 }, alpha: { min: 0.7, max: 1 },
+    }).setDepth(0.5);
   }
 
   teardown() {
@@ -777,6 +788,7 @@ export default class GameScene extends Phaser.Scene {
     this.score += this.birdsLeft * 20; // unused birds count
     const stanza = POEM.stanzas[progress.clears % POEM.stanzas.length];
     voice.load(this, [stanza.a]);
+    const [wish] = this.topic.greeting ?? [PHRASES.sleepWell]; // on a holiday, its greeting
     progress.recordLevel(this.topicId, this.tierId, stars, this.score);
     this.updateHud();
     sfx.fanfare();
@@ -790,12 +802,12 @@ export default class GameScene extends Phaser.Scene {
       this.showResults(stars, stanza);
     };
     this.time.delayedCall(500, () => {
-      this.showBanner(PHRASES.sleepWell.ro, PHRASES.sleepWell.en, null, 0, BANNER_LOW);
+      this.showBanner(wish.ro, wish.en, null, 0, BANNER_LOW);
       this.bannerTap.setVisible(true);
       this.skip = results;
       // follow the words closely, so that the poem does not come after a long silence
       const shownAt = this.time.now;
-      voice.play(PHRASES.sleepWell.a, {
+      voice.play(wish.a, {
         onDone: () => this.time.delayedCall(Math.max(800, 1800 - (this.time.now - shownAt)), results),
       });
     });
@@ -865,8 +877,8 @@ export default class GameScene extends Phaser.Scene {
       const t = TIERS[this.tierId];
       return { topicId: this.topicId, tier: t.id, label: `${t.ro} · ${t.en}` };
     }
-    const i = TOPICS.findIndex((t) => t.id === this.topicId);
-    const topic = TOPICS[(i + 1) % TOPICS.length];
+    const group = TOPICS.filter((t) => !!t.holiday === !!this.topic.holiday);
+    const topic = group[(group.indexOf(this.topic) + 1) % group.length];
     return { topicId: topic.id, tier: 1, label: topic.ro };
   }
 

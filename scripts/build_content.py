@@ -5,7 +5,8 @@
 
 content/words.tsv holds only what the spine lacks: a topic, a short English
 gloss, and a countability flag. Every word needs a painted picture in
-src/assets/pictures/ (see cut_pictures.py). Gender, plural, and the definite forms
+src/assets/pictures/ (see cut_pictures.py). A word can be in several topics,
+separated by commas; its own topic comes first. Gender, plural, and the definite forms
 come from the spine (the dexonline paradigm in the companion repo's
 limba-romana-a1a2.jsonl). A word that is not in the spine carries its forms in
 the `manual` column as gender|plural|definite sg|definite pl.
@@ -45,8 +46,14 @@ ONE = {"m": "un", "f": "o", "n": "un"}
 TWO = {"m": "doi", "f": "două", "n": "două"}
 
 
+# Words that would share a file name with another word once the diacritics are gone.
+PICTURE_NAMES = {"naș": "nas-de-nunta"}  # nas is the nose
+
+
 def picture_name(ro: str) -> str:
     """File name of a word's painted picture: the word without diacritics."""
+    if ro in PICTURE_NAMES:
+        return PICTURE_NAMES[ro]
     plain = "".join(c for c in unicodedata.normalize("NFD", ro.lower()) if not unicodedata.combining(c))
     return plain.replace(" ", "-")
 
@@ -129,7 +136,7 @@ def main() -> None:
             src = "spine"
         kind = row["count"].strip()  # 1 = countable, 0 = mass, p = plural only
         w = {"ro": ro, "en": row["en"].strip(), "pic": picture_name(ro),
-             "topic": row["topic"].strip(), **forms, "count": kind == "1"}
+             "topics": row["topic"].strip().split(","), **forms, "count": kind == "1"}
         if not (PICTURES / f"{w['pic']}.webp").exists():
             problems.append(f"no painted picture: {ro}")
         g = w["g"]
@@ -148,26 +155,32 @@ def main() -> None:
 
     out_topics = []
     for t in topics:
-        ids = [w["ro"] for w in words.values() if w["topic"] == t["id"]]
+        # the topic's own words first, then the ones it borrows
+        ids = [w["ro"] for w in words.values() if w["topics"][0] == t["id"]]
+        ids += [w["ro"] for w in words.values() if t["id"] in w["topics"][1:]]
         if not ids:
             problems.append(f"topic has no words: {t['id']}")
         if t["icon"] not in ids:  # the word whose picture stands for the topic
             problems.append(f"icon of topic {t['id']} is not one of its words: {t['icon']}")
         out_topics.append({"id": t["id"], "ro": t["ro"], "en": t["en"],
                            "icon": t["icon"], "words": ids})
+        if t["greeting"]:  # a holiday: what people say to each other
+            said = [{"ro": t[k], "en": t[f"{k}_en"], "a": clip(t[k])} for k in ("greeting", "reply") if t[k]]
+            out_topics[-1] |= {"holiday": True, "greeting": said}
     known = {t["id"] for t in topics}
     for w in words.values():
-        if w["topic"] not in known:
-            problems.append(f"unknown topic {w['topic']} for {w['ro']}")
+        for t in w["topics"]:
+            if t not in known:
+                problems.append(f"unknown topic {t} for {w['ro']}")
 
     if "--table" in sys.argv:
         for w in words.values():
-            print(f"{w['topic']:10s} {w['ro']:16s} {w['g']} "
+            print(f"{w['topics'][0]:10s} {w['ro']:16s} {w['g']} "
                   f"{w['pl']:12s} {w['def']:13s} {w['defPl']:14s} "
                   f"{'' if w['count'] else '(no count)':10s} {w['_src']}")
 
     for w in words.values():
-        del w["_src"], w["topic"]
+        del w["_src"], w["topics"]
     # Fixed phrases the bird says, and the Eminescu poem (one clip per stanza).
     phrases = {k: {**v, "a": clip(v["ro"])} for k, v in extras["phrases"].items()}
     poem = extras["poem"]

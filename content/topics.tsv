@@ -1,25 +1,30 @@
-id	ro	en	icon
-animale	Animale	Animals	câine
-salbatice	Animale sălbatice	Wild animals	leu
-pasari	Păsări	Birds	bufniță
-gradina	În grădină	In the garden	floare
-fructe	Fructe	Fruit	măr
-legume	Legume	Vegetables	morcov
-mancare	Mâncare	Food	pâine
-dulciuri	Dulciuri	Sweets	tort
-masa	Băuturi	Drinks	cafea
-bucatarie	Bucătăria	The kitchen	oală
-casa	Casa	The house	casă
-acasa	Camera	The room	canapea
-lucruri	Baia	The bathroom	duș
-cer	Cer și vreme	Sky and weather	soare
-natura	Natură	Nature	munte
-haine	Haine	Clothes	tricou
-corp	Corpul	The body	mână
-oameni	Familie și oameni	Family and people	familie
-meserii	Meserii	Jobs	polițist
-transport	Transport	Getting around	mașină
-oras	În oraș	In town	biserică
-calatorie	Călătorie	Travel	valiză
-scoala	La școală	At school	creion
-timpliber	Timp liber	Free time	chitară
+id	ro	en	icon	greeting	greeting_en	reply	reply_en
+animale	Animale	Animals	câine				
+salbatice	Animale sălbatice	Wild animals	leu				
+pasari	Păsări	Birds	bufniță				
+gradina	În grădină	In the garden	floare				
+fructe	Fructe	Fruit	măr				
+legume	Legume	Vegetables	morcov				
+mancare	Mâncare	Food	pâine				
+dulciuri	Dulciuri	Sweets	tort				
+masa	Băuturi	Drinks	cafea				
+bucatarie	Bucătăria	The kitchen	oală				
+casa	Casa	The house	casă				
+acasa	Camera	The room	canapea				
+lucruri	Baia	The bathroom	duș				
+cer	Cer și vreme	Sky and weather	soare				
+natura	Natură	Nature	munte				
+haine	Haine	Clothes	tricou				
+corp	Corpul	The body	mână				
+oameni	Familie și oameni	Family and people	familie				
+meserii	Meserii	Jobs	polițist				
+transport	Transport	Getting around	mașină				
+oras	În oraș	In town	biserică				
+calatorie	Călătorie	Travel	valiză				
+scoala	La școală	At school	creion				
+timpliber	Timp liber	Free time	chitară				
+craciun	Crăciun	Christmas	Moș Crăciun	Crăciun fericit!	Merry Christmas!		
+martisor	Mărțișor	The first of March	mărțișor	O primăvară frumoasă!	Have a lovely spring!		
+paste	Paște	Easter	ou roșu	Hristos a înviat!	Christ is risen!	Adevărat a înviat!	Truly He is risen!
+nastere	Zi de naștere	Birthday	balon	La mulți ani!	Happy birthday!		
+nunta	Nuntă	Wedding	mireasă	Casă de piatră!	A house of stone! (a lasting marriage)		
