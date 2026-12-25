@@ -1,0 +1,299 @@
+topic	ro	en	emoji	count	manual
+animale	câine	dog	🐶	1	
+animale	pisică	cat	🐱	1	
+animale	cal	horse	🐴	1	
+animale	vacă	cow	🐮	1	
+animale	porc	pig	🐷	1	
+animale	oaie	sheep	🐑	1	
+animale	capră	goat	🐐	1	
+animale	iepure	rabbit	🐰	1	
+animale	măgar	donkey		1	m|măgari|măgarul|măgarii
+animale	șoarece	mouse		1	m|șoareci|șoarecele|șoarecii
+animale	pește	fish	🐟	1	
+animale	pasăre	bird	🐦	1	
+salbatice	urs	bear	🐻	1	
+salbatice	lup	wolf	🐺	1	
+salbatice	vulpe	fox	🦊	1	
+salbatice	cerb	deer		1	m|cerbi|cerbul|cerbii
+salbatice	arici	hedgehog		1	m|arici|ariciul|aricii
+salbatice	veveriță	squirrel		1	f|veverițe|veverița|veverițele
+salbatice	mistreț	wild boar		1	m|mistreți|mistrețul|mistreții
+salbatice	leu	lion	🦁	1	
+salbatice	elefant	elephant	🐘	1	
+salbatice	girafă	giraffe	🦒	1	
+salbatice	maimuță	monkey		1	f|maimuțe|maimuța|maimuțele
+salbatice	șarpe	snake	🐍	1	
+pasari	vrabie	sparrow		1	f|vrăbii|vrabia|vrăbiile
+pasari	rândunică	swallow		1	f|rândunici|rândunica|rândunicile
+pasari	barză	stork		1	f|berze|barza|berzele
+pasari	bufniță	owl		1	f|bufnițe|bufnița|bufnițele
+pasari	porumbel	pigeon		1	m|porumbei|porumbelul|porumbeii
+pasari	cioară	crow		1	f|ciori|cioara|ciorile
+pasari	cocoș	rooster		1	m|cocoși|cocoșul|cocoșii
+pasari	găină	hen		1	f|găini|găina|găinile
+pasari	pui	chick	🐥	1	
+pasari	rață	duck	🦆	1	
+pasari	gâscă	goose		1	
+pasari	lebădă	swan	🦢	1	
+gradina	floare	flower	🌸	1	
+gradina	trandafir	rose	🌹	1	
+gradina	lalea	tulip		1	f|lalele|laleaua|lalelele
+gradina	iarbă	grass		0	
+gradina	copac	tree	🌳	1	
+gradina	fluture	butterfly	🦋	1	
+gradina	albină	bee	🐝	1	
+gradina	buburuză	ladybug		1	f|buburuze|buburuza|buburuzele
+gradina	furnică	ant		1	f|furnici|furnica|furnicile
+gradina	melc	snail	🐌	1	
+gradina	broască	frog		1	f|broaște|broasca|broaștele
+gradina	păianjen	spider		1	m|păianjeni|păianjenul|păianjenii
+fructe	măr	apple	🍎	1	
+fructe	pară	pear	🍐	1	
+fructe	prună	plum		1	
+fructe	cireașă	cherry	🍒	1	
+fructe	căpșună	strawberry	🍓	1	
+fructe	zmeură	raspberry		1	
+fructe	piersică	peach	🍑	1	
+fructe	strugure	bunch of grapes	🍇	1	
+fructe	lămâie	lemon	🍋	1	
+fructe	portocală	orange	🍊	1	
+fructe	pepene	watermelon	🍉	1	
+fructe	banană	banana	🍌	1	f|banane|banana|bananele
+legume	roșie	tomato	🍅	1	
+legume	cartof	potato	🥔	1	
+legume	morcov	carrot	🥕	1	
+legume	ceapă	onion	🧅	1	
+legume	usturoi	garlic	🧄	0	
+legume	castravete	cucumber	🥒	1	
+legume	porumb	corn	🌽	0	m|porumbi|porumbul|porumbii
+legume	ciupercă	mushroom	🍄	1	
+legume	ardei	pepper	🌶️	1	
+legume	vânătă	eggplant	🍆	1	
+legume	dovleac	pumpkin	🎃	1	
+legume	varză	cabbage	🥬	1	
+mancare	pâine	bread	🍞	1	
+mancare	brânză	cheese	🧀	0	
+mancare	ou	egg	🥚	1	
+mancare	carne	meat	🥩	0	
+mancare	salată	salad	🥗	1	
+mancare	unt	butter	🧈	0	
+mancare	orez	rice	🍚	0	
+mancare	iaurt	yogurt		1	
+mancare	supă	soup	🍲	1	
+mancare	ciorbă	sour soup		1	
+mancare	mămăligă	polenta		1	
+mancare	sarma	cabbage roll		1	f|sarmale|sarmaua|sarmalele
+mancare	cârnat	sausage		1	
+mancare	mic	skinless sausage		1	m|mici|micul|micii
+dulciuri	tort	cake	🎂	1	
+dulciuri	prăjitură	pastry	🍰	1	
+dulciuri	înghețată	ice cream	🍦	1	
+dulciuri	ciocolată	chocolate	🍫	1	
+dulciuri	gogoașă	doughnut	🍩	1	
+dulciuri	clătită	pancake	🥞	1	
+dulciuri	plăcintă	pie	🥧	1	
+dulciuri	bomboană	candy	🍬	1	
+dulciuri	covrig	pretzel	🥨	1	
+dulciuri	miere	honey	🍯	0	f|mieri|mierea|mierile
+dulciuri	cozonac	sweet bread		1	
+dulciuri	papanaș	cheese doughnut		1	m|papanași|papanașul|papanașii
+bauturi	apă	water	💧	0	
+bauturi	lapte	milk	🥛	0	
+bauturi	cafea	coffee	☕	1	
+bauturi	ceai	tea	🍵	1	
+bauturi	suc	juice	🧃	1	
+bauturi	limonadă	lemonade		1	f|limonade|limonada|limonadele
+bauturi	vin	wine	🍷	1	
+bauturi	bere	beer	🍺	1	
+bauturi	sticlă	bottle	🍾	1	
+bauturi	pahar	glass	🥃	1	
+bauturi	cană	mug		1	
+bauturi	gheață	ice	🧊	0	
+bucatarie	frigider	refrigerator		1	
+bucatarie	aragaz	stove		1	
+bucatarie	oală	pot		1	f|oale|oala|oalele
+bucatarie	tigaie	frying pan		1	
+bucatarie	ceainic	kettle		1	n|ceainice|ceainicul|ceainicele
+bucatarie	farfurie	plate	🍽️	1	
+bucatarie	castron	bowl		1	
+bucatarie	lingură	spoon	🥄	1	
+bucatarie	furculiță	fork		1	
+bucatarie	cuțit	knife	🔪	1	
+bucatarie	șervețel	napkin		1	
+bucatarie	sare	salt	🧂	0	
+casa	casă	house	🏠	1	
+casa	ușă	door	🚪	1	
+casa	fereastră	window	🪟	1	
+casa	perete	wall		1	
+casa	tavan	ceiling		1	
+casa	podea	floor		1	
+casa	acoperiș	roof		1	
+casa	scară	staircase		1	
+casa	poartă	gate		1	
+casa	gard	fence		1	
+casa	grădină	garden		1	
+casa	cheie	key	🔑	1	
+camera	pat	bed	🛏️	1	
+camera	scaun	chair	🪑	1	
+camera	masă	table		1	
+camera	canapea	sofa	🛋️	1	
+camera	dulap	wardrobe		1	
+camera	covor	rug		1	
+camera	pernă	pillow		1	
+camera	pătură	blanket		1	
+camera	lampă	lamp		1	f|lămpi|lampa|lămpile
+camera	televizor	television	📺	1	
+camera	telefon	phone	📱	1	
+camera	ceas	clock	⏰	1	
+baie	duș	shower	🚿	1	
+baie	cadă	bathtub	🛁	1	
+baie	toaletă	toilet	🚽	1	
+baie	chiuvetă	sink		1	
+baie	oglindă	mirror	🪞	1	
+baie	săpun	soap	🧼	1	
+baie	șampon	shampoo		1	
+baie	prosop	towel		1	
+baie	burete	sponge	🧽	1	
+baie	pieptăn	comb		1	m|piepteni|pieptănul|pieptenii
+baie	periuță de dinți	toothbrush		1	f|periuțe de dinți|periuța de dinți|periuțele de dinți
+baie	pastă de dinți	toothpaste		0	f|paste de dinți|pasta de dinți|pastele de dinți
+cer	soare	sun	☀️	0	
+cer	lună	moon	🌙	1	
+cer	stea	star	⭐	1	
+cer	nor	cloud	☁️	1	
+cer	ploaie	rain	🌧️	1	
+cer	zăpadă	snow	❄️	0	
+cer	vânt	wind	💨	1	
+cer	furtună	storm	⛈️	1	
+cer	fulger	lightning	⚡	1	n|fulgere|fulgerul|fulgerele
+cer	curcubeu	rainbow	🌈	1	n|curcubeie|curcubeul|curcubeiele
+cer	ceață	fog		0	
+cer	umbrelă	umbrella	☂️	1	f|umbrele|umbrela|umbrelele
+natura	munte	mountain	⛰️	1	
+natura	deal	hill		1	
+natura	câmp	field		1	
+natura	pădure	forest		1	f|păduri|pădurea|pădurile
+natura	râu	river		1	
+natura	lac	lake		1	
+natura	mare	sea	🌊	1	
+natura	insulă	island	🏝️	1	
+natura	plajă	beach	🏖️	1	
+natura	piatră	stone	🪨	1	
+natura	brad	fir tree	🌲	1	
+natura	frunză	leaf	🍁	1	
+haine	cămașă	shirt	👔	1	
+haine	tricou	T-shirt	👕	1	
+haine	pulover	sweater		1	n|pulovere|puloverul|puloverele
+haine	rochie	dress	👗	1	
+haine	fustă	skirt		1	
+haine	pantaloni	pants	👖	p	m|pantaloni|pantalonii|pantalonii
+haine	palton	coat		1	
+haine	căciulă	winter hat		1	
+haine	pălărie	hat	👒	1	
+haine	fular	scarf	🧣	1	
+haine	mănușă	glove	🧤	1	
+haine	șosetă	sock	🧦	1	
+haine	pantof	shoe	👞	1	
+haine	cizmă	boot	👢	1	
+corp	cap	head		1	
+corp	păr	hair		0	
+corp	ochi	eye	👁️	1	
+corp	ureche	ear	👂	1	
+corp	nas	nose	👃	1	
+corp	gură	mouth	👄	1	
+corp	dinte	tooth	🦷	1	
+corp	limbă	tongue	👅	1	
+corp	gât	neck		1	
+corp	braț	arm	💪	1	
+corp	mână	hand	✋	1	
+corp	deget	finger	☝️	1	
+corp	picior	leg	🦵	1	
+corp	inimă	heart	❤️	1	
+oameni	mamă	mother		1	
+oameni	tată	father		1	
+oameni	frate	brother		1	
+oameni	soră	sister		1	
+oameni	bunic	grandfather	👴	1	
+oameni	bunică	grandmother	👵	1	
+oameni	familie	family	👪	1	
+oameni	bărbat	man	👨	1	
+oameni	femeie	woman	👩	1	
+oameni	băiat	boy	👦	1	
+oameni	fată	girl	👧	1	
+oameni	copil	child	🧒	1	
+meserii	medic	doctor	👨‍⚕️	1	
+meserii	dentist	dentist		1	m|dentiști|dentistul|dentiștii
+meserii	polițist	police officer	👮	1	
+meserii	pompier	firefighter		1	m|pompieri|pompierul|pompierii
+meserii	șofer	driver		1	
+meserii	bucătar	cook	👨‍🍳	1	
+meserii	brutar	baker		1	
+meserii	ospătar	waiter		1	
+meserii	vânzător	salesman		1	
+meserii	profesor	teacher	👨‍🏫	1	
+meserii	pictor	painter	👨‍🎨	1	
+meserii	cântăreț	singer	👨‍🎤	1	
+meserii	profesoară	teacher (woman)		1	f|profesoare|profesoara|profesoarele
+meserii	vânzătoare	saleswoman		1	f|vânzătoare|vânzătoarea|vânzătoarele
+transport	mașină	car	🚗	1	
+transport	tren	train	🚆	1	
+transport	avion	airplane	✈️	1	
+transport	autobuz	bus	🚌	1	
+transport	tramvai	tram		1	n|tramvaie|tramvaiul|tramvaiele
+transport	metrou	subway		1	n|metrouri|metroul|metrourile
+transport	taxi	taxi	🚕	1	
+transport	bicicletă	bicycle	🚲	1	f|biciclete|bicicleta|bicicletele
+transport	camion	truck	🚚	1	n|camioane|camionul|camioanele
+transport	căruță	horse cart		1	f|căruțe|căruța|căruțele
+transport	barcă	boat	⛵	1	
+transport	vapor	ship	🚢	1	
+oras	oraș	city	🏙️	1	
+oras	stradă	street		1	
+oras	parc	park		1	
+oras	piață	market		1	
+oras	magazin	store	🏪	1	
+oras	farmacie	pharmacy		1	
+oras	restaurant	restaurant		1	n|restaurante|restaurantul|restaurantele
+oras	școală	school	🏫	1	
+oras	spital	hospital	🏥	1	
+oras	biserică	church	⛪	1	
+oras	muzeu	museum	🏛️	1	
+oras	bancă	bank	🏦	1	
+oras	poștă	post office	🏤	1	
+oras	bloc	apartment building	🏢	1	
+calatorie	pașaport	passport		1	
+calatorie	bilet	ticket	🎫	1	
+calatorie	bani	money	💰	p	m|bani|banii|banii
+calatorie	hartă	map	🗺️	1	
+calatorie	valiză	suitcase		1	f|valize|valiza|valizele
+calatorie	aeroport	airport		1	
+calatorie	gară	train station	🚉	1	
+calatorie	hotel	hotel	🏨	1	n|hoteluri|hotelul|hotelurile
+calatorie	drum	road	🛣️	1	
+calatorie	pod	bridge	🌉	1	
+calatorie	cort	tent	⛺	1	
+calatorie	castel	castle	🏰	1	n|castele|castelul|castelele
+scoala	carte	book	📖	1	
+scoala	caiet	notebook	📓	1	
+scoala	creion	pencil	✏️	1	
+scoala	pix	pen	🖊️	1	
+scoala	riglă	ruler	📏	1	
+scoala	radieră	eraser		1	f|radiere|radiera|radierele
+scoala	foarfecă	scissors	✂️	1	
+scoala	ghiozdan	schoolbag	🎒	1	
+scoala	hârtie	paper	📄	1	
+scoala	pensulă	paintbrush	🖌️	1	
+scoala	tablă	blackboard		1	
+scoala	elev	student		1	
+timpliber	film	movie		1	n|filme|filmul|filmele
+timpliber	muzică	music		0	f|muzici|muzica|muzicile
+timpliber	concert	concert		1	n|concerte|concertul|concertele
+timpliber	chitară	guitar		1	f|chitare|chitara|chitarele
+timpliber	dans	dance		1	n|dansuri|dansul|dansurile
+timpliber	fotbal	soccer		0	n|fotbaluri|fotbalul|fotbalurile
+timpliber	minge	ball	⚽	1	
+timpliber	șah	chess	♟️	0	
+timpliber	piscină	swimming pool		1	
+timpliber	plimbare	walk		1	
+timpliber	excursie	trip		1	
+timpliber	fotografie	photo		1	
