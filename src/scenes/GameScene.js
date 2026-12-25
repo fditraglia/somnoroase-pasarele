@@ -776,6 +776,7 @@ export default class GameScene extends Phaser.Scene {
     const stars = this.wrongAnswers === 0 ? 3 : this.wrongAnswers <= 2 ? 2 : 1;
     this.score += this.birdsLeft * 20; // unused birds count
     const stanza = POEM.stanzas[progress.clears % POEM.stanzas.length];
+    voice.load(this, [stanza.a]);
     progress.recordLevel(this.topicId, this.tierId, stars, this.score);
     this.updateHud();
     sfx.fanfare();
@@ -788,11 +789,15 @@ export default class GameScene extends Phaser.Scene {
       this.hideBanner();
       this.showResults(stars, stanza);
     };
-    this.time.delayedCall(700, () => {
+    this.time.delayedCall(500, () => {
       this.showBanner(PHRASES.sleepWell.ro, PHRASES.sleepWell.en, null, 0, BANNER_LOW);
       this.bannerTap.setVisible(true);
-      voice.play(PHRASES.sleepWell.a);
       this.skip = results;
+      // follow the words closely, so that the poem does not come after a long silence
+      const shownAt = this.time.now;
+      voice.play(PHRASES.sleepWell.a, {
+        onDone: () => this.time.delayedCall(Math.max(800, 1800 - (this.time.now - shownAt)), results),
+      });
     });
     this.time.delayedCall(3400, results);
   }
@@ -838,8 +843,12 @@ export default class GameScene extends Phaser.Scene {
     add(txt(this, rx, 100, '— Mihai Eminescu, „Somnoroase păsărele” —', { fontSize: '14px', color: COLOR.pale, fontStyle: '700' }).setOrigin(0.5).setDepth(41));
     add(txt(this, rx, 176, stanza.ro.join('\n'), { fontFamily: FONT_POEM, fontSize: '23px', color: COLOR.cream, fontStyle: 'italic', align: 'center', lineSpacing: 5 }).setOrigin(0.5).setDepth(41));
     add(txt(this, rx, 300, stanza.en.join('\n'), { fontSize: '15px', color: COLOR.pale, fontStyle: '600', align: 'center', lineSpacing: 3 }).setOrigin(0.5).setDepth(41));
-    add(button(this, rx, 372, '🔊  Listen', { w: 150, h: 42, fontSize: 18, onClick: () => voice.play(stanza.a) }));
-    this.time.delayedCall(1700, () => { if (this.state === 'done') voice.play([PHRASES.goodNight.a, stanza.a], { gap: 500 }); });
+    add(button(this, rx, 372, '🔊  Listen', { w: 150, h: 42, fontSize: 18, onClick: () => recite() }));
+    const { session } = this;
+    const recite = () => voice.load(this, [stanza.a]).then(() => {
+      if (this.session === session && this.sys.isActive()) voice.play(stanza.a); // unless the player has left
+    });
+    this.time.delayedCall(1000, recite); // once the stars have appeared
 
     const next = this.nextLevel();
     loadPictures(this, wordsOf(topicById(next.topicId))); // so the next level opens without a wait
