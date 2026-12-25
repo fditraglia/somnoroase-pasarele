@@ -4,7 +4,8 @@
 """Build the game's vocabulary from content/*.tsv joined onto the A1-A2 spine.
 
 content/words.tsv holds only what the spine lacks: a topic, an emoji, a short
-English gloss, and a countability flag. Gender, plural, and the definite forms
+English gloss, and a countability flag. A word with a painted picture in
+src/assets/pictures/ (see cut_pictures.py) uses that and needs no emoji. Gender, plural, and the definite forms
 come from the spine (the dexonline paradigm in the companion repo's
 limba-romana-a1a2.jsonl). A word that is not in the spine carries its forms in
 the `manual` column as gender|plural|definite sg|definite pl.
@@ -22,9 +23,11 @@ import hashlib
 import json
 import os
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+PICTURES = ROOT / "src" / "assets" / "pictures"  # written by cut_pictures.py
 SPINE = Path(os.environ.get(
     "SPINE", Path.home() / "limba-românǎ" / "deck-data" / "limba-romana-a1a2.jsonl"))
 
@@ -40,6 +43,12 @@ SETTINGS = "default"
 GENDER = {"M": "m", "F": "f", "N": "n"}
 ONE = {"m": "un", "f": "o", "n": "un"}
 TWO = {"m": "doi", "f": "două", "n": "două"}
+
+
+def picture_name(ro: str) -> str:
+    """File name of a word's painted picture: the word without diacritics."""
+    plain = "".join(c for c in unicodedata.normalize("NFD", ro.lower()) if not unicodedata.combining(c))
+    return plain.replace(" ", "-")
 
 
 def clip_hash(text: str) -> str:
@@ -116,6 +125,10 @@ def main() -> None:
         kind = row["count"].strip()  # 1 = countable, 0 = mass, p = plural only
         w = {"ro": ro, "en": row["en"].strip(), "emoji": row["emoji"].strip(),
              "topic": row["topic"].strip(), **forms, "count": kind == "1"}
+        if (PICTURES / f"{picture_name(ro)}.webp").exists():
+            w["pic"] = picture_name(ro)
+        elif not w["emoji"]:
+            problems.append(f"no painted picture and no emoji: {ro}")
         g = w["g"]
         audio = {"w": clip(ro)}
         if kind == "1":
@@ -135,6 +148,10 @@ def main() -> None:
         ids = [w["ro"] for w in words.values() if w["topic"] == t["id"]]
         if not ids:
             problems.append(f"topic has no words: {t['id']}")
+        # Painted pictures and emoji side by side would give the answer away.
+        plain = [i for i in ids if "pic" not in words[i]]
+        if 0 < len(plain) < len(ids):
+            problems.append(f"topic {t['id']} mixes painted pictures with emoji: {', '.join(plain)}")
         out_topics.append({"id": t["id"], "ro": t["ro"], "en": t["en"],
                            "icon": t["icon"], "words": ids})
     known = {t["id"] for t in topics}

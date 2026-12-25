@@ -88,12 +88,16 @@
     "brânză",
     "ou",
     "carne",
-    "supă",
     "salată",
-    "orez",
     "unt",
-    "sare",
-    "pizza"
+    "orez",
+    "iaurt",
+    "supă",
+    "ciorbă",
+    "mămăligă",
+    "sarma",
+    "cârnat",
+    "mic"
    ]
   },
   {
@@ -131,7 +135,8 @@
     "pahar",
     "farfurie",
     "lingură",
-    "cuțit"
+    "cuțit",
+    "sare"
    ]
   },
   {
@@ -173,18 +178,34 @@
    ]
   },
   {
-   "id": "acasa",
-   "ro": "Acasă",
-   "en": "At home",
+   "id": "casa",
+   "ro": "Casa",
+   "en": "The house",
    "icon": "🏠",
    "words": [
     "casă",
     "ușă",
     "fereastră",
+    "perete",
+    "balcon",
+    "podea",
+    "acoperiș",
+    "scară",
+    "poartă",
+    "gard",
+    "grădină",
+    "cheie"
+   ]
+  },
+  {
+   "id": "acasa",
+   "ro": "Camera",
+   "en": "The room",
+   "icon": "🛋️",
+   "words": [
     "pat",
     "scaun",
     "canapea",
-    "cheie",
     "ceas",
     "bec",
     "televizor",
@@ -1173,6 +1194,7 @@
    "def": "pâinea",
    "defPl": "pâinile",
    "count": true,
+   "pic": "paine",
    "entry": "o pâine, două pâini",
    "ask": "Unde este pâinea?",
    "a": {
@@ -1190,6 +1212,7 @@
    "def": "brânza",
    "defPl": "brânzeturile",
    "count": false,
+   "pic": "branza",
    "ask": "Unde este brânza?",
    "a": {
     "w": "7c4839910a0cf306",
@@ -1205,6 +1228,7 @@
    "def": "oul",
    "defPl": "ouăle",
    "count": true,
+   "pic": "ou",
    "entry": "un ou, două ouă",
    "ask": "Unde este oul?",
    "a": {
@@ -1222,27 +1246,11 @@
    "def": "carnea",
    "defPl": "cărnurile",
    "count": false,
+   "pic": "carne",
    "ask": "Unde este carnea?",
    "a": {
     "w": "92b39f1cf493b2b5",
     "q": "34a8164bde6ff2e7"
-   }
-  },
-  "supă": {
-   "ro": "supă",
-   "en": "soup",
-   "emoji": "🍲",
-   "g": "f",
-   "pl": "supe",
-   "def": "supa",
-   "defPl": "supele",
-   "count": true,
-   "entry": "o supă, două supe",
-   "ask": "Unde este supa?",
-   "a": {
-    "w": "25d7419d2785cfff",
-    "e": "acc50ee13f87174f",
-    "q": "cf2ff90f27d59843"
    }
   },
   "salată": {
@@ -1254,27 +1262,13 @@
    "def": "salata",
    "defPl": "salatele",
    "count": true,
+   "pic": "salata",
    "entry": "o salată, două salate",
    "ask": "Unde este salata?",
    "a": {
     "w": "43c32b2dfb183819",
     "e": "99004e74667b58b1",
     "q": "92b617877446d21a"
-   }
-  },
-  "orez": {
-   "ro": "orez",
-   "en": "rice",
-   "emoji": "🍚",
-   "g": "n",
-   "pl": "orezuri",
-   "def": "orezul",
-   "defPl": "orezurile",
-   "count": false,
-   "ask": "Unde este orezul?",
-   "a": {
-    "w": "0cd6856c0166d598",
-    "q": "5331416a831fbbd8"
    }
   },
   "unt": {
@@ -1286,42 +1280,153 @@
    "def": "untul",
    "defPl": "unturile",
    "count": false,
+   "pic": "unt",
    "ask": "Unde este untul?",
    "a": {
     "w": "c4778c5ac54d960d",
     "q": "e7157636ebc4231e"
    }
   },
-  "sare": {
-   "ro": "sare",
-   "en": "salt",
-   "emoji": "🧂",
-   "g": "f",
-   "pl": "săruri",
-   "def": "sarea",
-   "defPl": "sărurile",
+  "orez": {
+   "ro": "orez",
+   "en": "rice",
+   "emoji": "🍚",
+   "g": "n",
+   "pl": "orezuri",
+   "def": "orezul",
+   "defPl": "orezurile",
    "count": false,
-   "ask": "Unde este sarea?",
+   "pic": "orez",
+   "ask": "Unde este orezul?",
    "a": {
-    "w": "4d866a10a685bdc1",
-    "q": "d0ffb90077acc0c1"
+    "w": "0cd6856c0166d598",
+    "q": "5331416a831fbbd8"
    }
   },
-  "pizza": {
-   "ro": "pizza",
-   "en": "pizza",
-   "emoji": "🍕",
-   "g": "f",
-   "pl": "pizze",
-   "def": "pizza",
-   "defPl": "pizzele",
+  "iaurt": {
+   "ro": "iaurt",
+   "en": "yogurt",
+   "emoji": "",
+   "g": "n",
+   "pl": "iaurturi",
+   "def": "iaurtul",
+   "defPl": "iaurturile",
    "count": true,
-   "entry": "o pizza, două pizze",
-   "ask": "Unde este pizza?",
+   "pic": "iaurt",
+   "entry": "un iaurt, două iaurturi",
+   "ask": "Unde este iaurtul?",
    "a": {
-    "w": "3eb4fb8b91a297d0",
-    "e": "0fba880c0087cd8f",
-    "q": "651da28b62869695"
+    "w": "7b7164e45abd6cb4",
+    "e": "eff3d56149f3baa9",
+    "q": "941d64d2a7c456d7"
+   }
+  },
+  "supă": {
+   "ro": "supă",
+   "en": "soup",
+   "emoji": "🍲",
+   "g": "f",
+   "pl": "supe",
+   "def": "supa",
+   "defPl": "supele",
+   "count": true,
+   "pic": "supa",
+   "entry": "o supă, două supe",
+   "ask": "Unde este supa?",
+   "a": {
+    "w": "25d7419d2785cfff",
+    "e": "acc50ee13f87174f",
+    "q": "cf2ff90f27d59843"
+   }
+  },
+  "ciorbă": {
+   "ro": "ciorbă",
+   "en": "sour soup",
+   "emoji": "",
+   "g": "f",
+   "pl": "ciorbe",
+   "def": "ciorba",
+   "defPl": "ciorbele",
+   "count": true,
+   "pic": "ciorba",
+   "entry": "o ciorbă, două ciorbe",
+   "ask": "Unde este ciorba?",
+   "a": {
+    "w": "c9902d1defdd5feb",
+    "e": "20763da82766aa10",
+    "q": "09e6563b0414ac2f"
+   }
+  },
+  "mămăligă": {
+   "ro": "mămăligă",
+   "en": "polenta",
+   "emoji": "",
+   "g": "f",
+   "pl": "mămăligi",
+   "def": "mămăliga",
+   "defPl": "mămăligile",
+   "count": true,
+   "pic": "mamaliga",
+   "entry": "o mămăligă, două mămăligi",
+   "ask": "Unde este mămăliga?",
+   "a": {
+    "w": "213c77dc82f5ad90",
+    "e": "2dc8e49d689299ba",
+    "q": "c08313a8520a4fe7"
+   }
+  },
+  "sarma": {
+   "ro": "sarma",
+   "en": "cabbage roll",
+   "emoji": "",
+   "g": "f",
+   "pl": "sarmale",
+   "def": "sarmaua",
+   "defPl": "sarmalele",
+   "count": true,
+   "pic": "sarma",
+   "entry": "o sarma, două sarmale",
+   "ask": "Unde este sarmaua?",
+   "a": {
+    "w": "175f5ba8bce13cb4",
+    "e": "c6de2304020a490e",
+    "q": "74a42b94446d211a"
+   }
+  },
+  "cârnat": {
+   "ro": "cârnat",
+   "en": "sausage",
+   "emoji": "",
+   "g": "m",
+   "pl": "cârnați",
+   "def": "cârnatul",
+   "defPl": "cârnații",
+   "count": true,
+   "pic": "carnat",
+   "entry": "un cârnat, doi cârnați",
+   "ask": "Unde este cârnatul?",
+   "a": {
+    "w": "959c9841195aa6ea",
+    "e": "bb35419065916219",
+    "q": "504e58783ef8080a"
+   }
+  },
+  "mic": {
+   "ro": "mic",
+   "en": "skinless sausage",
+   "emoji": "",
+   "g": "m",
+   "pl": "mici",
+   "def": "micul",
+   "defPl": "micii",
+   "count": true,
+   "pic": "mic",
+   "entry": "un mic, doi mici",
+   "ask": "Unde este micul?",
+   "a": {
+    "w": "bb7160fa93111aca",
+    "e": "40b7ca7c6dd643fb",
+    "q": "f200c0c14ff63608"
    }
   },
   "tort": {
@@ -1690,6 +1795,21 @@
     "w": "e33696144605e71d",
     "e": "f763ac667c3771e9",
     "q": "0d24e53550380ec8"
+   }
+  },
+  "sare": {
+   "ro": "sare",
+   "en": "salt",
+   "emoji": "🧂",
+   "g": "f",
+   "pl": "săruri",
+   "def": "sarea",
+   "defPl": "sărurile",
+   "count": false,
+   "ask": "Unde este sarea?",
+   "a": {
+    "w": "4d866a10a685bdc1",
+    "q": "d0ffb90077acc0c1"
    }
   },
   "soare": {
@@ -2069,6 +2189,7 @@
    "def": "casa",
    "defPl": "casele",
    "count": true,
+   "pic": "casa",
    "entry": "o casă, două case",
    "ask": "Unde este casa?",
    "a": {
@@ -2086,6 +2207,7 @@
    "def": "ușa",
    "defPl": "ușile",
    "count": true,
+   "pic": "usa",
    "entry": "o ușă, două uși",
    "ask": "Unde este ușa?",
    "a": {
@@ -2103,12 +2225,175 @@
    "def": "fereastra",
    "defPl": "ferestrele",
    "count": true,
+   "pic": "fereastra",
    "entry": "o fereastră, două ferestre",
    "ask": "Unde este fereastra?",
    "a": {
     "w": "dc702585b53f240e",
     "e": "ba7465909ebcfdfb",
     "q": "92fdad64c56e7117"
+   }
+  },
+  "perete": {
+   "ro": "perete",
+   "en": "wall",
+   "emoji": "",
+   "g": "m",
+   "pl": "pereți",
+   "def": "peretele",
+   "defPl": "pereții",
+   "count": true,
+   "pic": "perete",
+   "entry": "un perete, doi pereți",
+   "ask": "Unde este peretele?",
+   "a": {
+    "w": "619a4411f4e08c6a",
+    "e": "537e21408a09beb3",
+    "q": "b243f5e2d68316d1"
+   }
+  },
+  "balcon": {
+   "ro": "balcon",
+   "en": "balcony",
+   "emoji": "",
+   "g": "n",
+   "pl": "balcoane",
+   "def": "balconul",
+   "defPl": "balcoanele",
+   "count": true,
+   "pic": "balcon",
+   "entry": "un balcon, două balcoane",
+   "ask": "Unde este balconul?",
+   "a": {
+    "w": "001706f37445afe9",
+    "e": "1490c56cf1181391",
+    "q": "a94d28626e50413c"
+   }
+  },
+  "podea": {
+   "ro": "podea",
+   "en": "floor",
+   "emoji": "",
+   "g": "f",
+   "pl": "podele",
+   "def": "podeaua",
+   "defPl": "podelele",
+   "count": true,
+   "pic": "podea",
+   "entry": "o podea, două podele",
+   "ask": "Unde este podeaua?",
+   "a": {
+    "w": "08f4c5a60295b917",
+    "e": "546979f2ddaed3bb",
+    "q": "ec77170df0c0fd6a"
+   }
+  },
+  "acoperiș": {
+   "ro": "acoperiș",
+   "en": "roof",
+   "emoji": "",
+   "g": "n",
+   "pl": "acoperișuri",
+   "def": "acoperișul",
+   "defPl": "acoperișurile",
+   "count": true,
+   "pic": "acoperis",
+   "entry": "un acoperiș, două acoperișuri",
+   "ask": "Unde este acoperișul?",
+   "a": {
+    "w": "812dbaf55e918e44",
+    "e": "04909b453abc63b0",
+    "q": "1d567e43c6270059"
+   }
+  },
+  "scară": {
+   "ro": "scară",
+   "en": "staircase",
+   "emoji": "",
+   "g": "f",
+   "pl": "scări",
+   "def": "scara",
+   "defPl": "scările",
+   "count": true,
+   "pic": "scara",
+   "entry": "o scară, două scări",
+   "ask": "Unde este scara?",
+   "a": {
+    "w": "dca5d9ed37550b34",
+    "e": "d48206f9269c1855",
+    "q": "ae6d9be5a7fcc5f9"
+   }
+  },
+  "poartă": {
+   "ro": "poartă",
+   "en": "gate",
+   "emoji": "",
+   "g": "f",
+   "pl": "porți",
+   "def": "poarta",
+   "defPl": "porțile",
+   "count": true,
+   "pic": "poarta",
+   "entry": "o poartă, două porți",
+   "ask": "Unde este poarta?",
+   "a": {
+    "w": "a9743d9f5547698d",
+    "e": "3f0e4eb857bf7a1e",
+    "q": "f4194b935283cc25"
+   }
+  },
+  "gard": {
+   "ro": "gard",
+   "en": "fence",
+   "emoji": "",
+   "g": "n",
+   "pl": "garduri",
+   "def": "gardul",
+   "defPl": "gardurile",
+   "count": true,
+   "pic": "gard",
+   "entry": "un gard, două garduri",
+   "ask": "Unde este gardul?",
+   "a": {
+    "w": "4651fcd3646c7681",
+    "e": "bda99f525cbb0519",
+    "q": "ca3c3d6fb7fdce25"
+   }
+  },
+  "grădină": {
+   "ro": "grădină",
+   "en": "garden",
+   "emoji": "",
+   "g": "f",
+   "pl": "grădini",
+   "def": "grădina",
+   "defPl": "grădinile",
+   "count": true,
+   "pic": "gradina",
+   "entry": "o grădină, două grădini",
+   "ask": "Unde este grădina?",
+   "a": {
+    "w": "b3a7baefe087cef7",
+    "e": "a1ffb5d5743f74c4",
+    "q": "0b3b4080ede2fc17"
+   }
+  },
+  "cheie": {
+   "ro": "cheie",
+   "en": "key",
+   "emoji": "🔑",
+   "g": "f",
+   "pl": "chei",
+   "def": "cheia",
+   "defPl": "cheile",
+   "count": true,
+   "pic": "cheie",
+   "entry": "o cheie, două chei",
+   "ask": "Unde este cheia?",
+   "a": {
+    "w": "73c160b48b291498",
+    "e": "2af9780b1024f82e",
+    "q": "c4fbd47a1a4dfde7"
    }
   },
   "pat": {
@@ -2160,23 +2445,6 @@
     "w": "0b1bc75539b68803",
     "e": "cbe66bf6a216f329",
     "q": "ff67c9fe6689236c"
-   }
-  },
-  "cheie": {
-   "ro": "cheie",
-   "en": "key",
-   "emoji": "🔑",
-   "g": "f",
-   "pl": "chei",
-   "def": "cheia",
-   "defPl": "cheile",
-   "count": true,
-   "entry": "o cheie, două chei",
-   "ask": "Unde este cheia?",
-   "a": {
-    "w": "73c160b48b291498",
-    "e": "2af9780b1024f82e",
-    "q": "c4fbd47a1a4dfde7"
    }
   },
   "ceas": {

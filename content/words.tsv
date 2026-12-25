@@ -49,12 +49,16 @@ mancare	pâine	bread	🍞	1
 mancare	brânză	cheese	🧀	0	
 mancare	ou	egg	🥚	1	
 mancare	carne	meat	🥩	0	
-mancare	supă	soup	🍲	1	
 mancare	salată	salad	🥗	1	
-mancare	orez	rice	🍚	0	
 mancare	unt	butter	🧈	0	
-mancare	sare	salt	🧂	0	
-mancare	pizza	pizza	🍕	1	f|pizze|pizza|pizzele
+mancare	orez	rice	🍚	0	
+mancare	iaurt	yogurt		1	
+mancare	supă	soup	🍲	1	
+mancare	ciorbă	sour soup		1	
+mancare	mămăligă	polenta		1	
+mancare	sarma	cabbage roll		1	f|sarmale|sarmaua|sarmalele
+mancare	cârnat	sausage		1	
+mancare	mic	skinless sausage		1	m|mici|micul|micii
 dulciuri	tort	cake	🎂	1	
 dulciuri	înghețată	ice cream	🍦	1	
 dulciuri	ciocolată	chocolate	🍫	1	
@@ -77,6 +81,7 @@ masa	pahar	glass	🥃	1
 masa	farfurie	plate	🍽️	1	
 masa	lingură	spoon	🥄	1	
 masa	cuțit	knife	🔪	1	
+masa	sare	salt	🧂	0	
 cer	soare	sun	☀️	0	
 cer	lună	moon	🌙	1	
 cer	stea	star	⭐	1	
@@ -99,13 +104,21 @@ natura	floare	flower	🌸	1
 natura	trandafir	rose	🌹	1	
 natura	frunză	leaf	🍁	1	
 natura	piatră	stone	🪨	1	
-acasa	casă	house	🏠	1	
-acasa	ușă	door	🚪	1	
-acasa	fereastră	window	🪟	1	
+casa	casă	house	🏠	1	
+casa	ușă	door	🚪	1	
+casa	fereastră	window	🪟	1	
+casa	perete	wall		1	
+casa	balcon	balcony		1	n|balcoane|balconul|balcoanele
+casa	podea	floor		1	
+casa	acoperiș	roof		1	
+casa	scară	staircase		1	
+casa	poartă	gate		1	
+casa	gard	fence		1	
+casa	grădină	garden		1	
+casa	cheie	key	🔑	1	
 acasa	pat	bed	🛏️	1	
 acasa	scaun	chair	🪑	1	
 acasa	canapea	sofa	🛋️	1	
-acasa	cheie	key	🔑	1	
 acasa	ceas	clock	⏰	1	
 acasa	bec	lightbulb	💡	1	
 acasa	televizor	television	📺	1	

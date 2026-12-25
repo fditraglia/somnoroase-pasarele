@@ -4,7 +4,8 @@
 // sets how deep the language goes, the mechanic sets what the aiming is like.
 //
 // A round is plain data:
-//   prompt   what the top bar shows and says
+//   prompt   what the top bar shows and says; pics are painted pictures
+//            drawn beside the text
 //   options  the labels on the targets; exactly one has key === answer
 //   reveal   what is shown and said once the right target is hit
 import Phaser from 'phaser';
@@ -45,7 +46,7 @@ const EN_PLURAL = {
   'police officer': 'police officers', 'post office': 'post offices',
   'fir tree': 'fir trees', 'train station': 'train stations',
 };
-const NO_EN_PLURAL = new Set(['pants', 'luggage', 'bunch of grapes', 'scissors', 'money', 'paper', 'corn']);
+const NO_EN_PLURAL = new Set(['pants', 'luggage', 'bunch of grapes', 'scissors', 'money', 'paper', 'corn', 'polenta']);
 function enPlural(en) {
   if (NO_EN_PLURAL.has(en)) return null;
   if (EN_PLURAL[en]) return EN_PLURAL[en];
@@ -56,7 +57,10 @@ function enPlural(en) {
 }
 
 // Pictures too alike to be offered in the same round.
-const LOOKALIKES = [['tort', 'prăjitură'], ['insulă', 'plajă'], ['pix', 'stilou']];
+const LOOKALIKES = [
+  ['tort', 'prăjitură'], ['insulă', 'plajă'], ['pix', 'stilou'],
+  ['supă', 'ciorbă'], ['cârnat', 'mic'],
+];
 const alike = (a, b) => LOOKALIKES.some((p) => p.includes(a) && p.includes(b));
 
 // Drop any word that could be mistaken for the answer or for a word already kept.
@@ -68,7 +72,9 @@ function distinct(w, candidates) {
   return kept;
 }
 
-const picOption = (w, caption) => ({ key: w.ro, kind: 'pic', emoji: w.emoji, sub: caption ? w.en : null, word: w });
+const picOption = (w, caption) => ({ key: w.ro, kind: 'pic', sub: caption ? w.en : null, word: w });
+// A prompt that shows a word's picture: painted beside the text, or an emoji in it.
+const pictured = (w, text) => (w.pic ? { main: text, pics: [w] } : { main: `${w.emoji}  ${text}` });
 const textOption = (text, extra = {}) => ({ key: text, kind: 'text', text, ...extra });
 const entryText = (w) => (w.entry ? w.entry.replace(', ', '  ·  ') : w.ro);
 
@@ -96,7 +102,7 @@ const BUILD = {
   // Tier 2: a picture; find the Romanian word.
   name(w, others) {
     return {
-      prompt: { main: `${w.emoji}  ${w.en}`, sub: 'Find the Romanian word', audio: null },
+      prompt: { ...pictured(w, w.en), sub: 'Find the Romanian word', audio: null },
       options: [w, ...others].map((x) => textOption(x.ro, { word: x })),
       answer: w.ro,
       reveal: { main: entryText(w), sub: w.en, audio: [w.a.e ?? w.a.w] },
@@ -106,7 +112,7 @@ const BUILD = {
   // has: un-doi (masculine), o-două (feminine), un-două (neuter).
   gender(w) {
     return {
-      prompt: { main: `${w.emoji}  ${w.ro}`, sub: 'How do you count it? One … two …', audio: w.a.w },
+      prompt: { ...pictured(w, w.ro), sub: 'How do you count it? One … two …', audio: w.a.w },
       options: [
         textOption('un · doi', { key: 'm', gloss: 'masculine' }),
         textOption('o · două', { key: 'f', gloss: 'feminine' }),
@@ -127,7 +133,7 @@ const BUILD = {
     }
     return {
       prompt: {
-        main: many ? `${w.emoji} ${w.emoji} ${w.emoji}` : w.emoji,
+        ...(w.pic ? { main: '?', pics: Array(many ? 3 : 1).fill(w) } : { main: Array(many ? 3 : 1).fill(w.emoji).join(' ') }),
         sub: many ? 'More than one — find the plural' : 'Just one — find the singular',
         audio: null,
       },
@@ -155,7 +161,7 @@ const BUILD = {
     if (at >= n) [forms[n - 1], forms[at]] = [forms[at], forms[n - 1]];
     return {
       prompt: {
-        main: `${w.emoji}  the ${plural ? enPl : w.en}`,
+        ...pictured(w, `the ${plural ? enPl : w.en}`),
         sub: 'Find the form with “the” built in',
         audio: null,
       },

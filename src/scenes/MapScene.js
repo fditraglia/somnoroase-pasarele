@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { W, H, FONT_DISPLAY, COLOR } from '../constants.js';
 import { view, bindView } from '../view.js';
 import { txt, button, panel, iconButton, emojiKey, withEmoji } from '../ui.js';
+import { loadPictures, pictureKey } from '../world/pictures.js';
 import { music } from '../audio/synth.js';
 import { voice } from '../audio/voice.js';
 import { TOPICS, wordsOf } from '../data/content.js';
@@ -31,9 +32,9 @@ export default class MapScene extends Phaser.Scene {
 
     const cols = 5;
     const cw = 190;
-    const ch = 106;
+    const ch = 91; // five rows, so room for 25 topics
     const gx = 10;
-    const gy = 9;
+    const gy = 7;
     const left = (W - (cols * cw + (cols - 1) * gx)) / 2;
     TOPICS.forEach((topic, i) => {
       const x = left + (i % cols) * (cw + gx);
@@ -60,24 +61,24 @@ export default class MapScene extends Phaser.Scene {
       g.lineStyle(2.5, 0xfff0c8, hover ? 1 : 0.75).strokeRoundedRect(-w / 2, -h / 2, w, h, 14);
     };
     draw(false);
-    const icon = this.add.image(-w / 2 + 32, -h / 2 + 34, emojiKey(this, topic.icon)).setDisplaySize(42, 42);
-    const title = txt(this, -w / 2 + 60, -h / 2 + 9, topic.ro, { fontFamily: FONT_DISPLAY, fontSize: '19px', color: '#ffffff', fontStyle: '600' });
+    const icon = this.add.image(-w / 2 + 32, -h / 2 + 30, emojiKey(this, topic.icon)).setDisplaySize(40, 40);
+    const title = txt(this, -w / 2 + 60, -h / 2 + 6, topic.ro, { fontFamily: FONT_DISPLAY, fontSize: '19px', color: '#ffffff', fontStyle: '600' });
     title.setScale(Math.min(1, (w - 68) / title.width));
-    const sub = txt(this, -w / 2 + 60, -h / 2 + 35, topic.en, { fontSize: '14px', color: COLOR.pale, fontStyle: '700' });
+    const sub = txt(this, -w / 2 + 60, -h / 2 + 31, topic.en, { fontSize: '14px', color: COLOR.pale, fontStyle: '700' });
     c.add([g, icon, title, sub]);
 
     // one star per level: gray until played, then bronze / silver / gold
     TIERS.forEach((tier, i) => {
       const lv = progress.level(topic.id, tier.id);
-      c.add(txt(this, -w / 2 + 22 + i * 26, h / 2 - 39, '★', {
+      c.add(txt(this, -w / 2 + 22 + i * 26, h / 2 - 36, '★', {
         fontSize: '22px', color: STAR_COLOR[lv ? lv.stars : 0], fontStyle: '800',
       }));
     });
     // share of the topic's words that are well known
     const m = progress.mastery(topic);
     const bar = this.add.graphics();
-    bar.fillStyle(0xffffff, 0.16).fillRoundedRect(-w / 2 + 104, h / 2 - 25, w - 118, 7, 3.5);
-    if (m > 0) bar.fillStyle(0xb6f5a8, 1).fillRoundedRect(-w / 2 + 104, h / 2 - 25, Math.max(7, (w - 118) * m), 7, 3.5);
+    bar.fillStyle(0xffffff, 0.16).fillRoundedRect(-w / 2 + 104, h / 2 - 22, w - 118, 7, 3.5);
+    if (m > 0) bar.fillStyle(0xb6f5a8, 1).fillRoundedRect(-w / 2 + 104, h / 2 - 22, Math.max(7, (w - 118) * m), 7, 3.5);
     c.add(bar);
 
     c.setSize(w, h);
@@ -101,6 +102,7 @@ export default class MapScene extends Phaser.Scene {
 
     // word list
     const words = wordsOf(topic);
+    const loaded = loadPictures(this, words);
     const cw = 158;
     const ch = 98;
     words.forEach((w, i) => {
@@ -109,7 +111,12 @@ export default class MapScene extends Phaser.Scene {
       const g = add(this.add.graphics().setDepth(41));
       g.fillStyle(0x2f2670, 1).fillRoundedRect(cx - cw / 2, cy - ch / 2, cw, ch, 12);
       g.lineStyle(2, 0xfff0c8, 0.5).strokeRoundedRect(cx - cw / 2, cy - ch / 2, cw, ch, 12);
-      const pic = add(this.add.image(cx - cw / 2 + 32, cy - 10, emojiKey(this, w.emoji)).setDisplaySize(44, 44).setDepth(42));
+      // painted pictures appear as soon as they have loaded
+      const pic = add(this.add.image(cx - cw / 2 + 32, cy - 10, '__DEFAULT').setVisible(false).setDepth(42));
+      loaded.then(() => {
+        const key = pic.active && pictureKey(this, w);
+        if (key) pic.setTexture(key).setDisplaySize(w.pic ? 54 : 44, w.pic ? 54 : 44).setVisible(true);
+      });
       const ro = add(txt(this, cx - cw / 2 + 62, cy - 36, w.ro, { fontFamily: FONT_DISPLAY, fontSize: '20px', color: '#ffffff', fontStyle: '600' }).setDepth(42));
       ro.setScale(Math.min(1, (cw - 68) / ro.width));
       const en = add(txt(this, cx - cw / 2 + 62, cy - 10, w.en, { fontSize: '14px', color: COLOR.pale, fontStyle: '700' }).setDepth(42));

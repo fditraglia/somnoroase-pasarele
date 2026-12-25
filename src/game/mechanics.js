@@ -291,7 +291,7 @@ export function buildNests(scene, options, landing, answerKey) {
   }
   layout = layout || fallback || { anchors: shuffle(NEST_ANCHORS).slice(0, n), perch: BIRD_PERCHES[4] };
 
-  const size = labelSize(scene, options, { w: 66, h: 66 }, { max: 150, h: 48 });
+  const size = labelSize(scene, options, { w: 94, h: 94 }, { max: 150, h: 48 });
   const targets = layout.anchors.map((anchor, i) => {
     const option = options[i];
     const {

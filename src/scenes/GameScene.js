@@ -3,10 +3,11 @@ import {
   W, H, GROUND_Y, BIRD_R, BIRD_SIZE, ROOST_SIZE, FONT_DISPLAY, FONT_POEM, COLOR, MAX_PULL, LAUNCH_POWER,
 } from '../constants.js';
 import { view, bindView, worldPoint } from '../view.js';
-import { txt, button, panel, iconButton, withEmoji, emojiKey } from '../ui.js';
+import { txt, button, panel, iconButton, withEmoji } from '../ui.js';
+import { queuePictures, loadPictures, pictureKey } from '../world/pictures.js';
 import { sfx, music, applySettings } from '../audio/synth.js';
 import { voice } from '../audio/voice.js';
-import { topicById, TOPICS, PHRASES, POEM } from '../data/content.js';
+import { topicById, wordsOf, TOPICS, PHRASES, POEM } from '../data/content.js';
 import { progress } from '../state/progress.js';
 import { buildSession, roundAudio, TIERS } from '../game/rounds.js';
 import {
@@ -19,6 +20,7 @@ const SPARE_BIRDS = [10, 9, 8]; // misses allowed per level, by tier
 const MIN_REVEAL = 2400;   // ms an answer stays up, spoken or not, unless tapped away
 const BANNER_TOP = 154;    // where the answer panel goes: high, or low over the grass
 const BANNER_LOW = H - 74;
+const PROMPT_PIC = 58; // side of a painted picture in the prompt bar, which is 66 high
 
 const PRAISE = [
   ['Bravo!', 'Well done!'], ['Foarte bine!', 'Very good!'], ['Corect!', 'Correct!'],
@@ -35,6 +37,10 @@ export default class GameScene extends Phaser.Scene {
     this.tierId = data.tier ?? 1;
     this.startAt = data.round ?? 0;
     this.layoutMode = !!data.layout;
+  }
+
+  preload() {
+    queuePictures(this, wordsOf(topicById(this.topicId)));
   }
 
   create() {
@@ -154,6 +160,7 @@ export default class GameScene extends Phaser.Scene {
       .setOrigin(0.5, 0).setDepth(21);
     this.promptSub = txt(this, W / 2, 42, '', { fontSize: '16px', color: COLOR.pale, fontStyle: '700' })
       .setOrigin(0.5, 0).setDepth(21);
+    this.promptPics = []; // painted pictures to the left of the text
     this.speakBtn = iconButton(this, 0, 26, '🔊', () => this.speakPrompt(), { size: 40, fontSize: 19 }).setVisible(false);
 
     this.birdIcon = this.add.image(0, 22, 'bird-sleepy').setDisplaySize(46, 46).setDepth(21);
@@ -200,7 +207,7 @@ export default class GameScene extends Phaser.Scene {
   }
 
   placeSpeaker() {
-    this.speakBtn.setX(W / 2 + this.promptMain.displayWidth / 2 + 34);
+    this.speakBtn.setX(this.promptMain.x + this.promptMain.displayWidth / 2 + 34);
   }
 
   updateHud() {
@@ -217,12 +224,25 @@ export default class GameScene extends Phaser.Scene {
     this.layout();
   }
 
-  setPrompt(main, sub, hasAudio) {
-    this.promptMain.setText(main);
+  setPrompt(main, sub, hasAudio, words = []) {
+    const pics = words.map((w) => pictureKey(this, w)).filter(Boolean);
+    // if the pictures did not load, a question made only of pictures is put in words
+    this.promptMain.setText(main === '?' && words.length && !pics.length ? words[0].en : main);
     this.promptSub.setText(sub);
     // long prompts shrink to stay clear of the corner readouts
-    const room = 470;
+    const step = PROMPT_PIC + 4;
+    const picsW = pics.length * step;
+    const room = 470 - picsW;
     this.promptMain.setScale(Math.min(1, room / Math.max(1, this.promptMain.width)));
+    // pictures and text are centered together as one group
+    const textW = Math.max(this.promptMain.displayWidth, this.promptSub.width);
+    const x = W / 2 + (picsW ? picsW + 8 : 0) / 2;
+    this.promptMain.setX(x);
+    this.promptSub.setX(x);
+    this.promptPics.forEach((o) => o.destroy());
+    this.promptPics = pics.map((key, i) => this.add
+      .image(x - textW / 2 - 8 - picsW + (i + 0.5) * step, 33, key)
+      .setDisplaySize(PROMPT_PIC, PROMPT_PIC).setDepth(21));
     this.speakBtn.setVisible(!!hasAudio);
     this.placeSpeaker();
     this.tweens.add({ targets: this.promptMain, y: { from: -10, to: -2 }, alpha: { from: 0, to: 1 }, duration: 260 });
@@ -233,7 +253,7 @@ export default class GameScene extends Phaser.Scene {
   showPrompt(silent = !progress.settings.sound) {
     const p = this.round.prompt;
     if (p.afterMain && silent) this.setPrompt(p.afterMain, 'No sound — read, then find the picture', null);
-    else this.setPrompt(p.main, p.sub, p.audio);
+    else this.setPrompt(p.main, p.sub, p.audio, p.pics);
   }
 
   // Say the prompt. On a slow connection the clip may still be on its way, so
@@ -805,7 +825,8 @@ export default class GameScene extends Phaser.Scene {
       const g = add(this.add.graphics().setDepth(41));
       g.fillStyle(r.firstTry ? 0x3a3477 : 0x5a2d4a, 1).fillRoundedRect(cx - 45, cy - 34, 90, 68, 12);
       g.lineStyle(2, r.firstTry ? 0xffd166 : 0xff9f80, 1).strokeRoundedRect(cx - 45, cy - 34, 90, 68, 12);
-      add(this.add.image(cx, cy - 11, emojiKey(this, r.word.emoji)).setDisplaySize(36, 36).setDepth(42));
+      const key = pictureKey(this, r.word);
+      if (key) add(this.add.image(cx, cy - 11, key).setDisplaySize(40, 40).setDepth(42));
       const label = add(txt(this, cx, cy + 19, r.word.ro, { fontFamily: FONT_DISPLAY, fontSize: '16px', color: '#ffffff', fontStyle: '500' }).setOrigin(0.5).setDepth(42));
       label.setScale(Math.min(1, 82 / label.width));
       const zone = add(this.add.zone(cx, cy, 90, 68).setInteractive({ useHandCursor: true }).setDepth(43));
@@ -821,6 +842,7 @@ export default class GameScene extends Phaser.Scene {
     this.time.delayedCall(1700, () => { if (this.state === 'done') voice.play([PHRASES.goodNight.a, stanza.a], { gap: 500 }); });
 
     const next = this.nextLevel();
+    loadPictures(this, wordsOf(topicById(next.topicId))); // so the next level opens without a wait
     add(button(this, 250, 486, 'Topics', { w: 160, h: 50, fontSize: 21, onClick: () => this.scene.start('Map') }));
     add(button(this, 440, 486, '↻  Again', { w: 170, h: 50, fontSize: 21, onClick: () => this.scene.restart({ topicId: this.topicId, tier: this.tierId }) }));
     add(button(this, 712, 486, `${next.label}  ▶`, {

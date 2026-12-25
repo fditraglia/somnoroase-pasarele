@@ -584,18 +584,6 @@
   "text": "Unde este carnea?"
  },
  {
-  "hash": "25d7419d2785cfff",
-  "text": "supă"
- },
- {
-  "hash": "acc50ee13f87174f",
-  "text": "o supă, două supe"
- },
- {
-  "hash": "cf2ff90f27d59843",
-  "text": "Unde este supa?"
- },
- {
   "hash": "43c32b2dfb183819",
   "text": "salată"
  },
@@ -608,14 +596,6 @@
   "text": "Unde este salata?"
  },
  {
-  "hash": "0cd6856c0166d598",
-  "text": "orez"
- },
- {
-  "hash": "5331416a831fbbd8",
-  "text": "Unde este orezul?"
- },
- {
   "hash": "c4778c5ac54d960d",
   "text": "unt"
  },
@@ -624,24 +604,96 @@
   "text": "Unde este untul?"
  },
  {
-  "hash": "4d866a10a685bdc1",
-  "text": "sare"
+  "hash": "0cd6856c0166d598",
+  "text": "orez"
  },
  {
-  "hash": "d0ffb90077acc0c1",
-  "text": "Unde este sarea?"
+  "hash": "5331416a831fbbd8",
+  "text": "Unde este orezul?"
  },
  {
-  "hash": "3eb4fb8b91a297d0",
-  "text": "pizza"
+  "hash": "7b7164e45abd6cb4",
+  "text": "iaurt"
  },
  {
-  "hash": "0fba880c0087cd8f",
-  "text": "o pizza, două pizze"
+  "hash": "eff3d56149f3baa9",
+  "text": "un iaurt, două iaurturi"
  },
  {
-  "hash": "651da28b62869695",
-  "text": "Unde este pizza?"
+  "hash": "941d64d2a7c456d7",
+  "text": "Unde este iaurtul?"
+ },
+ {
+  "hash": "25d7419d2785cfff",
+  "text": "supă"
+ },
+ {
+  "hash": "acc50ee13f87174f",
+  "text": "o supă, două supe"
+ },
+ {
+  "hash": "cf2ff90f27d59843",
+  "text": "Unde este supa?"
+ },
+ {
+  "hash": "c9902d1defdd5feb",
+  "text": "ciorbă"
+ },
+ {
+  "hash": "20763da82766aa10",
+  "text": "o ciorbă, două ciorbe"
+ },
+ {
+  "hash": "09e6563b0414ac2f",
+  "text": "Unde este ciorba?"
+ },
+ {
+  "hash": "213c77dc82f5ad90",
+  "text": "mămăligă"
+ },
+ {
+  "hash": "2dc8e49d689299ba",
+  "text": "o mămăligă, două mămăligi"
+ },
+ {
+  "hash": "c08313a8520a4fe7",
+  "text": "Unde este mămăliga?"
+ },
+ {
+  "hash": "175f5ba8bce13cb4",
+  "text": "sarma"
+ },
+ {
+  "hash": "c6de2304020a490e",
+  "text": "o sarma, două sarmale"
+ },
+ {
+  "hash": "74a42b94446d211a",
+  "text": "Unde este sarmaua?"
+ },
+ {
+  "hash": "959c9841195aa6ea",
+  "text": "cârnat"
+ },
+ {
+  "hash": "bb35419065916219",
+  "text": "un cârnat, doi cârnați"
+ },
+ {
+  "hash": "504e58783ef8080a",
+  "text": "Unde este cârnatul?"
+ },
+ {
+  "hash": "bb7160fa93111aca",
+  "text": "mic"
+ },
+ {
+  "hash": "40b7ca7c6dd643fb",
+  "text": "un mic, doi mici"
+ },
+ {
+  "hash": "f200c0c14ff63608",
+  "text": "Unde este micul?"
  },
  {
   "hash": "f7dc31f42704fdd2",
@@ -894,6 +946,14 @@
  {
   "hash": "0d24e53550380ec8",
   "text": "Unde este cuțitul?"
+ },
+ {
+  "hash": "4d866a10a685bdc1",
+  "text": "sare"
+ },
+ {
+  "hash": "d0ffb90077acc0c1",
+  "text": "Unde este sarea?"
  },
  {
   "hash": "38363b039ca90815",
@@ -1184,6 +1244,114 @@
   "text": "Unde este fereastra?"
  },
  {
+  "hash": "619a4411f4e08c6a",
+  "text": "perete"
+ },
+ {
+  "hash": "537e21408a09beb3",
+  "text": "un perete, doi pereți"
+ },
+ {
+  "hash": "b243f5e2d68316d1",
+  "text": "Unde este peretele?"
+ },
+ {
+  "hash": "001706f37445afe9",
+  "text": "balcon"
+ },
+ {
+  "hash": "1490c56cf1181391",
+  "text": "un balcon, două balcoane"
+ },
+ {
+  "hash": "a94d28626e50413c",
+  "text": "Unde este balconul?"
+ },
+ {
+  "hash": "08f4c5a60295b917",
+  "text": "podea"
+ },
+ {
+  "hash": "546979f2ddaed3bb",
+  "text": "o podea, două podele"
+ },
+ {
+  "hash": "ec77170df0c0fd6a",
+  "text": "Unde este podeaua?"
+ },
+ {
+  "hash": "812dbaf55e918e44",
+  "text": "acoperiș"
+ },
+ {
+  "hash": "04909b453abc63b0",
+  "text": "un acoperiș, două acoperișuri"
+ },
+ {
+  "hash": "1d567e43c6270059",
+  "text": "Unde este acoperișul?"
+ },
+ {
+  "hash": "dca5d9ed37550b34",
+  "text": "scară"
+ },
+ {
+  "hash": "d48206f9269c1855",
+  "text": "o scară, două scări"
+ },
+ {
+  "hash": "ae6d9be5a7fcc5f9",
+  "text": "Unde este scara?"
+ },
+ {
+  "hash": "a9743d9f5547698d",
+  "text": "poartă"
+ },
+ {
+  "hash": "3f0e4eb857bf7a1e",
+  "text": "o poartă, două porți"
+ },
+ {
+  "hash": "f4194b935283cc25",
+  "text": "Unde este poarta?"
+ },
+ {
+  "hash": "4651fcd3646c7681",
+  "text": "gard"
+ },
+ {
+  "hash": "bda99f525cbb0519",
+  "text": "un gard, două garduri"
+ },
+ {
+  "hash": "ca3c3d6fb7fdce25",
+  "text": "Unde este gardul?"
+ },
+ {
+  "hash": "b3a7baefe087cef7",
+  "text": "grădină"
+ },
+ {
+  "hash": "a1ffb5d5743f74c4",
+  "text": "o grădină, două grădini"
+ },
+ {
+  "hash": "0b3b4080ede2fc17",
+  "text": "Unde este grădina?"
+ },
+ {
+  "hash": "73c160b48b291498",
+  "text": "cheie"
+ },
+ {
+  "hash": "2af9780b1024f82e",
+  "text": "o cheie, două chei"
+ },
+ {
+  "hash": "c4fbd47a1a4dfde7",
+  "text": "Unde este cheia?"
+ },
+ {
   "hash": "58596ccc1f7a9ee6",
   "text": "pat"
  },
@@ -1218,18 +1386,6 @@
  {
   "hash": "ff67c9fe6689236c",
   "text": "Unde este canapeaua?"
- },
- {
-  "hash": "73c160b48b291498",
-  "text": "cheie"
- },
- {
-  "hash": "2af9780b1024f82e",
-  "text": "o cheie, două chei"
- },
- {
-  "hash": "c4fbd47a1a4dfde7",
-  "text": "Unde este cheia?"
  },
  {
   "hash": "8b352faf8d0cef71",

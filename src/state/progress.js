@@ -5,7 +5,7 @@ const KEY = 'sleepy-birds-v2';
 const MAX_STRENGTH = 5;
 
 const fresh = () => ({
-  words: {},     // ro -> { s: 0..5, right, wrong }
+  words: {},     // ro -> { s: 0..5, right, wrong, last: day last practiced }
   levels: {},    // "topic:tier" -> { stars: 1..3, best: score }
   clears: 0,     // levels completed, drives which poem stanza is shown
   settings: { music: true, sound: true },
@@ -36,6 +36,7 @@ export const progress = {
     const w = state.words[ro] ?? { s: 0, right: 0, wrong: 0 };
     if (firstTry) { w.s = Math.min(MAX_STRENGTH, w.s + 1); w.right += 1; }
     else { w.s = Math.max(0, w.s - 1); w.wrong += 1; }
+    w.last = new Date().toISOString().slice(0, 10);
     state.words[ro] = w;
     save();
   },
